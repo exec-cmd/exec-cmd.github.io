@@ -3089,6 +3089,118 @@ html.js .sky--cosmos .planet-node[data-project] .name-row {
   border-color: rgb(238 242 248 / .07);
 }
 
+/* Subtle top-bar panel toggles & minimal bottom HUD */
+.bar--home {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.bar--home .who {
+  justify-self: start;
+}
+.bar--home .bar-tools {
+  justify-self: end;
+}
+.bar-panels {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid rgb(238 242 248 / .09);
+  border-radius: 999px;
+  background: rgb(10 20 36 / .42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink-3);
+  font: 400 .78rem/1 var(--mono);
+  letter-spacing: .01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .18s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease);
+}
+.bar-toggle-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(144 162 189 / .42);
+  transition: background-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.bar-toggle.is-active {
+  color: var(--ink-2);
+  border-color: rgb(238 242 248 / .22);
+  background: rgb(14 26 46 / .72);
+}
+.bar-toggle.is-active .bar-toggle-dot {
+  background: #93c5fd;
+  box-shadow: 0 0 8px rgb(147 197 253 / .75);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bar-toggle:hover {
+    color: var(--ink);
+    border-color: rgb(238 242 248 / .24);
+    background: rgb(16 30 52 / .72);
+  }
+}
+
+.atlas-hud--minimal {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.hud-reset {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(238 242 248 / .10);
+  border-radius: 999px;
+  background: rgb(10 20 36 / .46);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink-3);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color .18s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hud-reset:hover {
+    color: var(--ink);
+    border-color: rgb(238 242 248 / .24);
+    background: rgb(16 30 52 / .76);
+  }
+}
+
+@media (max-width: 720px) {
+  .bar--home {
+    grid-template-columns: auto 1fr;
+    row-gap: 8px;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+  .bar--home .bar-panels {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .bar-toggle {
+    font-size: .74rem;
+    padding: 5px 11px;
+  }
+  .mini-panels {
+    bottom: 62px;
+    max-height: calc(100svh - 178px);
+  }
+}
+
 /* Floating Side Mini-Panels (Contact left, About right; both openable simultaneously) */
 .mini-panels {
   display: contents;

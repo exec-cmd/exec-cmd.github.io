@@ -103,7 +103,7 @@
       }
     };
 
-    const openPanel = (name, triggerEl) => {
+    const openPanel = (name, triggerEl, instant = false) => {
       const el = panelsByName.get(name);
       if (!el) return;
       clearTimeout(hideTimers.get(name));
@@ -111,10 +111,20 @@
       openPanels.add(name);
       syncTrigger(name);
       el.hidden = false;
-      requestAnimationFrame(() => {
+      if (instant) {
         el.classList.add('is-open');
-      });
+      } else {
+        requestAnimationFrame(() => {
+          el.classList.add('is-open');
+        });
+      }
     };
+
+    // Open both side panels by default on desktop viewports
+    if (window.innerWidth > 720) {
+      openPanel('contact', null, true);
+      openPanel('about', null, true);
+    }
 
     const closePanel = (name, restoreFocus = false) => {
       const el = panelsByName.get(name);
@@ -867,7 +877,7 @@
     cy = ch * 0.46;
     const maxR = cw < 640
       ? Math.min(cw * 0.42, ch * 0.31)
-      : Math.min(cw * 0.36, ch * 0.38, 340);
+      : Math.min(cw * 0.28, ch * 0.36, 285);
     systemR = Math.max(122, maxR);
     for (const n of nodes) {
       const tag = n.el.querySelector('.planet-tag');
