@@ -532,12 +532,12 @@
 
   const PLANET_SPECS = {
     'execspec': {
-      orbitR: 0.42,
-      angle: -2.42,
-      speed: 0.00024,
+      orbitR: 0.44,
+      angle: -2.35,
+      speed: 0.00022,
       tiltX: 0.14,
       tiltZ: -0.09,
-      radius: 23,
+      radius: 22,
       light: '#cfe6ff',
       mid: '#5a9be6',
       dark: '#112544',
@@ -545,8 +545,8 @@
       band: 'rgba(218, 238, 255, 0.16)',
     },
     'insales-scraper': {
-      orbitR: 0.62,
-      angle: -0.92,
+      orbitR: 0.64,
+      angle: -0.68,
       speed: 0.00018,
       tiltX: -0.11,
       tiltZ: 0.13,
@@ -571,12 +571,12 @@
       band: 'rgba(255, 224, 160, 0.14)',
     },
     'vibe-reader': {
-      orbitR: 0.96,
-      angle: 2.04,
+      orbitR: 0.94,
+      angle: 1.92,
       speed: 0.00012,
       tiltX: -0.15,
       tiltZ: -0.10,
-      radius: 26,
+      radius: 25,
       light: '#ffc4aa',
       mid: '#d46744',
       dark: '#381512',
@@ -584,8 +584,8 @@
       band: 'rgba(255, 196, 168, 0.17)',
     },
     'small-projects': {
-      orbitR: 1.12,
-      angle: -3.52,
+      orbitR: 1.08,
+      angle: 3.08,
       speed: 0.00009,
       tiltX: 0.09,
       tiltZ: -0.14,
@@ -701,8 +701,8 @@
   // Camera & rotation state (elevated cosmic perspective; steeper top-down on portrait mobile)
   const getDefaultAngles = () => (
     window.innerWidth < 640
-      ? { yaw: 0.16, pitch: 1.08 }
-      : { yaw: 0.12, pitch: 0.54 }
+      ? { yaw: 0.16, pitch: 1.12 }
+      : { yaw: 0.10, pitch: 0.86 }
   );
   const MAX_PITCH = 1.32;
   const MIN_PITCH = -1.05;
@@ -882,6 +882,7 @@
     for (const n of nodes) {
       const tag = n.el.querySelector('.planet-tag');
       n.halfW = (tag ? tag.offsetWidth : n.el.offsetWidth) * 0.5;
+      n.tagH = tag ? tag.offsetHeight : 44;
     }
   };
 
@@ -1160,8 +1161,44 @@
 
     projected.sort((a, b) => a.pt.z - b.pt.z);
 
+    // 2D label collision-avoidance pass so planet tags never overlap each other
+    const leftSafe = cw > 1120 && panelsByName.get('contact')?.classList.contains('is-open') ? 356 : 10;
+    const rightSafe = cw > 1120 && panelsByName.get('about')?.classList.contains('is-open') ? cw - 414 : cw - 10;
+    const boxes = projected.map(({ n, pt, pr }) => {
+      const hw = (n.halfW || 96) + 6;
+      const hh = ((n.tagH || 48) * 0.5) + 5;
+      const baseY = pt.y + pr + 11 + (n.tagH || 48) * 0.5;
+      const clampedX = Math.max(leftSafe + hw, Math.min(rightSafe - hw, pt.x));
+      return { n, pt, pr, hw, hh, x: clampedX, y: baseY, baseY };
+    });
+
+    for (let iter = 0; iter < 6; iter++) {
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i];
+          const b = boxes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const ox = (a.hw + b.hw) - Math.abs(dx);
+          const oy = (a.hh + b.hh) - Math.abs(dy);
+          if (ox > 0 && oy > 0) {
+            const dirY = dy === 0 ? (a.pt.y <= b.pt.y ? 1 : -1) : (dy > 0 ? 1 : -1);
+            const push = oy * 0.54;
+            a.y -= dirY * push;
+            b.y += dirY * push;
+          }
+        }
+      }
+      for (const b of boxes) {
+        const minY = 92 + b.hh;
+        const maxY = ch - 68 - b.hh;
+        b.y = Math.max(minY, Math.min(maxY, b.y));
+      }
+    }
+
     for (let i = 0; i < projected.length; i++) {
       const { n, pt, tDepth, isLit, pr } = projected[i];
+      const box = boxes[i];
       drawPlanet(n, pt.x, pt.y, pr, isLit);
 
       const opacity = isLit ? 1 : (0.62 + tDepth * 0.38);
@@ -1171,12 +1208,13 @@
         n.hitEl.style.height = `${hitSize}px`;
       }
 
-      const hw = (n.halfW || 68) + 12;
-      const labelShift = pt.x < hw ? (hw - pt.x) : (pt.x > cw - hw ? (cw - hw - pt.x) : 0);
+      const labelShiftX = box.x - pt.x;
+      const labelShiftY = box.y - box.baseY;
 
       n.el.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0)`;
       n.el.style.setProperty('--planet-r', `${pr.toFixed(1)}px`);
-      n.el.style.setProperty('--tag-shift', `${labelShift.toFixed(1)}px`);
+      n.el.style.setProperty('--tag-shift', `${labelShiftX.toFixed(1)}px`);
+      n.el.style.setProperty('--tag-y', `${labelShiftY.toFixed(1)}px`);
       n.el.style.opacity = opacity.toFixed(3);
       n.el.style.zIndex = String(isLit ? 120 : Math.round(30 + tDepth * 50));
       n.el.classList.toggle('is-back', pt.z < -0.25 && !isLit);

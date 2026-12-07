@@ -2422,7 +2422,7 @@ html.js body.page-home {
 .page-home .bar--home {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 40;
+  z-index: 150;
   min-height: auto;
   padding: clamp(12px, 2vh, 20px) var(--pad);
   background: transparent;
@@ -2432,6 +2432,7 @@ html.js body.page-home {
   pointer-events: none;
 }
 .page-home .bar--home .who,
+.page-home .bar--home .bar-panels,
 .page-home .bar--home .bar-tools {
   pointer-events: auto;
 }
@@ -2993,19 +2994,21 @@ html.js .sky--cosmos .planet-node[data-project] .name-row {
 .planet-tag {
   position: absolute;
   left: 0;
-  top: calc(var(--planet-r, 22px) + 12px);
-  transform: translate(calc(-50% + var(--tag-shift, 0px)), 0);
+  top: calc(var(--planet-r, 22px) + 11px);
+  transform: translate(calc(-50% + var(--tag-shift, 0px)), var(--tag-y, 0px));
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 11px 5px 6px;
+  width: max-content;
+  max-width: 216px;
+  padding: 6px 12px 6px 7px;
   border: 1px solid rgb(238 242 248 / .12);
-  border-radius: 999px;
-  background: rgb(7 15 29 / .76);
+  border-radius: 14px;
+  background: rgb(7 15 29 / .80);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 8px 22px -10px rgb(0 0 0 / .82);
-  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .22s var(--ease), box-shadow .22s var(--ease);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .22s var(--ease);
 }
 
 .planet-badge {
@@ -3040,20 +3043,22 @@ html.js .sky--cosmos .planet-node[data-project] .name-row {
 .sky--cosmos .planet-node .lbl {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  white-space: nowrap;
+  gap: 2px;
+  min-width: 0;
   animation: none;
 }
 .sky--cosmos .planet-node .name {
   font: italic 400 1.02rem/1.12 var(--serif);
   color: var(--ink);
   text-shadow: none;
+  white-space: nowrap;
 }
 .sky--cosmos .planet-node .desig {
-  font: 400 .68rem/1.15 var(--mono);
-  letter-spacing: .02em;
+  font: 400 .68rem/1.24 var(--mono);
+  letter-spacing: .01em;
   color: color-mix(in srgb, var(--c, var(--ink-2)), var(--ink) 36%);
   text-shadow: none;
+  white-space: normal;
 }
 .sky--cosmos .planet-node .star-arrow {
   width: 12px;
@@ -3069,7 +3074,7 @@ html.js .sky--cosmos .planet-node[data-project] .name-row {
 .sky--cosmos .planet-node.kin .planet-tag {
   border-color: color-mix(in srgb, var(--c, var(--ink)), transparent 18%);
   background: rgb(12 24 44 / .92);
-  transform: translate(calc(-50% + var(--tag-shift, 0px)), -2px);
+  transform: translate(calc(-50% + var(--tag-shift, 0px)), calc(var(--tag-y, 0px) - 2px));
   box-shadow:
     0 12px 28px -10px rgb(0 0 0 / .88),
     0 0 0 1px color-mix(in srgb, var(--c, var(--ink)), transparent 62%);
@@ -3107,6 +3112,7 @@ html.js .sky--cosmos .planet-node[data-project] .name-row {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  pointer-events: auto;
 }
 .bar-toggle {
   display: inline-flex;
