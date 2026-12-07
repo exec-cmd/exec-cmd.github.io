@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">hasher logo</title>
+  <rect width="256" height="256" rx="56" fill="#111827"/>
+  <g fill="none" stroke="#B7F34A" stroke-linecap="round" stroke-linejoin="round" stroke-width="18">
+    <path d="M91 66 75 190M159 66l-16 124M61 105h134M56 151h134"/>
+  </g>
+  <circle cx="185" cy="70" r="11" fill="#F8FAFC"/>
+</svg>
