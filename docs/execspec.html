@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="execspec — software by root@exec" data-ru="execspec — проекты root@exec">execspec — software by root@exec</title>
-<meta name="description" data-en="A lightweight spec-driven workflow for AI coding agents: a local Go CLI and bundled skill that maintain a private Markdown spec/ folder while you steer decisions in chat." data-ru="Лёгкий spec-driven процесс для ИИ-агентов: локальный CLI на Go и встроенный навык ведут приватную папку spec/ в Markdown, пока вы управляете решениями в чате." content="A lightweight spec-driven workflow for AI coding agents: a local Go CLI and bundled skill that maintain a private Markdown spec/ folder while you steer decisions in chat.">
+<meta name="description" data-en="Local Go CLI and bundled skill for AI coding agents that keep Markdown plans and project notes in a private spec/ folder while you discuss decisions in chat." data-ru="Локальный CLI на Go и навык для ИИ-агентов: ведут планы и заметки по проекту в приватной папке spec/ (Markdown), а решения вы обсуждаете в чате." content="Local Go CLI and bundled skill for AI coding agents that keep Markdown plans and project notes in a private spec/ folder while you discuss decisions in chat.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08111f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308111f'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23eef2f8' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23eef2f8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>
   (function () {
     var m = /[?&]lang=(ru|en)\b/.exec(location.search);
@@ -62,7 +62,7 @@
           <h1 id="h-proj">execspec</h1>
         </div>
       </header>
-      <p class="lead"><span class="en" lang="en">Keeps projects organized when building with AI assistants — you discuss decisions in chat while the tool maintains clear plans and project notes in a private folder.</span><span class="ru" lang="ru">Помогает вести разработку вместе с ИИ-помощниками: вы обсуждаете задачи в чате, а инструмент сам поддерживает понятный план и документацию проекта в закрытой папке.</span></p>
+      <p class="lead"><span class="en" lang="en">Tracks project plans and notes in a private folder while you discuss and approve changes with an AI assistant in chat.</span><span class="ru" lang="ru">Помогает вести проекты с ИИ-агентами: вы обсуждаете решения в чате, а планы и заметки хранятся в приватной папке на диске.</span></p>
       <div class="proj-actions">
         <a class="action-btn action-btn--primary" href="https://github.com/exec-cmd/execspec"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
         <button class="action-btn" type="button" data-open-history aria-haspopup="dialog" aria-controls="history-dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="en" lang="en">Release history</span><span class="ru" lang="ru">История релизов</span><span class="badge-count">2</span></button>
@@ -122,15 +122,15 @@
   <div class="proj-body">
     <section class="project-story" aria-labelledby="h-story-execspec" data-reveal>
       <h2 class="sub-head" id="h-story-execspec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About</span><span class="ru" lang="ru">О проекте</span></h2>
-      <p><span class="en" lang="en">execspec combines a small local command-line tool (<code>xspec</code>) with ready-made instructions for AI assistants, keeping all project plans and rules inside a private <code>spec/</code> folder that never gets uploaded to GitHub.</span><span class="ru" lang="ru">execspec объединяет небольшую локальную программу (<code>xspec</code>) и готовый набор правил для ИИ-агентов, храня планы и описание проекта в приватной папке <code>spec/</code>, которая не попадает в публичный репозиторий.</span></p>
-      <p><span class="en" lang="en">You don't have to fill out checklists or edit documentation by hand: you simply discuss ideas and approve plans in chat, while the AI reads the project context at the start of each session and keeps everything up to date.</span><span class="ru" lang="ru">Вам не нужно вручную заполнять чеклисты и править документацию: вы просто обсуждаете идеи и подтверждаете план в чате, а ИИ сам читает контекст проекта в начале работы и держит все записи актуальными.</span></p>
+      <p><span class="en" lang="en">execspec pairs a local command-line tool (<code>xspec</code>) with instructions for AI assistants. Project plans and rules stay in a private <code>spec/</code> folder that never goes to GitHub.</span><span class="ru" lang="ru">execspec объединяет локальную утилиту <code>xspec</code> и набор правил для ИИ-агентов. Все планы и правила проекта лежат в приватной папке <code>spec/</code> и не попадают в публичный репозиторий.</span></p>
+      <p><span class="en" lang="en">You discuss ideas and approve plans in chat without updating checklists by hand. At the start of each session, the assistant reads the project context and updates the files as work goes on.</span><span class="ru" lang="ru">Заполнять чеклисты и править документацию вручную не нужно: вы обсуждаете идеи и подтверждаете план в чате, а агент в начале сессии читает контекст проекта и сам обновляет записи по ходу работы.</span></p>
     </section>
     <section class="project-caps" aria-labelledby="h-body-execspec" data-reveal style="--delay: 80ms">
       <h2 class="sub-head" id="h-body-execspec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Capabilities</span><span class="ru" lang="ru">Возможности</span></h2>
       <ul class="caps">
-        <li><span class="en" lang="en"><strong>Fully offline CLI</strong> — a standalone Go binary that manages spec files locally without making any LLM or network calls.</span><span class="ru" lang="ru"><strong>Полностью локальный CLI</strong> — автономный бинарник на Go работает с файлами на диске без запросов к LLM и выхода в сеть.</span></li>
-        <li><span class="en" lang="en"><strong>Structured spec loop</strong> — tracks a project constitution, living system overview, open ideas, and numbered update batches with history.</span><span class="ru" lang="ru"><strong>Чёткий цикл спецификаций</strong> — хранит конституцию проекта, актуальную карту системы, открытые идеи и номерные задачи с историей.</span></li>
-        <li><span class="en" lang="en"><strong>Ready-to-install skill</strong> — installs globally or per repository for Claude, Antigravity, and Agents workflows.</span><span class="ru" lang="ru"><strong>Встроенный навык агента</strong> — устанавливается локально в проект или глобально для Claude, Antigravity и Agents.</span></li>
+        <li><span class="en" lang="en"><strong>Offline Go binary.</strong> Manages spec files on disk without making network or LLM calls.</span><span class="ru" lang="ru"><strong>Локальный CLI на Go.</strong> Автономный бинарник работает только с файлами на диске, без сети и запросов к LLM.</span></li>
+        <li><span class="en" lang="en"><strong>Spec structure.</strong> Stores the project constitution, system overview, open ideas, and numbered update batches with history.</span><span class="ru" lang="ru"><strong>Структура спецификаций.</strong> Хранит конституцию проекта, обзор системы, открытые идеи и номерные задачи с историей.</span></li>
+        <li><span class="en" lang="en"><strong>Bundled agent skill.</strong> Installs globally or per repository for Claude, Antigravity, and Agents.</span><span class="ru" lang="ru"><strong>Навык для агентов.</strong> Ставится глобально или в отдельный репозиторий для Claude, Antigravity и Agents.</span></li>
       </ul>
     </section>
   </div>
@@ -178,6 +178,6 @@
     <div class="horizon-dust"></div>
   </div>
 </footer>
-<script src="main.js?v=3" defer></script>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>

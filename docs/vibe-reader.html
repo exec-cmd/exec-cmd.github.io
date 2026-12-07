@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="vibe-reader — software by root@exec" data-ru="vibe-reader — проекты root@exec">vibe-reader — software by root@exec</title>
-<meta name="description" data-en="A Linux desktop book reader built with Rust and Tauri 2 that pairs EPUB, FB2, Markdown, TXT, HTML, and PDF with per-book visual atmospheres and ambient sound." data-ru="Настольная читалка под Linux на Rust и Tauri 2 для EPUB, FB2, Markdown, TXT, HTML и PDF — с индивидуальной атмосферой и фоновым звуком для каждой книги." content="A Linux desktop book reader built with Rust and Tauri 2 that pairs EPUB, FB2, Markdown, TXT, HTML, and PDF with per-book visual atmospheres and ambient sound.">
+<meta name="description" data-en="Linux desktop book reader built with Rust and Tauri 2 for EPUB, FB2, Markdown, TXT, HTML, and PDF, with per-book themes and ambient sound." data-ru="Настольная читалка для Linux на Rust и Tauri 2: открывает EPUB, FB2, Markdown, TXT, HTML и PDF, запоминает оформление и фоновый звук для каждой книги." content="Linux desktop book reader built with Rust and Tauri 2 for EPUB, FB2, Markdown, TXT, HTML, and PDF, with per-book themes and ambient sound.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08111f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308111f'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23eef2f8' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23eef2f8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>
   (function () {
     var m = /[?&]lang=(ru|en)\b/.exec(location.search);
@@ -62,7 +62,7 @@
           <h1 id="h-proj">vibe-reader</h1>
         </div>
       </header>
-      <p class="lead"><span class="en" lang="en">A cozy desktop book reader for Linux where every book can have its own color mood, fonts, weather effects, and background sound.</span><span class="ru" lang="ru">Уютная программа для чтения книг на Linux: для каждой книги можно настроить свою цветовую атмосферу, шрифты, дождь или снег на фоне и фоновый звук.</span></p>
+      <p class="lead"><span class="en" lang="en">A desktop book reader for Linux where each book keeps its own color palette, fonts, rain or snow effects, and background sound.</span><span class="ru" lang="ru">Читалка книг для Linux: для каждой книги можно задать палитру, шрифты, эффект дождя или снега и фоновый звук.</span></p>
       <div class="proj-actions">
         <a class="action-btn action-btn--primary" href="https://github.com/exec-cmd/vibe-reader"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
         <button class="action-btn" type="button" data-open-history aria-haspopup="dialog" aria-controls="history-dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="en" lang="en">Release history</span><span class="ru" lang="ru">История релизов</span><span class="badge-count">1</span></button>
@@ -132,15 +132,15 @@
   <div class="proj-body">
     <section class="project-story" aria-labelledby="h-story-vibe-reader" data-reveal>
       <h2 class="sub-head" id="h-story-vibe-reader"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About</span><span class="ru" lang="ru">О проекте</span></h2>
-      <p><span class="en" lang="en">vibe-reader opens popular book formats (EPUB, FB2, PDF, Markdown, TXT, and HTML) from a visual bookshelf, remembering a personal color palette, font pair, gentle rain or snow, and ambient audio for each book.</span><span class="ru" lang="ru">vibe-reader открывает популярные форматы книг (EPUB, FB2, PDF, Markdown, TXT и HTML) прямо с визуальной книжной полки и запоминает для каждой книги свою палитру, шрифты, дождь или снег и фоновый звук.</span></p>
-      <p><span class="en" lang="en">The app itself has no built-in AI. Instead, you can connect an external AI assistant to discuss the exact chapter you are reading — without ever seeing spoilers from later pages.</span><span class="ru" lang="ru">Внутри самой читалки нет встроенной нейросети — при желании к ней можно подключить внешнего ИИ-помощника, чтобы обсуждать прочитанную главу без спойлеров о том, что будет дальше.</span></p>
+      <p><span class="en" lang="en">vibe-reader opens EPUB, FB2, PDF, Markdown, TXT, and HTML books from a bookshelf library and saves a separate color palette, font pair, rain or snow effect, and ambient sound for each book.</span><span class="ru" lang="ru">vibe-reader открывает книги в форматах EPUB, FB2, PDF, Markdown, TXT и HTML с книжной полки. Для каждой книги программа запоминает палитру, пару шрифтов, дождь или снег и фоновый звук.</span></p>
+      <p><span class="en" lang="en">The app has no built-in AI. You can connect an external AI assistant to discuss the chapter you are reading without spoilers from later pages.</span><span class="ru" lang="ru">Встроенной нейросети в программе нет, но к ней можно подключить внешнего ИИ-помощника, чтобы обсуждать текущую главу без спойлеров по дальнейшему тексту.</span></p>
     </section>
     <section class="project-caps" aria-labelledby="h-body-vibe-reader" data-reveal style="--delay: 80ms">
       <h2 class="sub-head" id="h-body-vibe-reader"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Capabilities</span><span class="ru" lang="ru">Возможности</span></h2>
       <ul class="caps">
-        <li><span class="en" lang="en"><strong>Fiction and technical reading</strong> — switch between two-page book spreads and scroll mode with syntax highlighting, KaTeX math, and PDF outlines.</span><span class="ru" lang="ru"><strong>Проза и техническая литература</strong> — книжные развороты или режим скролла с подсветкой кода, формулами KaTeX и оглавлением PDF.</span></li>
-        <li><span class="en" lang="en"><strong>Seven atmosphere presets</strong> — pick a mood from <code>study</code> to <code>storm</code> with subtle weather effects and one-key ambient audio.</span><span class="ru" lang="ru"><strong>Семь пресетов атмосферы</strong> — готовые темы от <code>study</code> до <code>storm</code> с погодными эффектами и включением фонового звука одной клавишей.</span></li>
-        <li><span class="en" lang="en"><strong>Keyboard-driven flow</strong> — navigate through a command palette, optional Vim bindings, translator hotkeys, and six Cyrillic fonts.</span><span class="ru" lang="ru"><strong>Управление с клавиатуры</strong> — палитра команд, опциональные Vim-привязки, горячие клавиши перевода и шесть кириллических шрифтов.</span></li>
+        <li><span class="en" lang="en"><strong>Fiction and technical books.</strong> Two-page spreads or scroll mode, with code syntax highlighting, KaTeX math, and PDF outlines.</span><span class="ru" lang="ru"><strong>Проза и техническая литература.</strong> Двухстраничные развороты или режим прокрутки, подсветка кода, формулы KaTeX и оглавление PDF.</span></li>
+        <li><span class="en" lang="en"><strong>Seven atmosphere presets.</strong> Themes from <code>study</code> to <code>storm</code> with weather effects and one-key ambient audio.</span><span class="ru" lang="ru"><strong>Семь готовых пресетов.</strong> Темы от <code>study</code> до <code>storm</code> с погодными эффектами и фоновым звуком по одной клавише.</span></li>
+        <li><span class="en" lang="en"><strong>Keyboard navigation and fonts.</strong> Command palette, optional Vim bindings, translator hotkeys, and six Cyrillic fonts.</span><span class="ru" lang="ru"><strong>Управление с клавиатуры и шрифты.</strong> Палитра команд, клавиши Vim по желанию, горячие клавиши перевода и шесть кириллических шрифтов.</span></li>
       </ul>
     </section>
   </div>
@@ -180,6 +180,6 @@
     <div class="horizon-dust"></div>
   </div>
 </footer>
-<script src="main.js?v=3" defer></script>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>

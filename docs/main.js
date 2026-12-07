@@ -619,10 +619,12 @@
     const id = el.dataset.project;
     const spec = PLANET_SPECS[id] || PLANET_SPECS['execspec'];
     const hitEl = el.querySelector('.planet-hit');
+    const tagEl = el.querySelector('.planet-tag');
     return {
       id,
       el,
       hitEl,
+      tagEl,
       spec,
       angle: spec.angle,
       accent: '',
@@ -630,7 +632,12 @@
       sy: 0,
       z: 0,
       pr: spec.radius,
-      halfW: 72,
+      halfW: 84,
+      tagH: 48,
+      lastHitSize: 0,
+      lastZ: -1,
+      smoothX: null,
+      smoothY: null,
     };
   });
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
@@ -1203,20 +1210,32 @@
 
       const opacity = isLit ? 1 : (0.62 + tDepth * 0.38);
       const hitSize = Math.max(44, Math.round(pr * 2.25));
-      if (n.hitEl) {
+      if (n.hitEl && hitSize !== n.lastHitSize) {
+        n.lastHitSize = hitSize;
         n.hitEl.style.width = `${hitSize}px`;
         n.hitEl.style.height = `${hitSize}px`;
       }
 
-      const labelShiftX = box.x - pt.x;
-      const labelShiftY = box.y - box.baseY;
+      const targetX = box.x - pt.x;
+      const targetY = pr + 11 + (box.y - box.baseY);
+      if (n.smoothX === null || still.matches) {
+        n.smoothX = targetX;
+        n.smoothY = targetY;
+      } else {
+        n.smoothX += (targetX - n.smoothX) * 0.22;
+        n.smoothY += (targetY - n.smoothY) * 0.22;
+      }
 
       n.el.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0)`;
-      n.el.style.setProperty('--planet-r', `${pr.toFixed(1)}px`);
-      n.el.style.setProperty('--tag-shift', `${labelShiftX.toFixed(1)}px`);
-      n.el.style.setProperty('--tag-y', `${labelShiftY.toFixed(1)}px`);
-      n.el.style.opacity = opacity.toFixed(3);
-      n.el.style.zIndex = String(isLit ? 120 : Math.round(30 + tDepth * 50));
+      if (n.tagEl) {
+        n.tagEl.style.transform = `translate3d(calc(-50% + ${n.smoothX.toFixed(1)}px), ${n.smoothY.toFixed(1)}px, 0)`;
+      }
+      n.el.style.opacity = opacity.toFixed(2);
+      const nextZ = isLit ? 120 : Math.round(30 + tDepth * 50);
+      if (nextZ !== n.lastZ) {
+        n.lastZ = nextZ;
+        n.el.style.zIndex = String(nextZ);
+      }
       n.el.classList.toggle('is-back', pt.z < -0.25 && !isLit);
     }
   };
