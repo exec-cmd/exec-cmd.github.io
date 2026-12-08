@@ -6,9 +6,9 @@
 <title data-en="Small projects — software by root@exec" data-ru="Маленькие проекты — проекты root@exec">Small projects — software by root@exec</title>
 <meta name="description" data-en="Four small tools by root@exec: dupe, hasher, txtpix, and Dux Translate, with screenshots and source code on GitHub." data-ru="Четыре небольших инструмента root@exec: dupe, hasher, txtpix и Dux Translate. Скриншоты и исходный код на GitHub." content="Four small tools by root@exec: dupe, hasher, txtpix, and Dux Translate, with screenshots and source code on GitHub.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#08111f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308111f'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23eef2f8' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23eef2f8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23f0eee6' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f0eee6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>
   (function () {
     var m = /[?&]lang=(ru|en)\b/.exec(location.search);
@@ -54,114 +54,124 @@
 
 <main id="main">
 <section class="proj" aria-labelledby="h-proj">
-  <header class="proj-head">
-    <span class="proj-logo-wrap proj-logo-wrap--cluster" aria-hidden="true">
-      <svg class="cluster-ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 11 16 16 24 10M16 16 21 24M16 16 8 22" stroke="currentColor" stroke-width="1.2" stroke-opacity=".45" fill="none"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/><circle cx="9" cy="11" r="1.9" fill="currentColor" fill-opacity=".88"/><circle cx="24" cy="10" r="1.7" fill="currentColor" fill-opacity=".82"/><circle cx="21" cy="24" r="1.8" fill="currentColor" fill-opacity=".85"/><circle cx="8" cy="22" r="1.5" fill="currentColor" fill-opacity=".75"/></svg>
-    </span>
-    <div class="proj-id">
-      <h1 id="h-proj"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Маленькие проекты</span></h1>
-      <p class="proj-sub"><span class="en" lang="en">4 focused tools</span><span class="ru" lang="ru">4 компактных инструмента</span></p>
-    </div>
-  </header>
-  <p class="lead"><span class="en" lang="en">Four small tools: removing duplicate files, checking file checksums, translating from the desktop bar, and turning images into text art.</span><span class="ru" lang="ru">Четыре небольших инструмента: удаление дубликатов, проверка контрольных сумм, переводчик для рабочего стола и текстовая графика из картинок.</span></p>
+  <div class="proj-hero-main">
+    <header class="proj-head">
+      <span class="proj-logo-wrap proj-logo-wrap--cluster" aria-hidden="true">
+        <svg class="cluster-ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 11 16 16 24 10M16 16 21 24M16 16 8 22" stroke="currentColor" stroke-width="1.2" stroke-opacity=".45" fill="none"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/><circle cx="9" cy="11" r="1.9" fill="currentColor" fill-opacity=".88"/><circle cx="24" cy="10" r="1.7" fill="currentColor" fill-opacity=".82"/><circle cx="21" cy="24" r="1.8" fill="currentColor" fill-opacity=".85"/><circle cx="8" cy="22" r="1.5" fill="currentColor" fill-opacity=".75"/></svg>
+      </span>
+      <div class="proj-id">
+        <h1 id="h-proj"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Маленькие проекты</span></h1>
+        <p class="proj-sub"><span class="en" lang="en">4 focused tools</span><span class="ru" lang="ru">4 компактные утилиты</span></p>
+      </div>
+    </header>
+    <p class="lead"><span class="en" lang="en">Small single-purpose tools written for everyday tasks: deduplicating files, hashing, terminal image art, and desktop translation.</span><span class="ru" lang="ru">Небольшие утилиты под конкретные повседневные задачи: чистка дубликатов, хеши файлов, картинки в терминале и переводчик для рабочего стола.</span></p>
+  </div>
 
   <div class="cluster-grid">
     <article class="cluster-card" data-project="dupe" data-lang="go" aria-labelledby="h-sp-dupe" data-reveal style="--delay: 0ms">
-      <div class="cluster-card-head">
-        <span class="cat-logo"><i class="corner corner--tl" aria-hidden="true"></i><i class="corner corner--tr" aria-hidden="true"></i><i class="corner corner--bl" aria-hidden="true"></i><i class="corner corner--br" aria-hidden="true"></i><img src="assets/dupe-logo.svg" width="28" height="28" alt="" loading="lazy" decoding="async"></span>
-        <h2 id="h-sp-dupe"><a href="dupe.html">dupe</a></h2>
-      </div>
-      <p class="cluster-card-desc"><span class="en" lang="en">Finds and removes duplicate files in a folder by content, even when filenames differ, keeping the first copy found.</span><span class="ru" lang="ru">Находит и удаляет дубликаты в папке по содержимому, даже если имена разные, и оставляет первый найденный файл.</span></p>
-      <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
-        <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 39; --language-color: #00add8"></span><span class="lang-segment" style="--share: 34; --language-color: #89e051"></span><span class="lang-segment" style="--share: 24; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 3; --language-color: #427819"></span></div>
-        <ul class="lang-key">
-          <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">39%</span></li>
-          <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">34%</span></li>
-          <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">24%</span></li>
-          <li><span class="lang-more">+1</span></li>
-        </ul>
-      </div>
-      <figure class="cluster-shot">
-        <a href="assets/dupe-dedup.png"><img src="assets/dupe-dedup.png" width="1081" height="470" decoding="async" alt="dupe deduplication run" data-alt-en="dupe deduplication run" data-alt-ru="Запуск удаления дубликатов в dupe"></a>
-        <figcaption><span class="en" lang="en">Deduplication run</span><span class="ru" lang="ru">Удаление дубликатов</span></figcaption>
-      </figure>
-      <div class="cluster-card-links">
-        <a class="action-btn action-btn--primary" href="dupe.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <a class="action-btn" href="https://github.com/exec-cmd/dupe"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+      <div class="cluster-card-inner">
+        <div class="cluster-card-head">
+          <span class="cat-logo"><img src="assets/dupe-logo.svg" width="24" height="24" alt=""></span>
+          <h2 id="h-sp-dupe"><a href="dupe.html">dupe</a></h2>
+        </div>
+        <p class="cluster-card-desc"><span class="en" lang="en">Finds duplicate files by SHA-256 content hash and removes extra copies even when filenames differ.</span><span class="ru" lang="ru">Находит одинаковые файлы по SHA-256 и удаляет лишние копии, даже если у них разные имена.</span></p>
+        <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
+          <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 39; --language-color: #00add8"></span><span class="lang-segment" style="--share: 34; --language-color: #89e051"></span><span class="lang-segment" style="--share: 24; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 3; --language-color: #427819"></span></div>
+          <ul class="lang-key">
+            <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">39%</span></li>
+            <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">34%</span></li>
+            <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">24%</span></li>
+            <li><span class="lang-more">+1</span></li>
+          </ul>
+        </div>
+        <figure class="cluster-shot">
+          <a href="assets/dupe-dedup.png"><img src="assets/dupe-dedup.png" width="1081" height="470" alt="dupe deduplication run" data-alt-en="dupe deduplication run" data-alt-ru="Запуск удаления дубликатов в dupe"></a>
+          <figcaption><span class="en" lang="en">Deduplication run</span><span class="ru" lang="ru">Удаление дубликатов</span></figcaption>
+        </figure>
+        <div class="cluster-card-links">
+          <a class="action-btn action-btn--primary" href="dupe.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="action-btn" href="https://github.com/exec-cmd/dupe"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+        </div>
       </div>
     </article>
 
     <article class="cluster-card" data-project="hasher" data-lang="go" aria-labelledby="h-sp-hasher" data-reveal style="--delay: 70ms">
-      <div class="cluster-card-head">
-        <span class="cat-logo"><i class="corner corner--tl" aria-hidden="true"></i><i class="corner corner--tr" aria-hidden="true"></i><i class="corner corner--bl" aria-hidden="true"></i><i class="corner corner--br" aria-hidden="true"></i><img src="assets/hasher-logo.svg" width="28" height="28" alt="" loading="lazy" decoding="async"></span>
-        <h2 id="h-sp-hasher"><a href="hasher.html">hasher</a></h2>
-      </div>
-      <p class="cluster-card-desc"><span class="en" lang="en">Calculates SHA-256, SHA-512, or MD5 checksums for files with one command across Linux, macOS, and Windows.</span><span class="ru" lang="ru">Считает контрольные суммы файлов (SHA-256, SHA-512 или MD5) одной командой на Linux, macOS и Windows.</span></p>
-      <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
-        <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 43; --language-color: #00add8"></span><span class="lang-segment" style="--share: 32; --language-color: #89e051"></span><span class="lang-segment" style="--share: 23; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 2; --language-color: #427819"></span></div>
-        <ul class="lang-key">
-          <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">43%</span></li>
-          <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">32%</span></li>
-          <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">23%</span></li>
-          <li><span class="lang-more">+1</span></li>
-        </ul>
-      </div>
-      <figure class="cluster-shot">
-        <a href="assets/hasher-usage.png"><img src="assets/hasher-usage.png" width="1316" height="648" decoding="async" alt="hasher CLI usage example" data-alt-en="hasher CLI usage example" data-alt-ru="Пример работы hasher в терминале"></a>
-        <figcaption><span class="en" lang="en">hasher in the terminal</span><span class="ru" lang="ru">hasher в терминале</span></figcaption>
-      </figure>
-      <div class="cluster-card-links">
-        <a class="action-btn action-btn--primary" href="hasher.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <a class="action-btn" href="https://github.com/exec-cmd/hasher"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+      <div class="cluster-card-inner">
+        <div class="cluster-card-head">
+          <span class="cat-logo"><img src="assets/hasher-logo.svg" width="24" height="24" alt=""></span>
+          <h2 id="h-sp-hasher"><a href="hasher.html">hasher</a></h2>
+        </div>
+        <p class="cluster-card-desc"><span class="en" lang="en">One cross-platform command for SHA-256, SHA-512, and MD5 checksums, printing only the hex digest.</span><span class="ru" lang="ru">Одна команда для SHA-256, SHA-512 и MD5 на всех ОС: печатает в stdout только сам хеш.</span></p>
+        <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
+          <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 43; --language-color: #00add8"></span><span class="lang-segment" style="--share: 32; --language-color: #89e051"></span><span class="lang-segment" style="--share: 23; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 2; --language-color: #427819"></span></div>
+          <ul class="lang-key">
+            <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">43%</span></li>
+            <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">32%</span></li>
+            <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">23%</span></li>
+            <li><span class="lang-more">+1</span></li>
+          </ul>
+        </div>
+        <figure class="cluster-shot">
+          <a href="assets/hasher-usage.png"><img src="assets/hasher-usage.png" width="1316" height="648" alt="hasher CLI usage example" data-alt-en="hasher CLI usage example" data-alt-ru="Пример работы hasher в терминале"></a>
+          <figcaption><span class="en" lang="en">hasher in the terminal</span><span class="ru" lang="ru">hasher в терминале</span></figcaption>
+        </figure>
+        <div class="cluster-card-links">
+          <a class="action-btn action-btn--primary" href="hasher.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="action-btn" href="https://github.com/exec-cmd/hasher"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+        </div>
       </div>
     </article>
 
     <article class="cluster-card" data-project="txtpix" data-lang="go" aria-labelledby="h-sp-txtpix" data-reveal style="--delay: 140ms">
-      <div class="cluster-card-head">
-        <span class="cat-logo"><i class="corner corner--tl" aria-hidden="true"></i><i class="corner corner--tr" aria-hidden="true"></i><i class="corner corner--bl" aria-hidden="true"></i><i class="corner corner--br" aria-hidden="true"></i><img src="assets/txtpix-logo.svg" width="28" height="28" alt="" loading="lazy" decoding="async"></span>
-        <h2 id="h-sp-txtpix"><a href="txtpix.html">txtpix</a></h2>
-      </div>
-      <p class="cluster-card-desc"><span class="en" lang="en">Draws PNG, JPEG, and GIF images as text art sized to your terminal window, and converts files to and from Base64.</span><span class="ru" lang="ru">Рисует PNG, JPEG и GIF символами в терминале под ширину окна и конвертирует файлы в Base64 и обратно.</span></p>
-      <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
-        <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 59; --language-color: #00add8"></span><span class="lang-segment" style="--share: 23; --language-color: #89e051"></span><span class="lang-segment" style="--share: 16; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 2; --language-color: #427819"></span></div>
-        <ul class="lang-key">
-          <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">59%</span></li>
-          <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">23%</span></li>
-          <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">16%</span></li>
-          <li><span class="lang-more">+1</span></li>
-        </ul>
-      </div>
-      <figure class="cluster-shot">
-        <a href="assets/txtpix-unicode.png"><img src="assets/txtpix-unicode.png" width="898" height="426" decoding="async" alt="txtpix Unicode half-block output" data-alt-en="txtpix Unicode half-block output" data-alt-ru="Вывод txtpix в режиме Unicode-полублоков"></a>
-        <figcaption><span class="en" lang="en">Unicode half-block output</span><span class="ru" lang="ru">Вывод Unicode-полублоками</span></figcaption>
-      </figure>
-      <div class="cluster-card-links">
-        <a class="action-btn action-btn--primary" href="txtpix.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <a class="action-btn" href="https://github.com/exec-cmd/txtpix"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+      <div class="cluster-card-inner">
+        <div class="cluster-card-head">
+          <span class="cat-logo"><img src="assets/txtpix-logo.svg" width="24" height="24" alt=""></span>
+          <h2 id="h-sp-txtpix"><a href="txtpix.html">txtpix</a></h2>
+        </div>
+        <p class="cluster-card-desc"><span class="en" lang="en">Renders PNG, JPEG, and GIF images as terminal text art and handles Base64 file conversion.</span><span class="ru" lang="ru">Рисует PNG, JPEG и GIF символами прямо в терминале и переводит файлы в Base64 и обратно.</span></p>
+        <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
+          <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 59; --language-color: #00add8"></span><span class="lang-segment" style="--share: 23; --language-color: #89e051"></span><span class="lang-segment" style="--share: 16; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 2; --language-color: #427819"></span></div>
+          <ul class="lang-key">
+            <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">59%</span></li>
+            <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">23%</span></li>
+            <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">16%</span></li>
+            <li><span class="lang-more">+1</span></li>
+          </ul>
+        </div>
+        <figure class="cluster-shot">
+          <a href="assets/txtpix-unicode.png"><img src="assets/txtpix-unicode.png" width="898" height="426" alt="txtpix Unicode half-block output" data-alt-en="txtpix Unicode half-block output" data-alt-ru="Вывод txtpix в режиме Unicode-полублоков"></a>
+          <figcaption><span class="en" lang="en">Unicode half-block output</span><span class="ru" lang="ru">Вывод Unicode-полублоками</span></figcaption>
+        </figure>
+        <div class="cluster-card-links">
+          <a class="action-btn action-btn--primary" href="txtpix.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="action-btn" href="https://github.com/exec-cmd/txtpix"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+        </div>
       </div>
     </article>
 
     <article class="cluster-card" data-project="dux-translator" data-lang="qml" aria-labelledby="h-sp-dux" data-reveal style="--delay: 210ms">
-      <div class="cluster-card-head">
-        <span class="cat-logo"><i class="corner corner--tl" aria-hidden="true"></i><i class="corner corner--tr" aria-hidden="true"></i><i class="corner corner--bl" aria-hidden="true"></i><i class="corner corner--br" aria-hidden="true"></i><img src="assets/dux-translator-logo.svg" width="28" height="28" alt="" loading="lazy" decoding="async"></span>
-        <h2 id="h-sp-dux"><a href="dux-translator.html">Dux Translate</a></h2>
-      </div>
-      <p class="cluster-card-desc"><span class="en" lang="en">A translator plugin in the Dux Shell top bar and launcher on Linux. Handles text and clipboard screenshots via Google, DeepL, or OpenRouter vision models.</span><span class="ru" lang="ru">Плагин-переводчик для верхней панели и лаунчера Dux Shell на Linux. Работает с текстом и скриншотами из буфера обмена через Google, DeepL или vision-модели OpenRouter.</span></p>
-      <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
-        <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 55; --language-color: #44a51c"></span><span class="lang-segment" style="--share: 36; --language-color: #f1e05a"></span><span class="lang-segment" style="--share: 9; --language-color: #89e051"></span></div>
-        <ul class="lang-key">
-          <li><i class="lang-dot" style="background: #44a51c" aria-hidden="true"></i>QML <span class="lang-pct">55%</span></li>
-          <li><i class="lang-dot" style="background: #f1e05a" aria-hidden="true"></i>JavaScript <span class="lang-pct">36%</span></li>
-          <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">9%</span></li>
-        </ul>
-      </div>
-      <figure class="cluster-shot">
-        <a href="assets/dux-translator-popout.png"><img src="assets/dux-translator-popout.png" width="454" height="462" decoding="async" alt="Dux Translate popout in the top bar" data-alt-en="Dux Translate popout in the top bar" data-alt-ru="Окно Dux Translate в верхней панели"></a>
-        <figcaption><span class="en" lang="en">Popout in the top bar</span><span class="ru" lang="ru">Окно в верхней панели</span></figcaption>
-      </figure>
-      <div class="cluster-card-links">
-        <a class="action-btn action-btn--primary" href="dux-translator.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <a class="action-btn" href="https://github.com/exec-cmd/dux-translator"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+      <div class="cluster-card-inner">
+        <div class="cluster-card-head">
+          <span class="cat-logo"><img src="assets/dux-translator-logo.svg" width="24" height="24" alt=""></span>
+          <h2 id="h-sp-dux"><a href="dux-translator.html">Dux Translate</a></h2>
+        </div>
+        <p class="cluster-card-desc"><span class="en" lang="en">Top-bar and launcher translator plugin for the Dux Shell Linux desktop: text and clipboard screenshots.</span><span class="ru" lang="ru">Переводчик для верхней панели и лаунчера оболочки Dux Shell на Linux: переводит текст и скриншоты из буфера обмена.</span></p>
+        <div class="lang-breakdown" role="group" aria-label="Language share by source bytes" data-label-en="Language share by source bytes" data-label-ru="Доли языков по объёму кода">
+          <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 55; --language-color: #44a51c"></span><span class="lang-segment" style="--share: 36; --language-color: #f1e05a"></span><span class="lang-segment" style="--share: 9; --language-color: #89e051"></span></div>
+          <ul class="lang-key">
+            <li><i class="lang-dot" style="background: #44a51c" aria-hidden="true"></i>QML <span class="lang-pct">55%</span></li>
+            <li><i class="lang-dot" style="background: #f1e05a" aria-hidden="true"></i>JavaScript <span class="lang-pct">36%</span></li>
+            <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">9%</span></li>
+          </ul>
+        </div>
+        <figure class="cluster-shot">
+          <a href="assets/dux-translator-popout.png"><img src="assets/dux-translator-popout.png" width="454" height="462" alt="Dux Translate popout in the top bar" data-alt-en="Dux Translate popout in the top bar" data-alt-ru="Окно Dux Translate в верхней панели"></a>
+          <figcaption><span class="en" lang="en">Popout in the top bar</span><span class="ru" lang="ru">Окно в верхней панели</span></figcaption>
+        </figure>
+        <div class="cluster-card-links">
+          <a class="action-btn action-btn--primary" href="dux-translator.html"><span class="en" lang="en">Open page</span><span class="ru" lang="ru">Страница проекта</span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="action-btn" href="https://github.com/exec-cmd/dux-translator"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+        </div>
       </div>
     </article>
   </div>
@@ -181,6 +191,6 @@
     <div class="horizon-dust"></div>
   </div>
 </footer>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>

@@ -6,9 +6,9 @@
 <title data-en="insales-scraper — software by root@exec" data-ru="insales-scraper — проекты root@exec">insales-scraper — software by root@exec</title>
 <meta name="description" data-en="Python CLI that reads an InSales store sitemap and exports the full product catalog to JSON, CSV, XLSX, or TXT in one command." data-ru="Консольная утилита на Python: собирает товары по sitemap магазина на InSales и выгружает каталог в JSON, CSV, XLSX или TXT одной командой." content="Python CLI that reads an InSales store sitemap and exports the full product catalog to JSON, CSV, XLSX, or TXT in one command.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#08111f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308111f'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23eef2f8' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23eef2f8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23f0eee6' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f0eee6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>
   (function () {
     var m = /[?&]lang=(ru|en)\b/.exec(location.search);
@@ -62,7 +62,7 @@
           <h1 id="h-proj">insales-scraper</h1>
         </div>
       </header>
-      <p class="lead"><span class="en" lang="en">Exports the full product catalog from any InSales store in one command to Excel (XLSX), CSV, JSON, or a text file.</span><span class="ru" lang="ru">Выгружает каталог товаров из любого интернет-магазина на InSales одной командой в Excel (XLSX), CSV, JSON или текстовый файл.</span></p>
+      <p class="lead"><span class="en" lang="en">Pulls the full product catalog from any InSales store into Excel, CSV, JSON, or TXT.</span><span class="ru" lang="ru">Выгружает каталог любого магазина на InSales в Excel, CSV, JSON или TXT.</span></p>
       <div class="proj-actions">
         <a class="action-btn action-btn--primary" href="https://github.com/exec-cmd/insales-scraper"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
         <button class="action-btn" type="button" data-open-history aria-haspopup="dialog" aria-controls="history-dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="en" lang="en">Release history</span><span class="ru" lang="ru">История релизов</span><span class="badge-count">3</span></button>
@@ -70,29 +70,31 @@
     </div>
 
     <aside class="proj-panel" aria-label="Technical details" data-label-en="Technical details" data-label-ru="Технические детали">
-      <div class="lang-breakdown" role="group" aria-label="Share of source bytes" data-label-en="Share of source bytes" data-label-ru="Доли языков по объёму кода">
-        <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 85; --language-color: #3572a5"></span><span class="lang-segment" style="--share: 8; --language-color: #89e051"></span><span class="lang-segment" style="--share: 7; --language-color: #5391fe"></span></div>
-        <ul class="lang-key">
-          <li><i class="lang-dot" style="background: #3572a5" aria-hidden="true"></i>Python <span class="lang-pct">85%</span></li>
-          <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">8%</span></li>
-          <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">7%</span></li>
-        </ul>
+      <div class="proj-panel-inner">
+        <div class="lang-breakdown" role="group" aria-label="Share of source bytes" data-label-en="Share of source bytes" data-label-ru="Доли языков по объёму кода">
+          <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 85; --language-color: #3572a5"></span><span class="lang-segment" style="--share: 8; --language-color: #89e051"></span><span class="lang-segment" style="--share: 7; --language-color: #5391fe"></span></div>
+          <ul class="lang-key">
+            <li><i class="lang-dot" style="background: #3572a5" aria-hidden="true"></i>Python <span class="lang-pct">85%</span></li>
+            <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">8%</span></li>
+            <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">7%</span></li>
+          </ul>
+        </div>
+        <p class="lang-note"><span class="en" lang="en">Share of source bytes</span><span class="ru" lang="ru">Доли языков по объёму кода</span></p>
+        <dl class="panel-specs">
+          <div class="spec-row">
+            <dt><span class="en" lang="en">Stack</span><span class="ru" lang="ru">Стек</span></dt>
+            <dd><ul class="stack-tree"><li class="stack-group"><span class="stack-lang">Python</span><ul class="stack-libs"><li>httpx</li><li>curl_cffi</li><li>Typer</li><li>Rich</li><li>Polars</li><li>XlsxWriter</li></ul></li></ul></dd>
+          </div>
+          <div class="spec-row">
+            <dt><span class="en" lang="en">Platforms</span><span class="ru" lang="ru">Платформы</span></dt>
+            <dd><span class="os-list"><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c-2.5 0-4 2-4 5 0 2-.8 3.5-2 5.5-.8 1.4-.5 3.5 1 4.5 1 .7 2.2.5 3 .5h4c.8 0 2 .2 3-.5 1.5-1 1.8-3.1 1-4.5-1.2-2-2-3.5-2-5.5 0-3-1.5-5-4-5Z"/><circle cx="10.2" cy="7.8" r=".8" fill="currentColor" stroke="none"/><circle cx="13.8" cy="7.8" r=".8" fill="currentColor" stroke="none"/><path d="M10.5 10.2 12 11.4l1.5-1.2M8 19l-1.5 2M16 19l1.5 2"/></svg><span>Linux</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.2 4.2c-.9.1-2 .7-2.6 1.5-.6.7-1 1.8-.9 2.8 1 .1 2.1-.5 2.7-1.3.6-.8 1-1.9.8-3Z"/><path d="M18.6 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.6-1-2.6-3.7Z"/></svg><span>macOS</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Windows</span></span></span></dd>
+          </div>
+          <div class="spec-row">
+            <dt><span class="en" lang="en">License</span><span class="ru" lang="ru">Лицензия</span></dt>
+            <dd>MIT</dd>
+          </div>
+        </dl>
       </div>
-      <p class="lang-note"><span class="en" lang="en">Share of source bytes</span><span class="ru" lang="ru">Доли языков по объёму кода</span></p>
-      <dl class="panel-specs">
-        <div class="spec-row">
-          <dt><span class="en" lang="en">Stack</span><span class="ru" lang="ru">Стек</span></dt>
-          <dd><ul class="stack-tree"><li class="stack-group"><span class="stack-lang">Python</span><ul class="stack-libs"><li>httpx</li><li>curl_cffi</li><li>Typer</li><li>Rich</li><li>Polars</li><li>XlsxWriter</li></ul></li></ul></dd>
-        </div>
-        <div class="spec-row">
-          <dt><span class="en" lang="en">Platforms</span><span class="ru" lang="ru">Платформы</span></dt>
-          <dd><span class="os-list"><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c-2.5 0-4 2-4 5 0 2-.8 3.5-2 5.5-.8 1.4-.5 3.5 1 4.5 1 .7 2.2.5 3 .5h4c.8 0 2 .2 3-.5 1.5-1 1.8-3.1 1-4.5-1.2-2-2-3.5-2-5.5 0-3-1.5-5-4-5Z"/><circle cx="10.2" cy="7.8" r=".8" fill="currentColor" stroke="none"/><circle cx="13.8" cy="7.8" r=".8" fill="currentColor" stroke="none"/><path d="M10.5 10.2 12 11.4l1.5-1.2M8 19l-1.5 2M16 19l1.5 2"/></svg><span>Linux</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.2 4.2c-.9.1-2 .7-2.6 1.5-.6.7-1 1.8-.9 2.8 1 .1 2.1-.5 2.7-1.3.6-.8 1-1.9.8-3Z"/><path d="M18.6 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.6-1-2.6-3.7Z"/></svg><span>macOS</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Windows</span></span></span></dd>
-        </div>
-        <div class="spec-row">
-          <dt><span class="en" lang="en">License</span><span class="ru" lang="ru">Лицензия</span></dt>
-          <dd>MIT</dd>
-        </div>
-      </dl>
     </aside>
   </div>
 
@@ -112,23 +114,65 @@
     <div class="shot-rest">
       <figure class="shot-alt">
         <a href="assets/insales-scraper-cli.png"><img src="assets/insales-scraper-cli.png" width="1124" height="995" loading="lazy" decoding="async" alt="insales-scraper CLI help and options" data-alt-en="insales-scraper CLI help and options" data-alt-ru="Справка и флаги insales-scraper"></a>
-        <figcaption><span class="en" lang="en">Command-line interface</span><span class="ru" lang="ru">Командный интерфейс</span></figcaption>
+        <figcaption><span class="en" lang="en">Command-line options</span><span class="ru" lang="ru">Справка и флаги</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="proj-examples" aria-labelledby="h-examples-insales-scraper" data-reveal>
+    <div class="examples-rail">
+      <h2 class="sub-head" id="h-examples-insales-scraper"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg><span class="en" lang="en">Examples</span><span class="ru" lang="ru">Примеры</span></h2>
+      <p class="examples-note">
+        <span class="en" lang="en">A live run against an InSales store with 10 concurrent workers, saved straight to JSON.</span>
+        <span class="ru" lang="ru">Реальный запуск по магазину на InSales в 10 потоков с сохранением в JSON.</span>
+      </p>
+      <button class="copy-btn" type="button" data-copy-cmd='inscrap run https://balkonstore.ru/ -o "test.json" -c 10'>
+        <span class="copy-idle">
+          <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="en" lang="en">Copy command</span><span class="ru" lang="ru">Скопировать команду</span>
+        </span>
+        <span class="copy-done">
+          <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+          <span class="en" lang="en">Copied</span><span class="ru" lang="ru">Скопировано</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="term-frame">
+      <div class="term-inner">
+        <div class="term-head">
+          <span class="term-tag"><i aria-hidden="true"></i>inscrap · terminal</span>
+          <span>675 items · 0:00:37</span>
+        </div>
+<pre class="term-pre"><code><span class="t-prompt">$</span> <span class="t-cmd">inscrap run <span class="t-url">https://balkonstore.ru/</span> -o "test.json" -c 10</span>
+Начинаем парсинг <span class="t-url">https://balkonstore.ru/</span> ...
+
+
+Загрузка товаров <span class="t-bar">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span> <span class="t-num">100%</span> <span class="t-dim">0:00:37</span>
+
+
+<span class="t-ok">✓</span> Найдено товаров: <span class="t-num">675</span>
+<span class="t-warn">⚠️</span> Пропущено из-за ошибок: <span class="t-num">0</span>
+
+
+Сохраняем результаты в <span class="t-cmd">test.json</span> ...
+Парсинг завершен ✔️</code></pre>
+      </div>
     </div>
   </section>
 
   <div class="proj-body">
     <section class="project-story" aria-labelledby="h-story-insales-scraper" data-reveal>
       <h2 class="sub-head" id="h-story-insales-scraper"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About</span><span class="ru" lang="ru">О проекте</span></h2>
-      <p><span class="en" lang="en">insales-scraper finds all products from the store sitemap and pulls structured product data directly, which is more reliable than scraping raw page layouts.</span><span class="ru" lang="ru">insales-scraper находит товары по карте сайта и забирает их структурированные данные, поэтому выгрузка работает стабильнее обычного парсинга страниц.</span></p>
-      <p><span class="en" lang="en">It collects names, descriptions, prices, stock counts, photos, and product options, and picks the output format from the filename. You can also run it on a schedule.</span><span class="ru" lang="ru">Программа собирает названия, описания, цены, остатки, фотографии и варианты товаров. Формат задаётся расширением файла, а запуск можно поставить на расписание.</span></p>
+      <p><span class="en" lang="en">Point it at a store URL and an output filename. insales-scraper reads the store sitemap and collects names, descriptions, prices, stock counts, photos, and variants directly from structured product data, so layout changes on product pages do not break the export.</span><span class="ru" lang="ru">Передаёте адрес магазина и имя файла. Утилита читает sitemap и забирает названия, описания, цены, остатки, фото и варианты прямо из структурированных данных товара, поэтому редизайн карточек на сайте не ломает выгрузку.</span></p>
+      <p><span class="en" lang="en">The file extension sets the output format (<code>.xlsx</code>, <code>.csv</code>, <code>.json</code>, or <code>.txt</code>). If a catalog needs regular updates, you can run it on a schedule.</span><span class="ru" lang="ru">Формат задаётся расширением файла (<code>.xlsx</code>, <code>.csv</code>, <code>.json</code> или <code>.txt</code>). Если прайс нужно обновлять регулярно, запуск ставится на расписание.</span></p>
     </section>
     <section class="project-caps" aria-labelledby="h-body-insales-scraper" data-reveal style="--delay: 80ms">
-      <h2 class="sub-head" id="h-body-insales-scraper"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Capabilities</span><span class="ru" lang="ru">Возможности</span></h2>
+      <h2 class="sub-head" id="h-body-insales-scraper"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Details</span><span class="ru" lang="ru">Что внутри</span></h2>
       <ul class="caps">
-        <li><span class="en" lang="en"><strong>Format from filename.</strong> Saves to JSON, CSV, XLSX, or TXT without an extra conversion step.</span><span class="ru" lang="ru"><strong>Формат по расширению файла.</strong> Сохраняет в JSON, CSV, XLSX или TXT без отдельной конвертации.</span></li>
-        <li><span class="en" lang="en"><strong>Request controls and intervals.</strong> Configure concurrency, retries, proxies, fail-fast behavior, and recurring interval runs.</span><span class="ru" lang="ru"><strong>Настройки запросов и интервалы.</strong> Задаются число потоков, повторы, прокси, остановка при ошибке и регулярный запуск по интервалу.</span></li>
-        <li><span class="en" lang="en"><strong>Two HTTP clients.</strong> Switch between <code>httpx</code> and <code>curl_cffi</code> depending on the target store.</span><span class="ru" lang="ru"><strong>Два HTTP-клиента.</strong> Можно переключаться между <code>httpx</code> и <code>curl_cffi</code> под конкретный магазин.</span></li>
+        <li><span class="en" lang="en">Two HTTP backends: <code>httpx</code> by default, or <code>curl_cffi</code> for pickier stores.</span><span class="ru" lang="ru">Два HTTP-клиента: <code>httpx</code> по умолчанию и <code>curl_cffi</code> для капризных магазинов.</span></li>
+        <li><span class="en" lang="en">Concurrency, retries, proxies, and fail-fast flags via CLI or config file.</span><span class="ru" lang="ru">Настройка потоков, повторов, прокси и остановки при ошибке через флаги или конфиг.</span></li>
+        <li><span class="en" lang="en">Interval loop and optional <code>systemd</code> user service install on Linux.</span><span class="ru" lang="ru">Запуск по интервалу и установка пользовательского сервиса <code>systemd</code> на Linux.</span></li>
       </ul>
     </section>
   </div>
@@ -139,14 +183,14 @@
       <button class="dialog-close" type="button" data-close-dialog aria-label="Close" data-label-en="Close" data-label-ru="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="dialog-body">
-      <p class="history-note"><span class="en" lang="en">Numbered GitHub releases, newest first (checked Dec 6, 2026).</span><span class="ru" lang="ru">Номерные релизы на GitHub, от новых к старым (проверено 6 декабря 2026).</span></p>
+      <p class="history-note"><span class="en" lang="en">Releases on GitHub, newest first.</span><span class="ru" lang="ru">Релизы на GitHub, от новых к старым.</span></p>
       <ol class="milestones">
         <li>
           <div class="milestone-head">
             <a class="milestone-tag" href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.3.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg>v1.3.0</a>
             <time datetime="2026-11-13"><span class="en" lang="en">Nov 13, 2026</span><span class="ru" lang="ru">13 ноя 2026</span></time>
           </div>
-          <h3><a href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.3.0"><span class="en" lang="en">v1.3.0 — schedules and systemd</span><span class="ru" lang="ru">v1.3.0 — расписание и systemd</span></a></h3>
+          <h3><a href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.3.0"><span class="en" lang="en">v1.3.0: schedules and systemd</span><span class="ru" lang="ru">v1.3.0: расписание и systemd</span></a></h3>
           <p><span class="en" lang="en">Added interval-based runs, systemd user service installation, typed config, and a pytest suite.</span><span class="ru" lang="ru">Добавлены циклические запуски по интервалу, установка сервиса systemd, типизированный конфиг и тесты на pytest.</span></p>
         </li>
         <li>
@@ -154,16 +198,16 @@
             <a class="milestone-tag" href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.1.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg>v1.1.0</a>
             <time datetime="2026-08-25"><span class="en" lang="en">Aug 25, 2026</span><span class="ru" lang="ru">25 авг 2026</span></time>
           </div>
-          <h3><a href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.1.0"><span class="en" lang="en">v1.1.0 — proxies and resilience</span><span class="ru" lang="ru">v1.1.0 — прокси и отказоустойчивость</span></a></h3>
-          <p><span class="en" lang="en">Added proxy support, tighter error handling, and CI.</span><span class="ru" lang="ru">Появились рабочие прокси, аккуратная обработка ошибок и CI.</span></p>
+          <h3><a href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.1.0"><span class="en" lang="en">v1.1.0: proxies and resilience</span><span class="ru" lang="ru">v1.1.0: прокси и отказоустойчивость</span></a></h3>
+          <p><span class="en" lang="en">Added proxy support, tighter error handling, and CI.</span><span class="ru" lang="ru">Появилась поддержка прокси, аккуратная обработка ошибок и CI.</span></p>
         </li>
         <li>
           <div class="milestone-head">
             <a class="milestone-tag" href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.0.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg>v1.0.0</a>
             <time datetime="2026-08-11"><span class="en" lang="en">Aug 11, 2026</span><span class="ru" lang="ru">11 авг 2026</span></time>
           </div>
-          <h3><a href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.0.0"><span class="en" lang="en">v1.0.0 — initial release</span><span class="ru" lang="ru">v1.0.0 — первый релиз</span></a></h3>
-          <p><span class="en" lang="en">Sitemap-driven catalogue export to JSON, CSV, XLSX, and TXT.</span><span class="ru" lang="ru">Выгрузка каталога по sitemap в JSON, CSV, XLSX и TXT.</span></p>
+          <h3><a href="https://github.com/exec-cmd/insales-scraper/releases/tag/v1.0.0"><span class="en" lang="en">v1.0.0: initial release</span><span class="ru" lang="ru">v1.0.0: первый релиз</span></a></h3>
+          <p><span class="en" lang="en">Sitemap-driven catalog export to JSON, CSV, XLSX, and TXT.</span><span class="ru" lang="ru">Выгрузка каталога по sitemap в JSON, CSV, XLSX и TXT.</span></p>
         </li>
       </ol>
     </div>
@@ -184,6 +228,6 @@
     <div class="horizon-dust"></div>
   </div>
 </footer>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
