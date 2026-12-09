@@ -605,11 +605,115 @@
   updateScrollEffects();
 
   /* ------------------------------------------------------------------------
-     6. Volumetric Orbital Planisphere Atlas (Homepage)
-        - Procedural seamless fBm planet textures + slow axial rotation
-        - Physical directional sunlight, deep shadow hemisphere & sunlit limb scatter
-        - Interactive volumetric central Sun acting as an About trigger
-        - Rotating geometric target brackets & larger galaxy footprint
+     5b. Subpage Subtle Pinpoint Starfield Canvas (.bg-parallax)
+     ------------------------------------------------------------------------ */
+  const bgParallax = document.querySelector('.bg-parallax');
+  if (bgParallax) {
+    const bgCanvas = document.createElement('canvas');
+    bgCanvas.className = 'bg-stars-canvas';
+    bgCanvas.setAttribute('aria-hidden', 'true');
+    bgParallax.append(bgCanvas);
+    bgParallax.classList.add('has-canvas');
+    const bctx = bgCanvas.getContext('2d');
+
+    let bSeed = 88421;
+    const bPrng = () => {
+      bSeed = (bSeed * 1664525 + 1013904223) >>> 0;
+      return bSeed / 4294967296;
+    };
+    const SUB_TINTS = ['240,238,230', '220,228,242', '202,216,238', '246,232,206'];
+    const subStars = [];
+    for (let i = 0; i < 110; i++) {
+      subStars.push({
+        nx: bPrng(),
+        ny: bPrng(),
+        depth: 0.14 + bPrng() * 0.44,
+        r: 0.55 + bPrng() * 0.65,
+        alpha: 0.20 + bPrng() * 0.30,
+        phase: bPrng() * Math.PI * 2,
+        speed: 0.00055 + bPrng() * 0.00085,
+        tint: SUB_TINTS[Math.floor(bPrng() * SUB_TINTS.length)],
+        bright: false,
+      });
+    }
+    for (let i = 0; i < 18; i++) {
+      subStars.push({
+        nx: bPrng(),
+        ny: bPrng(),
+        depth: 0.42 + bPrng() * 0.40,
+        r: 1.05 + bPrng() * 0.55,
+        alpha: 0.38 + bPrng() * 0.24,
+        phase: bPrng() * Math.PI * 2,
+        speed: 0.0007 + bPrng() * 0.0009,
+        tint: SUB_TINTS[Math.floor(bPrng() * SUB_TINTS.length)],
+        bright: true,
+      });
+    }
+
+    let bw = 0, bh = 0, bRaf = 0;
+    const resizeBgStars = () => {
+      const rect = bgParallax.getBoundingClientRect();
+      bw = rect.width;
+      bh = rect.height;
+      if (!bw || !bh) return;
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      bgCanvas.width = Math.round(bw * d);
+      bgCanvas.height = Math.round(bh * d);
+      bctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+
+    const drawSubStars = (now) => {
+      bRaf = 0;
+      if (!bctx || !bw || !bh) return;
+      bctx.clearRect(0, 0, bw, bh);
+      const sy = still.matches ? 0 : Math.max(scrollY, 0);
+      for (let i = 0; i < subStars.length; i++) {
+        const s = subStars[i];
+        const x = s.nx * bw;
+        let y = (s.ny * bh - sy * s.depth * 0.14) % bh;
+        if (y < 0) y += bh;
+        const tw = still.matches ? 1 : (0.80 + 0.20 * Math.sin(now * s.speed + s.phase));
+        const a = s.alpha * tw;
+        if (s.bright) {
+          const gr = s.r * 2.5;
+          const g = bctx.createRadialGradient(x, y, 0, x, y, gr);
+          g.addColorStop(0, `rgba(${s.tint}, ${(a * 0.34).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${s.tint}, 0)`);
+          bctx.fillStyle = g;
+          bctx.beginPath();
+          bctx.arc(x, y, gr, 0, Math.PI * 2);
+          bctx.fill();
+        }
+        bctx.fillStyle = `rgba(${s.tint}, ${a.toFixed(3)})`;
+        bctx.beginPath();
+        bctx.arc(x, y, s.r, 0, Math.PI * 2);
+        bctx.fill();
+      }
+      if (!still.matches && !document.hidden) {
+        bRaf = requestAnimationFrame(drawSubStars);
+      }
+    };
+
+    const kickSubStars = () => {
+      if (!bRaf) bRaf = requestAnimationFrame(drawSubStars);
+    };
+
+    resizeBgStars();
+    kickSubStars();
+    window.addEventListener('resize', () => { resizeBgStars(); kickSubStars(); }, { passive: true });
+    window.addEventListener('scroll', () => { if (still.matches) return; kickSubStars(); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) kickSubStars(); });
+    still.addEventListener('change', () => {
+      updateScrollEffects();
+      kickSubStars();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Astrolabe Geometric Orbital Atlas + List Mode (Homepage)
+        - Distinct rotating 3D geometric abstractions per project (shaded facets + edges)
+        - Enlarged, raised luminous central Sun with counter-rotating astrolabe rings
+        - Orbit / List view switcher preserving Contact and About corner panels
      ------------------------------------------------------------------------ */
   if (!sky) {
     still.addEventListener('change', updateScrollEffects);
@@ -619,225 +723,206 @@
   const skyDeep = sky.querySelector('.sky-deep');
   const stars = [...sky.querySelectorAll('.star')];
   const sunNode = sky.querySelector('[data-sun-node]');
+  const sunHitEl = sunNode ? sunNode.querySelector('.sun-hit') : null;
+  const sunTagEl = sunNode ? sunNode.querySelector('.sun-tag') : null;
   const resetBtn = sky.querySelector('[data-globe-reset]');
   const readoutEl = sky.querySelector('[data-atlas-readout]');
   const readoutDot = sky.querySelector('[data-readout-dot]');
   const readoutText = sky.querySelector('[data-readout-text]');
+  const listEl = sky.querySelector('[data-atlas-list]');
+  const viewBtns = [...document.querySelectorAll('[data-atlas-view]')];
 
-  // Deterministic tileable 2D value noise for serious, physical planet surfaces
-  const hash2 = (x, y, s) => {
-    let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041);
-    n = (n ^ (n >>> 13)) >>> 0;
-    n = Math.imul(n, 1274126177) >>> 0;
-    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+  let atlasView = 'orbit';
+
+  // Build normalized 3D polyhedron meshes (vertices + outward-wound faces)
+  const norm3 = (v) => {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
   };
-  const tileNoise = (u, v, px, py, s) => {
-    const fx = u * px;
-    const fy = v * py;
-    const ix = Math.floor(fx);
-    const iy = Math.floor(fy);
-    const tx = fx - ix;
-    const ty = fy - iy;
-    const sx = tx * tx * (3 - 2 * tx);
-    const sy = ty * ty * (3 - 2 * ty);
-    const x0 = ((ix % px) + px) % px;
-    const x1 = (x0 + 1) % px;
-    const y0 = Math.max(0, Math.min(py - 1, iy));
-    const y1 = Math.max(0, Math.min(py - 1, iy + 1));
-    const a = hash2(x0, y0, s);
-    const b = hash2(x1, y0, s);
-    const c = hash2(x0, y1, s);
-    const d = hash2(x1, y1, s);
-    return (a + (b - a) * sx) + ((c + (d - c) * sx) - (a + (b - a) * sx)) * sy;
-  };
-  const fbm = (u, v, px, py, s, oct = 4) => {
-    let sum = 0, amp = 0.52, norm = 0, mul = 1;
-    for (let i = 0; i < oct; i++) {
-      sum += tileNoise(u, v, px * mul, py * mul, s + i * 71) * amp;
-      norm += amp;
-      amp *= 0.5;
-      mul *= 2;
-    }
-    return sum / norm;
-  };
-  const mixRGB = (a, b, t) => [
-    Math.round(a[0] + (b[0] - a[0]) * t),
-    Math.round(a[1] + (b[1] - a[1]) * t),
-    Math.round(a[2] + (b[2] - a[2]) * t),
-  ];
-
-  const buildPlanetTexture = (spec) => {
-    const w = 160, h = 80;
-    const off = document.createElement('canvas');
-    off.width = w;
-    off.height = h;
-    const octx = off.getContext('2d');
-    const img = octx.createImageData(w, h);
-    const data = img.data;
-    const [c0, c1, c2, c3] = spec.pal;
-
-    for (let y = 0; y < h; y++) {
-      const v = y / (h - 1);
-      const lat = Math.abs(v - 0.5) * 2; // 0 at equator, 1 at poles
-      for (let x = 0; x < w; x++) {
-        const u = x / w;
-        let val = 0;
-        if (spec.style === 'banded') {
-          const warp = (fbm(u, v, 6, 4, spec.seed, 3) - 0.5) * 0.16;
-          const bands = 0.5 + 0.5 * Math.sin((v + warp) * Math.PI * spec.bandFreq);
-          const detail = fbm(u, v, 12, 8, spec.seed + 19, 3);
-          val = bands * 0.62 + detail * 0.38;
-          val = val * (1 - lat * 0.18) + lat * 0.14;
-        } else if (spec.style === 'rocky') {
-          const base = fbm(u, v, 6, 4, spec.seed, 4);
-          const ridge = 1 - Math.abs(fbm(u, v, 10, 6, spec.seed + 37, 3) * 2 - 1);
-          const crater = tileNoise(u, v, 18, 10, spec.seed + 91);
-          val = base * 0.62 + ridge * 0.28 + (crater < 0.22 ? -0.14 : 0.05);
-        } else {
-          // continental / canyon terrestrial
-          const cont = fbm(u, v, 5, 3, spec.seed, 4);
-          const dust = fbm(u + 0.15, v, 12, 6, spec.seed + 53, 3);
-          const polar = lat > 0.78 ? (lat - 0.78) * 1.4 : 0;
-          val = cont * 0.70 + dust * 0.30 + polar * 0.35;
-        }
-        val = Math.max(0, Math.min(1, val));
-
-        let rgb;
-        if (val < 0.38) rgb = mixRGB(c0, c1, val / 0.38);
-        else if (val < 0.72) rgb = mixRGB(c1, c2, (val - 0.38) / 0.34);
-        else rgb = mixRGB(c2, c3, (val - 0.72) / 0.28);
-
-        const idx = (y * w + x) * 4;
-        data[idx] = rgb[0];
-        data[idx + 1] = rgb[1];
-        data[idx + 2] = rgb[2];
-        data[idx + 3] = 255;
+  const orientFaces = (verts, faces) =>
+    faces.map((f) => {
+      const a = verts[f[0]], b = verts[f[1]], c = verts[f[2]];
+      const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const n = [
+        ab[1] * ac[2] - ab[2] * ac[1],
+        ab[2] * ac[0] - ab[0] * ac[2],
+        ab[0] * ac[1] - ab[1] * ac[0],
+      ];
+      let cx0 = 0, cy0 = 0, cz0 = 0;
+      for (const idx of f) {
+        cx0 += verts[idx][0];
+        cy0 += verts[idx][1];
+        cz0 += verts[idx][2];
       }
-    }
-    octx.putImageData(img, 0, 0);
-    return off;
-  };
+      return (n[0] * cx0 + n[1] * cy0 + n[2] * cz0) < 0 ? [...f].reverse() : f;
+    });
 
-  const buildSunTexture = () => {
-    const s = 96;
-    const off = document.createElement('canvas');
-    off.width = s;
-    off.height = s;
-    const octx = off.getContext('2d');
-    const img = octx.createImageData(s, s);
-    const data = img.data;
-    const cHot = [255, 250, 232];
-    const cMid = [242, 206, 124];
-    const cEdge = [178, 108, 44];
-    for (let y = 0; y < s; y++) {
-      const ny = (y / (s - 1)) * 2 - 1;
-      for (let x = 0; x < s; x++) {
-        const nx = (x / (s - 1)) * 2 - 1;
-        const d = Math.hypot(nx, ny);
-        const idx = (y * s + x) * 4;
-        if (d > 1) { data[idx + 3] = 0; continue; }
-        const gran = fbm(x / s, y / s, 10, 10, 777, 3);
-        const limb = Math.sqrt(Math.max(0, 1 - d * d));
-        const t = Math.max(0, Math.min(1, limb * 0.78 + gran * 0.34));
-        const rgb = t > 0.56
-          ? mixRGB(cMid, cHot, (t - 0.56) / 0.44)
-          : mixRGB(cEdge, cMid, t / 0.56);
-        data[idx] = rgb[0];
-        data[idx + 1] = rgb[1];
-        data[idx + 2] = rgb[2];
-        data[idx + 3] = 255;
-      }
+  const buildMesh = (shape) => {
+    if (shape === 'octahedron') {
+      const verts = [
+        [0, 1.06, 0], [0, -1.06, 0],
+        [0.98, 0, 0], [-0.98, 0, 0],
+        [0, 0, 0.98], [0, 0, -0.98],
+      ];
+      const faces = [
+        [0, 2, 4], [0, 4, 3], [0, 3, 5], [0, 5, 2],
+        [1, 4, 2], [1, 3, 4], [1, 5, 3], [1, 2, 5],
+      ];
+      return { verts, faces: orientFaces(verts, faces) };
     }
-    octx.putImageData(img, 0, 0);
-    return off;
+    if (shape === 'hexprism') {
+      const verts = [];
+      const r = 0.86, h = 0.62;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        verts.push([Math.cos(a) * r, h, Math.sin(a) * r]);
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        verts.push([Math.cos(a) * r, -h, Math.sin(a) * r]);
+      }
+      verts.push([0, 1.02, 0]);
+      verts.push([0, -1.02, 0]);
+      const faces = [];
+      for (let i = 0; i < 6; i++) {
+        const j = (i + 1) % 6;
+        faces.push([i, j, j + 6, i + 6]);
+        faces.push([12, i, j]);
+        faces.push([13, j + 6, i + 6]);
+      }
+      return { verts, faces: orientFaces(verts, faces) };
+    }
+    if (shape === 'icosahedron') {
+      const t = (1 + Math.sqrt(5)) / 2;
+      const verts = [
+        [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+        [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+        [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
+      ].map(norm3);
+      const faces = [
+        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+      ];
+      return { verts, faces: orientFaces(verts, faces) };
+    }
+    if (shape === 'bipyramid') {
+      const verts = [[0, 1.12, 0], [0, -1.12, 0]];
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        verts.push([Math.cos(a) * 0.94, 0, Math.sin(a) * 0.94]);
+      }
+      const faces = [];
+      for (let i = 0; i < 5; i++) {
+        const j = (i + 1) % 5;
+        faces.push([0, i + 2, j + 2]);
+        faces.push([1, j + 2, i + 2]);
+      }
+      return { verts, faces: orientFaces(verts, faces) };
+    }
+    // cuboctahedron (Small projects)
+    const verts = [
+      [1, 1, 0], [1, -1, 0], [-1, 1, 0], [-1, -1, 0],
+      [1, 0, 1], [1, 0, -1], [-1, 0, 1], [-1, 0, -1],
+      [0, 1, 1], [0, 1, -1], [0, -1, 1], [0, -1, -1],
+    ].map(norm3);
+    const faces = [
+      [0, 8, 2, 9], [1, 11, 3, 10], [0, 4, 1, 5],
+      [2, 7, 3, 6], [4, 8, 6, 10], [5, 11, 7, 9],
+      [0, 4, 8], [0, 9, 5], [1, 10, 4], [1, 5, 11],
+      [2, 8, 6], [2, 7, 9], [3, 6, 10], [3, 11, 7],
+    ];
+    return { verts, faces: orientFaces(verts, faces) };
   };
 
   const PLANET_SPECS = {
     'execspec': {
-      orbitR: 0.40,
+      orbitR: 0.42,
       angle: -2.28,
       speed: 0.00018,
-      spin: 0.0042,
+      spin: 0.00046,
+      tumble: 0.00028,
       tiltX: 0.12,
       tiltZ: -0.08,
       axisTilt: -0.22,
-      radius: 21,
-      style: 'banded',
-      bandFreq: 6.5,
-      seed: 109,
-      pal: [[16, 30, 52], [44, 80, 124], [108, 152, 202], [202, 224, 246]],
+      radius: 28,
+      shape: 'octahedron',
+      equatorRing: true,
+      rgb: [127, 181, 240],
       atmo: '127, 181, 240',
     },
     'insales-scraper': {
-      orbitR: 0.58,
+      orbitR: 0.59,
       angle: -0.54,
       speed: 0.00014,
-      spin: 0.0034,
+      spin: 0.00040,
+      tumble: 0.00024,
       tiltX: -0.10,
       tiltZ: 0.10,
-      axisTilt: 0.18,
-      radius: 20,
-      style: 'canyon',
-      seed: 241,
-      pal: [[46, 33, 16], [116, 86, 40], [186, 148, 76], [234, 212, 156]],
+      axisTilt: 0.24,
+      radius: 27,
+      shape: 'hexprism',
+      equatorRing: true,
+      rgb: [229, 193, 88],
       atmo: '229, 193, 88',
     },
     'numbra': {
-      orbitR: 0.74,
+      orbitR: 0.75,
       angle: 0.68,
       speed: 0.00011,
-      spin: 0.0028,
+      spin: 0.00034,
+      tumble: 0.00030,
       tiltX: 0.13,
       tiltZ: 0.09,
-      axisTilt: -0.14,
-      radius: 17.5,
-      style: 'rocky',
-      seed: 389,
-      pal: [[34, 25, 18], [92, 65, 39], [156, 114, 68], [218, 182, 134]],
+      axisTilt: -0.16,
+      radius: 25,
+      shape: 'icosahedron',
+      rgb: [228, 178, 108],
       atmo: '228, 178, 108',
     },
     'vibe-reader': {
-      orbitR: 0.89,
+      orbitR: 0.90,
       angle: 2.04,
       speed: 0.00009,
-      spin: 0.0031,
+      spin: 0.00038,
+      tumble: 0.00022,
       tiltX: -0.12,
       tiltZ: -0.08,
-      axisTilt: 0.24,
-      radius: 24,
-      style: 'canyon',
-      seed: 521,
-      pal: [[42, 18, 15], [114, 52, 36], [180, 94, 66], [230, 166, 136]],
+      axisTilt: 0.26,
+      radius: 30,
+      shape: 'bipyramid',
+      haloArcs: true,
+      rgb: [228, 131, 91],
       atmo: '228, 131, 91',
     },
     'small-projects': {
-      orbitR: 1.03,
+      orbitR: 1.04,
       angle: 3.22,
       speed: 0.00007,
-      spin: 0.0038,
+      spin: 0.00042,
+      tumble: 0.00026,
       tiltX: 0.08,
       tiltZ: -0.11,
       axisTilt: -0.32,
-      radius: 21,
-      style: 'banded',
-      bandFreq: 8.0,
-      seed: 677,
-      pal: [[28, 33, 44], [84, 92, 108], [154, 160, 170], [224, 222, 212]],
+      radius: 27,
+      shape: 'cuboctahedron',
+      rgb: [224, 222, 214],
       atmo: '224, 222, 214',
       ring: true,
       moons: [
-        { dist: 1.82, phase: 0.4, speed: 0.0017, r: 2.8, color: '#9cc2ea' },
-        { dist: 2.12, phase: 2.1, speed: 0.0012, r: 2.4, color: '#8ab4e2' },
-        { dist: 2.38, phase: 3.9, speed: 0.0009, r: 2.5, color: '#a8c6e8' },
-        { dist: 2.64, phase: 5.2, speed: 0.0007, r: 2.7, color: '#c4b4ec' },
+        { dist: 1.76, phase: 0.4, speed: 0.0017, r: 3.4, color: '#9cc2ea' },
+        { dist: 2.06, phase: 2.1, speed: 0.0012, r: 3.0, color: '#8ab4e2' },
+        { dist: 2.34, phase: 3.9, speed: 0.0009, r: 3.1, color: '#a8c6e8' },
+        { dist: 2.60, phase: 5.2, speed: 0.0007, r: 3.3, color: '#c4b4ec' },
       ],
     },
   };
 
-  const sunTexture = buildSunTexture();
-  const planetTextures = new Map();
+  const projectMeshes = new Map();
   for (const [id, spec] of Object.entries(PLANET_SPECS)) {
-    planetTextures.set(id, buildPlanetTexture(spec));
+    projectMeshes.set(id, buildMesh(spec.shape));
   }
 
   const orbitPoint = (spec, a) => {
@@ -982,8 +1067,8 @@
       readoutEl.classList.remove('is-active');
       if (readoutDot) readoutDot.style.background = '';
       readoutText.innerHTML =
-        '<span class="en" lang="en">Drag to orbit · pick a planet</span>' +
-        '<span class="ru" lang="ru">Тяните, чтобы вращать · выберите планету</span>';
+        '<span class="en" lang="en">Drag to orbit · pick a project</span>' +
+        '<span class="ru" lang="ru">Тяните, чтобы вращать · выберите проект</span>';
     }
   };
 
@@ -1105,8 +1190,9 @@
   let suppressClick = false;
 
   sky.addEventListener('pointerdown', (e) => {
+    if (atlasView === 'list') return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
-    if (e.target.closest('.atlas-dock-bar, .corner-panel')) return;
+    if (e.target.closest('.atlas-dock-bar, .corner-panel, .atlas-list')) return;
     if (window.innerWidth <= 720 && openPanels.size && !e.target.closest('.star, .sun-node')) {
       closeAllPanels(false);
     }
@@ -1165,7 +1251,8 @@
   sky.addEventListener('pointerup', endDrag);
   sky.addEventListener('pointercancel', endDrag);
   sky.addEventListener('dblclick', (e) => {
-    if (e.target.closest('.star, .sun-node, .atlas-dock-bar, .corner-panel')) return;
+    if (atlasView === 'list') return;
+    if (e.target.closest('.star, .sun-node, .atlas-dock-bar, .corner-panel, .atlas-list')) return;
     const def = getDefaultAngles();
     hasMovedCamera = false;
     easeToAngles(def.yaw, def.pitch);
@@ -1208,14 +1295,24 @@
     canvas.height = Math.round(ch * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = cw * 0.5;
-    cy = cw < 640 ? ch * 0.45 : ch * 0.48;
-    // Larger, commanding galaxy scale across desktop and mobile
+    cy = cw < 640 ? ch * 0.39 : ch * 0.42;
+    // Commanding elevated solar system scale across desktop and mobile
     const maxR = cw < 640
-      ? Math.min(cw * 0.37, ch * 0.33)
-      : Math.min(cw * 0.42, ch * 0.46, 445);
-    systemR = Math.max(138, maxR);
+      ? Math.min(cw * 0.39, ch * 0.33)
+      : Math.min(cw * 0.43, ch * 0.45, 455);
+    systemR = Math.max(142, maxR);
+    const coreR = Math.max(30, systemR * 0.135);
     if (sunNode) {
       sunNode.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    }
+    if (sunHitEl) {
+      const sunHitSize = Math.max(88, Math.round(coreR * 2.65));
+      sunHitEl.style.width = `${sunHitSize}px`;
+      sunHitEl.style.height = `${sunHitSize}px`;
+    }
+    if (sunTagEl) {
+      const tagOff = Math.round(coreR * 1.18 + 10);
+      sunNode.style.setProperty('--sun-tag-y', `${tagOff}px`);
     }
     measureTags();
   };
@@ -1238,11 +1335,12 @@
     const aboutOpen = openPanels.has('about');
     const active = sunHovered || aboutOpen;
 
-    // Warm understated solar corona
-    const haloR = coreR * (active ? 3.5 : 2.9);
-    const corona = ctx.createRadialGradient(cx, cy, coreR * 0.45, cx, cy, haloR);
-    corona.addColorStop(0, active ? 'rgba(255, 232, 172, 0.42)' : 'rgba(248, 224, 168, 0.28)');
-    corona.addColorStop(0.32, active ? 'rgba(226, 170, 88, 0.16)' : 'rgba(218, 164, 86, 0.10)');
+    // Warm expansive solar corona
+    const haloR = coreR * (active ? 3.4 : 2.85);
+    const corona = ctx.createRadialGradient(cx, cy, coreR * 0.35, cx, cy, haloR);
+    corona.addColorStop(0, active ? 'rgba(255, 236, 182, 0.46)' : 'rgba(248, 224, 168, 0.32)');
+    corona.addColorStop(0.32, active ? 'rgba(232, 176, 94, 0.18)' : 'rgba(220, 166, 86, 0.12)');
+    corona.addColorStop(0.68, 'rgba(218, 164, 86, 0.035)');
     corona.addColorStop(1, 'rgba(218, 164, 86, 0)');
     ctx.fillStyle = corona;
     ctx.beginPath();
@@ -1251,87 +1349,167 @@
 
     // Expanding geometric pulse ring on click/open
     if (sunPulse > 0.01) {
-      const pR = coreR * (1.2 + (1 - sunPulse) * 3.8);
+      const pR = coreR * (1.2 + (1 - sunPulse) * 3.4);
       ctx.save();
       ctx.strokeStyle = `rgba(246, 222, 164, ${(sunPulse * 0.55).toFixed(3)})`;
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.arc(cx, cy, pR, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Counter-rotating geometric astrolabe reticle rings around the Sun
+    // Layered counter-rotating astrolabe rings & meridian ticks around the Sun
     ctx.save();
     ctx.translate(cx, cy);
     const rot1 = orbitTime * 0.00018;
-    const rot2 = -orbitTime * 0.00026;
-    const ringR = coreR * (active ? 1.56 : 1.38);
+    const rot2 = -orbitTime * 0.00025;
+    const ringR = coreR * (active ? 1.44 : 1.32);
 
+    // Outer hairline compass ring
+    ctx.strokeStyle = active ? 'rgba(248, 228, 180, 0.28)' : 'rgba(240, 238, 230, 0.11)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(0, 0, ringR * 1.12, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Segmented astrolabe arcs
     ctx.save();
     ctx.rotate(rot1);
-    ctx.strokeStyle = active ? 'rgba(248, 228, 180, 0.58)' : 'rgba(240, 238, 230, 0.20)';
-    ctx.lineWidth = active ? 1.15 : 0.85;
+    ctx.strokeStyle = active ? 'rgba(248, 228, 180, 0.68)' : 'rgba(244, 226, 180, 0.30)';
+    ctx.lineWidth = active ? 1.35 : 1.0;
     for (let k = 0; k < 4; k++) {
-      const a0 = k * (Math.PI / 2) + 0.22;
-      const a1 = a0 + Math.PI / 2 - 0.44;
+      const a0 = k * (Math.PI / 2) + 0.20;
+      const a1 = a0 + Math.PI / 2 - 0.40;
       ctx.beginPath();
       ctx.arc(0, 0, ringR, a0, a1);
       ctx.stroke();
     }
     ctx.restore();
 
+    // Counter-rotating cardinal + diagonal azimuth ticks
     ctx.save();
     ctx.rotate(rot2);
-    ctx.strokeStyle = active ? 'rgba(248, 228, 180, 0.36)' : 'rgba(240, 238, 230, 0.12)';
-    ctx.lineWidth = 0.8;
-    const tickIn = ringR * 0.86;
-    const tickOut = ringR * 1.18;
-    for (let k = 0; k < 4; k++) {
-      const ang = k * (Math.PI / 2);
+    const tickIn = ringR * 0.88;
+    const tickOut = ringR * 1.19;
+    for (let k = 0; k < 8; k++) {
+      const ang = k * (Math.PI / 4);
+      const major = k % 2 === 0;
+      ctx.strokeStyle = active
+        ? (major ? 'rgba(250, 230, 182, 0.52)' : 'rgba(246, 222, 168, 0.24)')
+        : (major ? 'rgba(240, 238, 230, 0.22)' : 'rgba(240, 238, 230, 0.10)');
+      ctx.lineWidth = major ? 1.0 : 0.7;
       ctx.beginPath();
       ctx.moveTo(Math.cos(ang) * tickIn, Math.sin(ang) * tickIn);
-      ctx.lineTo(Math.cos(ang) * tickOut, Math.sin(ang) * tickOut);
+      ctx.lineTo(Math.cos(ang) * (major ? tickOut : ringR * 1.08), Math.sin(ang) * (major ? tickOut : ringR * 1.08));
       ctx.stroke();
     }
     ctx.restore();
 
-    // Volumetric textured photosphere
-    const sunR = coreR * (active ? 0.72 : 0.65);
+    // Luminous abstract solar core
+    const sunR = coreR * (active ? 0.80 : 0.74);
+    const coreGrad = ctx.createRadialGradient(-sunR * 0.22, -sunR * 0.22, sunR * 0.06, 0, 0, sunR);
+    coreGrad.addColorStop(0, '#fffdf5');
+    coreGrad.addColorStop(0.36, '#fae0a2');
+    coreGrad.addColorStop(0.76, '#dc9f4c');
+    coreGrad.addColorStop(1, '#9f5d24');
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, sunR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle geometric astrolabe meridian cage etched across the luminous core
     ctx.save();
     ctx.beginPath();
     ctx.arc(0, 0, sunR, 0, Math.PI * 2);
     ctx.clip();
-    ctx.rotate(orbitTime * 0.00008);
-    ctx.drawImage(sunTexture, -sunR, -sunR, sunR * 2, sunR * 2);
+    ctx.rotate(rot1 * 0.9);
+    ctx.strokeStyle = 'rgba(255, 250, 236, 0.24)';
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, sunR * 0.48, sunR * 0.98, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, sunR * 0.98, sunR * 0.42, 0.35, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.restore();
+
+    // Crisp rim highlight
+    ctx.strokeStyle = active ? 'rgba(255, 244, 212, 0.82)' : 'rgba(250, 232, 186, 0.45)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(0, 0, sunR, 0, Math.PI * 2);
+    ctx.stroke();
 
     ctx.restore();
   };
 
   const drawPlanet = (n, x, y, r, isLit) => {
     const { spec } = n;
+    const mesh = projectMeshes.get(n.id);
+    const [cr, cg, cb] = spec.rgb;
     const sunDx = cx - x;
     const sunDy = cy - y;
     const sunDist = Math.hypot(sunDx, sunDy) || 1;
-    const sunNx = sunDx / sunDist;
-    const sunNy = sunDy / sunDist;
+    const lx = (sunDx / sunDist) * 0.78;
+    const ly = (sunDy / sunDist) * 0.78;
+    const lz = 0.62;
 
-    // Back half of multi-band planetary ring (Small projects)
+    // Back half of tilted double astrolabe ring (Small projects)
     if (spec.ring) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(spec.axisTilt || -0.32);
       ctx.beginPath();
-      ctx.ellipse(0, 0, r * 2.08, r * 0.52, 0, Math.PI, Math.PI * 2);
-      ctx.strokeStyle = isLit ? 'rgba(232, 230, 222, 0.48)' : 'rgba(206, 208, 214, 0.22)';
-      ctx.lineWidth = Math.max(2.2, r * 0.16);
+      ctx.ellipse(0, 0, r * 1.88, r * 0.48, 0, Math.PI, Math.PI * 2);
+      ctx.strokeStyle = isLit ? 'rgba(240, 238, 230, 0.56)' : 'rgba(216, 218, 224, 0.26)';
+      ctx.lineWidth = Math.max(1.5, r * 0.08);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.66, r * 0.41, 0, Math.PI, Math.PI * 2);
-      ctx.strokeStyle = isLit ? 'rgba(220, 222, 228, 0.30)' : 'rgba(186, 192, 204, 0.15)';
-      ctx.lineWidth = Math.max(1.2, r * 0.09);
+      ctx.ellipse(0, 0, r * 1.48, r * 0.37, 0, Math.PI, Math.PI * 2);
+      ctx.strokeStyle = isLit ? 'rgba(226, 228, 234, 0.34)' : 'rgba(192, 198, 210, 0.16)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Soft ambient aura behind the 3D geometric abstraction
+    const auraR = r * (isLit ? 2.05 : 1.65);
+    const aura = ctx.createRadialGradient(x, y, r * 0.12, x, y, auraR);
+    aura.addColorStop(0, `rgba(${spec.atmo}, ${isLit ? 0.34 : 0.18})`);
+    aura.addColorStop(0.55, `rgba(${spec.atmo}, ${isLit ? 0.10 : 0.045})`);
+    aura.addColorStop(1, `rgba(${spec.atmo}, 0)`);
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(x, y, auraR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Equatorial hairline reticle ring for octahedron / hexprism
+    if (spec.equatorRing) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((spec.axisTilt || 0) + orbitTime * 0.00018);
+      ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.62 : 0.26})`;
+      ctx.lineWidth = isLit ? 1.15 : 0.85;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.38, r * 0.42, 0, Math.PI, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Dual atmospheric halo arcs (vibe-reader)
+    if (spec.haloArcs) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(-orbitTime * 0.00032);
+      ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.56 : 0.24})`;
+      ctx.lineWidth = 0.95;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.30, -0.7, 0.7);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.30, Math.PI - 0.7, Math.PI + 0.7);
       ctx.stroke();
       ctx.restore();
     }
@@ -1341,8 +1519,8 @@
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(orbitTime * 0.00075);
-      const bR = r + 7.5;
-      ctx.strokeStyle = `rgba(${spec.atmo}, 0.80)`;
+      const bR = r + 9;
+      ctx.strokeStyle = `rgba(${spec.atmo}, 0.84)`;
       ctx.lineWidth = 1.25;
       for (let k = 0; k < 4; k++) {
         const a0 = k * (Math.PI / 2) + 0.30;
@@ -1354,109 +1532,149 @@
       ctx.restore();
     }
 
-    // Volumetric textured 3D planet sphere
-    const tex = planetTextures.get(n.id);
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.clip();
+    // Rotate and shade 3D geometric polyhedron
+    if (mesh) {
+      const aY = orbitTime * spec.spin + spec.angle;
+      const aX = 0.46 + Math.sin(orbitTime * spec.tumble + spec.angle) * 0.26;
+      const aZ = spec.axisTilt || 0;
+      const cy0 = Math.cos(aY), sy0 = Math.sin(aY);
+      const cx0 = Math.cos(aX), sx0 = Math.sin(aX);
+      const cz0 = Math.cos(aZ), sz0 = Math.sin(aZ);
 
-    // Base shadow fill
-    ctx.fillStyle = '#070a10';
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      const tVerts = mesh.verts.map((v) => {
+        // Y rotation
+        const x1 = v[0] * cy0 + v[2] * sy0;
+        const y1 = v[1];
+        const z1 = -v[0] * sy0 + v[2] * cy0;
+        // X rotation
+        const y2 = y1 * cx0 - z1 * sx0;
+        const z2 = y1 * sx0 + z1 * cx0;
+        // Z axial tilt
+        const x3 = x1 * cz0 - y2 * sz0;
+        const y3 = x1 * sz0 + y2 * cz0;
+        return [x3, y3, z2];
+      });
 
-    // Draw seamless scrolling procedural surface texture rotated to planet axial tilt
-    if (tex) {
+      const drawFaces = [];
+      for (let f = 0; f < mesh.faces.length; f++) {
+        const idxs = mesh.faces[f];
+        const p0 = tVerts[idxs[0]];
+        const p1 = tVerts[idxs[1]];
+        const p2 = tVerts[idxs[2]];
+        const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
+        const vx = p2[0] - p0[0], vy = p2[1] - p0[1], vz = p2[2] - p0[2];
+        const nx = uy * vz - uz * vy;
+        const ny = uz * vx - ux * vz;
+        const nz = ux * vy - uy * vx;
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        const nnx = nx / nl, nny = ny / nl, nnz = nz / nl;
+        let avgZ = 0;
+        for (let k = 0; k < idxs.length; k++) avgZ += tVerts[idxs[k]][2];
+        avgZ /= idxs.length;
+        const shade = Math.max(0, nnx * lx + nny * ly + nnz * lz);
+        drawFaces.push({ idxs, avgZ, front: nnz > -0.05, shade });
+      }
+      drawFaces.sort((a, b) => a.avgZ - b.avgZ);
+
+      // Subtle glowing inner core visible through translucent facets
+      const coreG = ctx.createRadialGradient(x, y, 0, x, y, r * 0.62);
+      coreG.addColorStop(0, `rgba(${spec.atmo}, ${isLit ? 0.55 : 0.34})`);
+      coreG.addColorStop(1, `rgba(${spec.atmo}, 0)`);
+      ctx.fillStyle = coreG;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.62, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.lineJoin = 'round';
+      for (let i = 0; i < drawFaces.length; i++) {
+        const face = drawFaces[i];
+        const idxs = face.idxs;
+        ctx.beginPath();
+        for (let k = 0; k < idxs.length; k++) {
+          const v = tVerts[idxs[k]];
+          const px = x + v[0] * r;
+          const py = y - v[1] * r;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+
+        if (!face.front) {
+          ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.22 : 0.11})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+          continue;
+        }
+
+        const kLight = 0.16 + face.shade * 0.72 + (isLit ? 0.12 : 0);
+        const fr = Math.min(255, Math.round(10 + cr * kLight));
+        const fg = Math.min(255, Math.round(14 + cg * kLight));
+        const fb = Math.min(255, Math.round(22 + cb * kLight));
+        const alpha = (0.48 + face.shade * 0.36).toFixed(3);
+        ctx.fillStyle = `rgba(${fr}, ${fg}, ${fb}, ${alpha})`;
+        ctx.fill();
+
+        const edgeAlpha = (isLit ? (0.48 + face.shade * 0.48) : (0.28 + face.shade * 0.42)).toFixed(3);
+        ctx.strokeStyle = `rgba(${Math.min(255, cr + 34)}, ${Math.min(255, cg + 34)}, ${Math.min(255, cb + 34)}, ${edgeAlpha})`;
+        ctx.lineWidth = isLit ? 1.15 : 0.9;
+        ctx.stroke();
+      }
+    }
+
+    // Front half of equatorial hairline reticle ring
+    if (spec.equatorRing) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate(spec.axisTilt || 0);
-      const drawW = r * 4;
-      const drawH = r * 2;
-      const shift = ((orbitTime * (spec.spin || 0.003)) % drawW);
-      ctx.drawImage(tex, -r - shift, -r, drawW, drawH);
-      ctx.drawImage(tex, -r - shift + drawW, -r, drawW, drawH);
+      ctx.rotate((spec.axisTilt || 0) + orbitTime * 0.00018);
+      ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.85 : 0.45})`;
+      ctx.lineWidth = isLit ? 1.25 : 0.95;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.38, r * 0.42, 0, 0, Math.PI);
+      ctx.stroke();
       ctx.restore();
     }
 
-    // Ring shadow cast across sphere (Small projects)
+    // Front half of tilted double astrolabe ring (Small projects)
     if (spec.ring) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(spec.axisTilt || -0.32);
-      ctx.strokeStyle = 'rgba(4, 6, 11, 0.42)';
-      ctx.lineWidth = Math.max(2, r * 0.14);
       ctx.beginPath();
-      ctx.ellipse(0, r * 0.10, r * 1.4, r * 0.34, 0, 0.1, Math.PI - 0.1);
+      ctx.ellipse(0, 0, r * 1.88, r * 0.48, 0, 0, Math.PI);
+      ctx.strokeStyle = isLit ? 'rgba(244, 242, 234, 0.82)' : 'rgba(222, 224, 230, 0.48)';
+      ctx.lineWidth = Math.max(1.6, r * 0.085);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.48, r * 0.37, 0, 0, Math.PI);
+      ctx.strokeStyle = isLit ? 'rgba(232, 234, 240, 0.50)' : 'rgba(198, 202, 212, 0.28)';
+      ctx.lineWidth = 0.95;
       ctx.stroke();
       ctx.restore();
     }
 
-    // Physical 3D directional illumination + deep dark hemisphere terminator
-    const litX = x + sunNx * r * 0.56;
-    const litY = y + sunNy * r * 0.56;
-    const shadowGrad = ctx.createRadialGradient(litX, litY, r * 0.12, x - sunNx * r * 0.18, y - sunNy * r * 0.18, r * 1.28);
-    shadowGrad.addColorStop(0, 'rgba(255, 250, 238, 0.16)');
-    shadowGrad.addColorStop(0.36, 'rgba(10, 14, 22, 0.06)');
-    shadowGrad.addColorStop(0.68, 'rgba(6, 9, 15, 0.56)');
-    shadowGrad.addColorStop(0.92, 'rgba(4, 6, 11, 0.88)');
-    shadowGrad.addColorStop(1, 'rgba(3, 5, 9, 0.95)');
-    ctx.fillStyle = shadowGrad;
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-
-    // Subtle sunlit Fresnel atmospheric limb scatter (strictly on the sunward arc)
-    const rimGrad = ctx.createRadialGradient(
-      x - sunNx * r * 0.16, y - sunNy * r * 0.16, r * 0.78,
-      x, y, r * 1.02
-    );
-    rimGrad.addColorStop(0, `rgba(${spec.atmo}, 0)`);
-    rimGrad.addColorStop(0.75, `rgba(${spec.atmo}, 0.08)`);
-    rimGrad.addColorStop(1, `rgba(${spec.atmo}, ${isLit ? 0.58 : 0.34})`);
-    ctx.fillStyle = rimGrad;
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-
-    ctx.restore();
-
-    // Subtle dark silhouette edge for crisp separation against orbits
-    ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.45 : 0.16})`;
-    ctx.lineWidth = 0.75;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Front half of multi-band planetary ring (Small projects)
-    if (spec.ring) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(spec.axisTilt || -0.32);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 2.08, r * 0.52, 0, 0, Math.PI);
-      ctx.strokeStyle = isLit ? 'rgba(240, 238, 230, 0.72)' : 'rgba(218, 220, 226, 0.44)';
-      ctx.lineWidth = Math.max(2.4, r * 0.17);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.66, r * 0.41, 0, 0, Math.PI);
-      ctx.strokeStyle = isLit ? 'rgba(232, 234, 240, 0.45)' : 'rgba(198, 202, 212, 0.25)';
-      ctx.lineWidth = Math.max(1.3, r * 0.09);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Companion moons with tiny directional highlights
+    // Companion geometric diamond satellites (Small projects)
     if (spec.moons) {
       for (const m of spec.moons) {
         const ma = m.phase + orbitTime * m.speed;
         const mx = x + Math.cos(ma) * r * m.dist;
         const my = y + Math.sin(ma) * r * m.dist * 0.38;
-        const mr = Math.max(1.8, m.r * (r / spec.radius));
-        const mg = ctx.createRadialGradient(mx + sunNx * mr * 0.4, my + sunNy * mr * 0.4, 0.2, mx, my, mr);
-        mg.addColorStop(0, '#f4f2ea');
-        mg.addColorStop(0.55, m.color);
-        mg.addColorStop(1, '#101520');
-        ctx.fillStyle = mg;
+        const mr = Math.max(2.4, m.r * (r / spec.radius));
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(ma * 1.4);
+        ctx.fillStyle = m.color;
         ctx.beginPath();
-        ctx.arc(mx, my, mr, 0, Math.PI * 2);
+        ctx.moveTo(0, -mr);
+        ctx.lineTo(mr * 0.78, 0);
+        ctx.lineTo(0, mr);
+        ctx.lineTo(-mr * 0.78, 0);
+        ctx.closePath();
         ctx.fill();
+        ctx.strokeStyle = 'rgba(248, 246, 240, 0.65)';
+        ctx.lineWidth = 0.65;
+        ctx.stroke();
+        ctx.restore();
       }
     }
   };
@@ -1537,6 +1755,9 @@
       ctx.fill();
     }
 
+    // In List mode, keep only the calm pinpoint starfield behind the cards
+    if (atlasView === 'list') return;
+
     // 2. Graduated 3D outer ecliptic reference ring
     ctx.save();
     ctx.strokeStyle = 'rgba(240, 238, 230, 0.075)';
@@ -1592,9 +1813,9 @@
       }
     }
 
-    // 4. Project planets and depth-sort WITH the central Sun (z = 0) so planets properly pass behind/in front of the Sun!
-    const mobileScale = cw < 640 ? 0.74 : 1;
-    const coreR = Math.max(18, systemR * 0.082);
+    // 4. Project nodes and depth-sort WITH the central Sun (z = 0)
+    const mobileScale = cw < 640 ? 0.72 : 1;
+    const coreR = Math.max(30, systemR * 0.135);
     const projected = nodes.map((n) => {
       const u = orbitPoint(n.spec, n.angle);
       const pt = project(u, cosY, sinY, cosP, sinP, camDist);
@@ -1611,9 +1832,9 @@
 
     projected.sort((a, b) => a.pt.z - b.pt.z);
 
-    // Collision-free compact tag positions (avoiding each other AND the central Sun/About tag)
+    // Collision-free compact tag positions (avoiding each other AND the enlarged central Sun/About tag)
     const padX = cw < 640 ? 12 : 18;
-    const sunBox = { x: cx, y: cy + (cw < 640 ? 14 : 20), hw: cw < 640 ? 38 : 44, hh: cw < 640 ? 28 : 34 };
+    const sunBox = { x: cx, y: cy + coreR * 0.55, hw: coreR * 1.18 + 14, hh: coreR * 0.95 + 18 };
     const boxes = projected.map(({ n, pt, pr }) => {
       const hw = (n.halfW || 56) + 5;
       const hh = ((n.tagH || 26) * 0.5) + 4;
@@ -1631,8 +1852,12 @@
         const sox = (b.hw + sunBox.hw) - Math.abs(sdx);
         const soy = (b.hh + sunBox.hh) - Math.abs(sdy);
         if (sox > 0 && soy > 0) {
-          const dirY = sdy === 0 ? (b.pt.y < cy ? -1 : 1) : (sdy > 0 ? 1 : -1);
-          b.y += dirY * soy * 0.72;
+          if (b.pt.y < cy) {
+            // Node is above the sun: flip tag cleanly above its own geometric shape
+            b.y = Math.min(b.y, b.pt.y - b.pr - 10 - b.hh);
+          } else {
+            b.y += soy * 0.72;
+          }
         }
         for (let j = i + 1; j < boxes.length; j++) {
           const a = boxes[i];
@@ -1650,6 +1875,11 @@
         }
       }
       for (const b of boxes) {
+        // Keep every tag clear of its own geometric shape
+        const overlapSelf = Math.abs(b.y - b.pt.y) < (b.pr + b.hh + 4);
+        if (overlapSelf) {
+          b.y = b.y < b.pt.y ? (b.pt.y - b.pr - 10 - b.hh) : (b.pt.y + b.pr + 10 + b.hh);
+        }
         const minY = 74 + b.hh;
         const maxY = ch - 82 - b.hh;
         b.y = Math.max(minY, Math.min(maxY, b.y));
@@ -1675,8 +1905,9 @@
         n.smoothY += (targetY - n.smoothY) * 0.24;
       }
 
-      // Fine hairline leader tick connecting planet edge to compact tag
+      // Fine hairline leader tick connecting node edge to compact tag (above or below)
       const tagTopY = pt.y + n.smoothY;
+      const tagBottomY = tagTopY + (n.tagH || 26);
       const tagCenterX = pt.x + n.smoothX;
       if (tagTopY > pt.y + pr + 4) {
         ctx.save();
@@ -1687,6 +1918,17 @@
         ctx.beginPath();
         ctx.moveTo(pt.x, pt.y + pr + 2);
         ctx.lineTo(tagCenterX, tagTopY - 1);
+        ctx.stroke();
+        ctx.restore();
+      } else if (tagBottomY < pt.y - pr - 4) {
+        ctx.save();
+        ctx.strokeStyle = isLit
+          ? `rgba(${n.spec.atmo}, 0.65)`
+          : 'rgba(240, 238, 230, 0.16)';
+        ctx.lineWidth = isLit ? 1 : 0.75;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y - pr - 2);
+        ctx.lineTo(tagCenterX, tagBottomY + 1);
         ctx.stroke();
         ctx.restore();
       }
@@ -1717,7 +1959,7 @@
   };
 
   const needsLoop = () =>
-    skyVisible && !document.hidden && (
+    atlasView === 'orbit' && skyVisible && !document.hidden && (
       dragging ||
       targetYaw !== null ||
       sunPulse > 0.01 ||
@@ -1781,9 +2023,46 @@
     });
   });
 
+  const setAtlasView = (nextView, persist = true) => {
+    atlasView = nextView === 'list' ? 'list' : 'orbit';
+    const isList = atlasView === 'list';
+    sky.classList.toggle('is-list', isList);
+    if (listEl) listEl.hidden = !isList;
+    for (const btn of viewBtns) {
+      btn.setAttribute('aria-pressed', btn.dataset.atlasView === atlasView ? 'true' : 'false');
+    }
+    if (persist) {
+      try { sessionStorage.setItem('atlas-view', atlasView); } catch (_) {}
+    }
+    if (isList) {
+      setActiveProject(null);
+      sunHovered = false;
+      renderFrame(0);
+    } else {
+      resizeCanvas();
+      renderFrame(0);
+      if (needsLoop()) requestDraw();
+    }
+  };
+
+  for (const btn of viewBtns) {
+    btn.addEventListener('click', () => {
+      setAtlasView(btn.dataset.atlasView, true);
+    });
+  }
+
+  let savedView = 'orbit';
+  const viewParam = /[?&]view=(list|orbit)\b/.exec(location.search);
+  if (viewParam) {
+    savedView = viewParam[1];
+  } else {
+    try {
+      if (sessionStorage.getItem('atlas-view') === 'list') savedView = 'list';
+    } catch (_) {}
+  }
+
   ensureCanvas();
   resizeCanvas();
   syncResetVisibility();
-  renderFrame(0);
-  if (needsLoop()) requestDraw();
+  setAtlasView(savedView, false);
 })();
