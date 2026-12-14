@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="numbra — software by root@exec" data-ru="numbra — проекты root@exec">numbra — software by root@exec</title>
-<meta name="description" data-en="Terminal trainer for daily mental-math practice with timed rounds, seed replay, and local SQLite stats." data-ru="Консольный тренажёр устного счёта с раундами на время, повтором примеров по seed и локальной статистикой в SQLite." content="Terminal trainer for daily mental-math practice with timed rounds, seed replay, and local SQLite stats.">
+<meta name="description" data-en="A terminal trainer for daily mental-arithmetic speed: seeded sessions, timed stages, and grades, records, and streaks kept in local SQLite." data-ru="Терминальный тренажёр скорости устного счёта: сессии по seed, этапы на время, а оценки, рекорды и серии дней — в локальной SQLite." content="A terminal trainer for daily mental-arithmetic speed: seeded sessions, timed stages, and grades, records, and streaks kept in local SQLite.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a10">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://exec-cmd.github.io/numbra.html">
 <meta property="og:title" content="numbra — software by root@exec">
-<meta property="og:description" content="Terminal trainer for daily mental-math practice with timed rounds, seed replay, and local SQLite stats.">
+<meta property="og:description" content="A terminal trainer for daily mental-arithmetic speed: seeded sessions, timed stages, and grades, records, and streaks kept in local SQLite.">
 <meta property="og:image" content="https://exec-cmd.github.io/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="numbra — software by root@exec">
-<meta name="twitter:description" content="Terminal trainer for daily mental-math practice with timed rounds, seed replay, and local SQLite stats.">
+<meta name="twitter:description" content="A terminal trainer for daily mental-arithmetic speed: seeded sessions, timed stages, and grades, records, and streaks kept in local SQLite.">
 <meta name="twitter:image" content="https://exec-cmd.github.io/assets/og-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23f0eee6' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f0eee6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=11">
 <script>
   (function () {
     var m = /[?&]lang=(ru|en)\b/.exec(location.search);
@@ -39,7 +39,7 @@
 
 <header class="bar bar--sub">
   <div class="bar-trail">
-    <a class="back-link" href="index.html#atlas"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Atlas</span><span class="ru" lang="ru">Атлас</span></a>
+    <a class="back-link" href="index.html#atlas"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Projects</span><span class="ru" lang="ru">Проекты</span></a>
   </div>
   <details class="proj-switcher">
     <summary class="switcher-btn" aria-label="Switch project" data-label-en="Switch project" data-label-ru="Переключить проект">
@@ -71,9 +71,10 @@
         <span class="proj-logo-wrap proj-logo-wrap--star" aria-hidden="true"><i class="dot"></i></span>
         <div class="proj-id">
           <h1 id="h-proj">numbra</h1>
+          <p class="proj-version" aria-label="Latest release v1.5.0" data-label-en="Latest release v1.5.0" data-label-ru="Последний релиз v1.5.0"><a class="proj-release" href="https://github.com/exec-cmd/numbra/releases/tag/v1.5.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><code>v1.5.0</code></a></p>
         </div>
       </header>
-      <p class="lead"><span class="en" lang="en">Offline mental-math trainer in the terminal with short timed rounds.</span><span class="ru" lang="ru">Офлайн-тренажёр устного счёта в терминале с короткими раундами на время.</span></p>
+      <p class="lead"><span class="en" lang="en">An offline terminal trainer for timed mental-arithmetic drills, with reproducible seeded sessions and local SQLite progress tracking.</span><span class="ru" lang="ru">Офлайн-тренажёр устного счёта на время в терминале: воспроизводимые сессии по seed и локальная статистика в SQLite.</span></p>
       <div class="proj-actions">
         <a class="action-btn action-btn--primary" href="https://github.com/exec-cmd/numbra"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
         <button class="action-btn" type="button" data-open-history aria-haspopup="dialog" aria-controls="history-dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="en" lang="en">Release history</span><span class="ru" lang="ru">История релизов</span><span class="badge-count">4</span></button>
@@ -82,29 +83,32 @@
 
     <aside class="proj-panel" aria-label="Technical details" data-label-en="Technical details" data-label-ru="Технические детали">
       <div class="proj-panel-inner">
-        <div class="lang-breakdown" role="group" aria-label="Share of source bytes" data-label-en="Share of source bytes" data-label-ru="Доли языков по объёму кода">
-          <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 99; --language-color: #3572a5"></span><span class="lang-segment" style="--share: 1; --language-color: #89e051"></span></div>
-          <ul class="lang-key">
-            <li><i class="lang-dot" style="background: #3572a5" aria-hidden="true"></i>Python <span class="lang-pct">99%</span></li>
-            <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">1%</span></li>
-          </ul>
-        </div>
-        <p class="lang-note"><span class="en" lang="en">Share of source bytes</span><span class="ru" lang="ru">Доли языков по объёму кода</span></p>
         <dl class="panel-specs">
-          <div class="spec-row">
-            <dt><span class="en" lang="en">Stack</span><span class="ru" lang="ru">Стек</span></dt>
-            <dd><ul class="stack-tree"><li class="stack-group"><span class="stack-lang">Python</span><ul class="stack-libs"><li>Typer</li><li>Textual</li><li>Rich</li><li>prompt-toolkit</li><li>SQLite</li></ul></li></ul></dd>
-          </div>
           <div class="spec-row">
             <dt><span class="en" lang="en">Platforms</span><span class="ru" lang="ru">Платформы</span></dt>
             <dd><span class="os-list"><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c-2.5 0-4 2-4 5 0 2-.8 3.5-2 5.5-.8 1.4-.5 3.5 1 4.5 1 .7 2.2.5 3 .5h4c.8 0 2 .2 3-.5 1.5-1 1.8-3.1 1-4.5-1.2-2-2-3.5-2-5.5 0-3-1.5-5-4-5Z"/><circle cx="10.2" cy="7.8" r=".8" fill="currentColor" stroke="none"/><circle cx="13.8" cy="7.8" r=".8" fill="currentColor" stroke="none"/><path d="M10.5 10.2 12 11.4l1.5-1.2M8 19l-1.5 2M16 19l1.5 2"/></svg><span>Linux</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.2 4.2c-.9.1-2 .7-2.6 1.5-.6.7-1 1.8-.9 2.8 1 .1 2.1-.5 2.7-1.3.6-.8 1-1.9.8-3Z"/><path d="M18.6 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.6-1-2.6-3.7Z"/></svg><span>macOS</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Windows</span></span></span></dd>
+          </div>
+          <div class="spec-row">
+            <dt><span class="en" lang="en">Stack</span><span class="ru" lang="ru">Стек</span></dt>
+            <dd><ul class="stack-tree"><li class="stack-group"><span class="stack-lang">Python</span><ul class="stack-libs"><li>Typer</li><li>Textual</li><li>Rich</li><li>prompt-toolkit</li><li>SQLite</li></ul></li></ul></dd>
           </div>
           <div class="spec-row">
             <dt><span class="en" lang="en">License</span><span class="ru" lang="ru">Лицензия</span></dt>
             <dd>MIT</dd>
           </div>
         </dl>
-        <p class="ai-badge" title="Built with AI coding assistance (no built-in AI)" data-title-en="Built with AI coding assistance (no built-in AI)" data-title-ru="Написано с помощью ИИ, внутри самой программы ИИ нет" aria-label="Built with AI coding assistance (no built-in AI)" data-label-en="Built with AI coding assistance (no built-in AI)" data-label-ru="Написано с помощью ИИ, внутри самой программы ИИ нет"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg><span class="en" lang="en">AI-assisted</span><span class="ru" lang="ru">С помощью ИИ</span></p>
+        <p class="ai-badge" title="Built with AI coding assistance (no built-in AI)" data-title-en="Built with AI coding assistance (no built-in AI)" data-title-ru="Написано с помощью ИИ, внутри самой программы ИИ нет" aria-label="Built with AI coding assistance (no built-in AI)" data-label-en="Built with AI coding assistance (no built-in AI)" data-label-ru="Написано с помощью ИИ, внутри самой программы ИИ нет"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg><span class="en" lang="en">Built with AI assistance</span><span class="ru" lang="ru">Разработано с помощью ИИ</span></p>
+        <details class="lang-details">
+          <summary><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span class="en" lang="en">Code shares</span><span class="ru" lang="ru">Доли кода</span></summary>
+          <div class="lang-breakdown" role="group" aria-label="Share of source bytes" data-label-en="Share of source bytes" data-label-ru="Доли языков по объёму кода">
+            <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 99; --language-color: #3572a5"></span><span class="lang-segment" style="--share: 1; --language-color: #89e051"></span></div>
+            <ul class="lang-key">
+              <li><i class="lang-dot" style="background: #3572a5" aria-hidden="true"></i>Python <span class="lang-pct">99%</span></li>
+              <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">1%</span></li>
+            </ul>
+          </div>
+          <p class="lang-note"><span class="en" lang="en">Share of source bytes</span><span class="ru" lang="ru">Доли языков по объёму кода</span></p>
+        </details>
       </div>
     </aside>
   </div>
@@ -112,9 +116,9 @@
   <section class="shots" data-gallery aria-labelledby="h-shots-numbra" data-reveal>
     <h2 class="vh" id="h-shots-numbra"><span class="en" lang="en">Screenshots</span><span class="ru" lang="ru">Скриншоты</span></h2>
     <figure class="shot-main">
-      <a class="shot-frame" href="assets/numbra-tui-session.png"><img class="shot-img" src="assets/numbra-tui-session.png" width="2476" height="1662" alt="Numbra training session" data-alt-en="Numbra training session" data-alt-ru="Тренировочная сессия в Numbra" fetchpriority="high"></a>
+      <a class="shot-frame" href="assets/numbra-tui-session.png"><img class="shot-img" src="assets/numbra-tui-session.png" width="2476" height="1662" alt="Numbra interactive training session" data-alt-en="Numbra interactive training session" data-alt-ru="Интерактивная тренировка в Numbra" fetchpriority="high"></a>
       <div class="shot-bar">
-        <figcaption class="shot-cap" aria-live="polite"><span class="en" lang="en">Training session</span><span class="ru" lang="ru">Тренировочная сессия</span></figcaption>
+        <figcaption class="shot-cap" aria-live="polite"><span class="en" lang="en">A session in progress</span><span class="ru" lang="ru">Тренировочная сессия</span></figcaption>
       </div>
     </figure>
     <div class="shot-strip">
@@ -125,23 +129,24 @@
     <div class="shot-rest">
       <figure class="shot-alt">
         <a href="assets/numbra-tui-results.png"><img src="assets/numbra-tui-results.png" width="2476" height="1662" loading="lazy" decoding="async" alt="Numbra results, streak, and personal bests" data-alt-en="Numbra results, streak, and personal bests" data-alt-ru="Результаты, серия дней и личные рекорды в Numbra"></a>
-        <figcaption><span class="en" lang="en">Results and personal bests</span><span class="ru" lang="ru">Результаты и рекорды</span></figcaption>
+        <figcaption><span class="en" lang="en">Results, streaks, records</span><span class="ru" lang="ru">Результаты, серия, рекорды</span></figcaption>
       </figure>
     </div>
   </section>
 
   <div class="proj-body">
     <section class="project-story" aria-labelledby="h-story-numbra" data-reveal>
-      <h2 class="sub-head" id="h-story-numbra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About</span><span class="ru" lang="ru">О проекте</span></h2>
-      <p><span class="en" lang="en">Mental math gets rusty without quick daily practice. numbra opens straight in your terminal for a two-minute timed session, with no browser tabs or accounts involved.</span><span class="ru" lang="ru">Устный счёт быстро забывается без короткой ежедневной практики. numbra запускается прямо в терминале на пару минут, без браузера и регистрации.</span></p>
-      <p><span class="en" lang="en">Your past sessions, personal records, and daily streaks are saved locally in SQLite.</span><span class="ru" lang="ru">История тренировок, личные рекорды и серии дней подряд хранятся локально в SQLite.</span></p>
+      <h2 class="sub-head" id="h-story-numbra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About the project</span><span class="ru" lang="ru">О проекте</span></h2>
+      <p><span class="en" lang="en">numbra is a daily speed-drill app for mental arithmetic that runs right in your terminal. Sessions are short and timed, graded from S to D, with personal bests, average answer times, and day streaks stored in a local SQLite database.</span><span class="ru" lang="ru">numbra — тренажёр для ежедневной тренировки скорости устного счёта прямо в терминале. Сессии короткие и на время, с оценками от S до D, личными рекордами, средним временем ответа и серией дней в локальной базе SQLite.</span></p>
+      <h3 class="story-subhead"><span class="en" lang="en">Why it exists</span><span class="ru" lang="ru">Зачем появился</span></h3>
+      <p><span class="en" lang="en">I built it as a personal daily drill without accounts, cloud sync, or random-luck swings: using a seed makes exercises identical on every replay, so a higher score reflects faster thinking rather than easier numbers.</span><span class="ru" lang="ru">Делал для себя как ежедневную зарядку без аккаунтов, облака и фактора везения: seed повторяет ровно те же примеры, поэтому лучший результат означает более быстрый счёт, а не более лёгкие числа.</span></p>
     </section>
     <section class="project-caps" aria-labelledby="h-body-numbra" data-reveal style="--delay: 80ms">
-      <h2 class="sub-head" id="h-body-numbra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Details</span><span class="ru" lang="ru">Что внутри</span></h2>
+      <h2 class="sub-head" id="h-body-numbra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Key features</span><span class="ru" lang="ru">Основной функционал</span></h2>
       <ul class="caps">
-        <li><span class="en" lang="en">Three difficulty tiers and seed replay to re-run the exact same set of problems.</span><span class="ru" lang="ru">Три уровня сложности и повтор раунда по seed, чтобы перепройти те же примеры быстрее.</span></li>
-        <li><span class="en" lang="en">Arithmetic, roots, powers, trigonometry, logarithms, and shortcuts like <code>43 * 11</code>.</span><span class="ru" lang="ru">Арифметика, корни, степени, тригонометрия, логарифмы и приёмы вроде <code>43 * 11</code>.</span></li>
-        <li><span class="en" lang="en">English and Russian Textual TUI, plus settings inside <code>numbra config</code>.</span><span class="ru" lang="ru">Интерфейс на русском и английском плюс настройки в <code>numbra config</code>.</span></li>
+        <li><span class="en" lang="en">Seeded sessions with three transparent difficulty profiles (easy, normal, hard) and soft timing or <code>--strict</code> stage limits.</span><span class="ru" lang="ru">Сессии по seed, три прозрачных профиля сложности (easy, normal, hard) и мягкий таймер или режим <code>--strict</code> на границе этапа.</span></li>
+        <li><span class="en" lang="en">Covers <code>+ − × ÷</code> plus roots, trigonometry, logarithms, powers, identities, and 14 mental-math tricks (like <code>43 * 11</code> or <code>97 * 94</code>), verified with exact arithmetic.</span><span class="ru" lang="ru">Помимо <code>+ − × ÷</code> — корни, тригонометрия, логарифмы, степени, тождества и 14 приёмов устного счёта (вроде <code>43 * 11</code> или <code>97 * 94</code>) с проверкой точной арифметикой.</span></li>
+        <li><span class="en" lang="en">Interactive Textual TUI in English and Russian, script-friendly CLI commands, local SQLite history, and saved defaults via <code>numbra config</code>.</span><span class="ru" lang="ru">Интерактивный TUI на Textual (EN/RU), консольные команды для скриптов, локальная история в SQLite и сохранённые настройки через <code>numbra config</code>.</span></li>
       </ul>
     </section>
   </div>
@@ -160,7 +165,7 @@
             <time datetime="2026-11-13"><span class="en" lang="en">Nov 13, 2026</span><span class="ru" lang="ru">13 ноя 2026</span></time>
           </div>
           <h3><a href="https://github.com/exec-cmd/numbra/releases/tag/v1.5.0"><span class="en" lang="en">v1.5.0: Textual TUI</span><span class="ru" lang="ru">v1.5.0: интерфейс на Textual</span></a></h3>
-          <p><span class="en" lang="en">Added the interactive TUI for training, results, and settings, experimental funbox generators, and <code>numbra config</code>.</span><span class="ru" lang="ru">Добавлен интерактивный TUI для тренировок, статистики и настроек, экспериментальные генераторы funbox и команда <code>numbra config</code>.</span></p>
+          <p><span class="en" lang="en">Training, results, and settings move into an interactive TUI, joined by experimental funbox generators and <code>numbra config</code>.</span><span class="ru" lang="ru">Тренировки, результаты и настройки переехали в интерактивный TUI; вместе с ними — экспериментальные генераторы funbox и <code>numbra config</code>.</span></p>
         </li>
         <li>
           <div class="milestone-head">
@@ -168,7 +173,7 @@
             <time datetime="2026-10-27"><span class="en" lang="en">Oct 27, 2026</span><span class="ru" lang="ru">27 окт 2026</span></time>
           </div>
           <h3><a href="https://github.com/exec-cmd/numbra/releases/tag/v1.4.0"><span class="en" lang="en">v1.4.0: mental-math tricks</span><span class="ru" lang="ru">v1.4.0: приёмы устного счёта</span></a></h3>
-          <p><span class="en" lang="en">Added the tricks topic featuring shortcuts such as <code>43 * 11</code>.</span><span class="ru" lang="ru">В тренировки добавлен раздел с приёмами счёта вроде <code>43 * 11</code>.</span></p>
+          <p><span class="en" lang="en">A new tricks topic: fourteen shortcuts like <code>43 * 11</code>, <code>37 * 99</code>, and <code>97 * 94</code>, each with its rule and its own result limits.</span><span class="ru" lang="ru">Новый раздел приёмов: четырнадцать способов вроде <code>43 * 11</code>, <code>37 * 99</code> и <code>97 * 94</code>, у каждого — своё правило и лимиты результата.</span></p>
         </li>
         <li>
           <div class="milestone-head">
@@ -176,7 +181,7 @@
             <time datetime="2026-10-27"><span class="en" lang="en">Oct 27, 2026</span><span class="ru" lang="ru">27 окт 2026</span></time>
           </div>
           <h3><a href="https://github.com/exec-cmd/numbra/releases/tag/v1.3.0"><span class="en" lang="en">v1.3.0: exact trees, records, streaks</span><span class="ru" lang="ru">v1.3.0: точные деревья, рекорды и серии</span></a></h3>
-          <p><span class="en" lang="en">Introduced exact expression trees, finite exercise catalogs, personal bests, and daily streaks.</span><span class="ru" lang="ru">Появились точные деревья выражений, конечные каталоги примеров, личные рекорды и серии дней.</span></p>
+          <p><span class="en" lang="en">The very-hard difficulty is retired; tasks now come in every level, and results add personal records and a day streak.</span><span class="ru" lang="ru">Сложность very-hard убрана; задания теперь всех уровней, в результатах — личные рекорды и серия дней.</span></p>
         </li>
         <li>
           <div class="milestone-head">
@@ -184,15 +189,15 @@
             <time datetime="2026-09-05"><span class="en" lang="en">Sep 5, 2026</span><span class="ru" lang="ru">5 сен 2026</span></time>
           </div>
           <h3><a href="https://github.com/exec-cmd/numbra/releases/tag/v1.0.0"><span class="en" lang="en">v1.0.0: initial release</span><span class="ru" lang="ru">v1.0.0: первый релиз</span></a></h3>
-          <p><span class="en" lang="en">Seeded sessions, three difficulty levels, timed stages, scoring, and local stats.</span><span class="ru" lang="ru">Сессии по seed, три уровня сложности, этапы на время, система оценок и локальная статистика.</span></p>
+          <p><span class="en" lang="en">First release: seeded sessions, three difficulties, timed stages, scoring, and local stats.</span><span class="ru" lang="ru">Первый релиз: сессии по seed, три сложности, этапы на время, оценки и локальная статистика.</span></p>
         </li>
       </ol>
     </div>
   </dialog>
 
   <nav class="pn" aria-label="More projects" data-label-en="More projects" data-label-ru="Другие проекты">
-    <a class="pn-prev" rel="prev" href="insales-scraper.html" aria-label="Previous project: insales-scraper" data-label-en="Previous project: insales-scraper" data-label-ru="Предыдущий проект: insales-scraper"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>insales-scraper</a>
-    <a class="pn-next" rel="next" href="vibe-reader.html" aria-label="Next project: vibe-reader" data-label-en="Next project: vibe-reader" data-label-ru="Следующий проект: vibe-reader">vibe-reader<svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a class="pn-prev" rel="prev" href="insales-scraper.html" aria-label="Back to insales-scraper" data-label-en="Back to insales-scraper" data-label-ru="Назад к insales-scraper"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>insales-scraper</a>
+    <a class="pn-next" rel="next" href="vibe-reader.html" aria-label="On to vibe-reader" data-label-en="On to vibe-reader" data-label-ru="Дальше — vibe-reader">vibe-reader<svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </nav>
 </section>
 </main>
@@ -205,6 +210,6 @@
     <div class="horizon-dust"></div>
   </div>
 </footer>
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=11" defer></script>
 </body>
 </html>
