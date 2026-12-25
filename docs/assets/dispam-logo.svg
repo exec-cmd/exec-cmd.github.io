@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Dispam logo">
+  <defs>
+    <linearGradient id="shield-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="48%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <radialGradient id="shield-sheen" cx="30%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spark-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <path
+    d="M128 28 C150 28 182 40 198 48 C206 52 210 59 210 68 V120 C210 170 178 206 136 225 C131 227.5 125 227.5 120 225 C78 206 46 170 46 120 V68 C46 59 50 52 58 48 C74 40 106 28 128 28 Z"
+    fill="url(#shield-bg)"
+  />
+  <path
+    d="M128 28 C150 28 182 40 198 48 C206 52 210 59 210 68 V120 C210 170 178 206 136 225 C131 227.5 125 227.5 120 225 C78 206 46 170 46 120 V68 C46 59 50 52 58 48 C74 40 106 28 128 28 Z"
+    fill="url(#shield-sheen)"
+  />
+  <path
+    d="M128 33 C149 33 179 44.5 194.5 52 C201 55.2 205 61 205 68.5 V120 C205 167 174.5 201.5 134 220 C130.2 221.8 125.8 221.8 122 220 C81.5 201.5 51 167 51 120 V68.5 C51 61 55 55.2 61.5 52 C77 44.5 107 33 128 33 Z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.2"
+    stroke-width="2.5"
+  />
+
+  <path
+    d="M94 86 H122 C152 86 168 100 168 122 C168 144 152 158 122 158 H94 Z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="22"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M131 107.5 C133.5 115.5 137.5 119.5 145.5 122 C137.5 124.5 133.5 128.5 131 136.5 C128.5 128.5 124.5 124.5 116.5 122 C124.5 119.5 128.5 115.5 131 107.5 Z"
+    fill="url(#spark-fill)"
+  />
+</svg>

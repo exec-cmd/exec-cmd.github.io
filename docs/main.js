@@ -1,5 +1,5 @@
-// Shared: language switching, scroll reveals, modal dialogs, Lightbox, copy command.
-// Project pages: quiet compact screenshot viewer. Homepage: volumetric orbital planisphere.
+// Shared: language switching, scroll reveals, modal dialogs, Lightbox, copy command,
+// embedded reviews expand/original toggles, and fullscreen Canvas 2D Cosmos.
 (() => {
   'use strict';
 
@@ -83,110 +83,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2b. Corner Info Panels (Homepage: Contact left, About right + Central Sun)
-     ------------------------------------------------------------------------ */
-  const panelEls = [...document.querySelectorAll('[data-panel]')];
-  const panelTriggers = [...document.querySelectorAll('[data-toggle-panel]')];
-  const panelsByName = new Map(panelEls.map((el) => [el.dataset.panel, el]));
-  const openPanels = new Set();
-  const onPanelChange = [];
-  let closeAllPanels = () => {};
-
-  if (panelsByName.size) {
-    const hideTimers = new Map();
-    const openers = new Map();
-
-    const syncTrigger = (name) => {
-      const active = openPanels.has(name);
-      for (const btn of panelTriggers) {
-        if (btn.dataset.togglePanel !== name) continue;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-expanded', active ? 'true' : 'false');
-      }
-    };
-
-    const syncPanelState = () => {
-      const skyEl = document.querySelector('.sky');
-      if (skyEl) skyEl.classList.toggle('has-open-panel', openPanels.size > 0);
-      for (const fn of onPanelChange) fn();
-    };
-
-    const closePanel = (name, restoreFocus = false) => {
-      const el = panelsByName.get(name);
-      if (!el || !openPanels.has(name)) return;
-      openPanels.delete(name);
-      el.classList.remove('is-open');
-      syncTrigger(name);
-      syncPanelState();
-      const finalize = () => {
-        if (openPanels.has(name)) return;
-        el.hidden = true;
-      };
-      if (still.matches) finalize();
-      else hideTimers.set(name, setTimeout(finalize, 260));
-      if (restoreFocus) {
-        const opener = openers.get(name);
-        if (opener && typeof opener.focus === 'function') {
-          opener.focus({ preventScroll: true });
-        }
-      }
-    };
-
-    const openPanel = (name, triggerEl) => {
-      const el = panelsByName.get(name);
-      if (!el) return;
-      if (window.innerWidth <= 720) {
-        for (const other of [...openPanels]) {
-          if (other !== name) closePanel(other, false);
-        }
-      }
-      clearTimeout(hideTimers.get(name));
-      if (triggerEl) openers.set(name, triggerEl);
-      openPanels.add(name);
-      syncTrigger(name);
-      syncPanelState();
-      el.hidden = false;
-      requestAnimationFrame(() => {
-        el.classList.add('is-open');
-      });
-    };
-
-    closeAllPanels = (restoreFocus = false) => {
-      if (!openPanels.size) return;
-      const activeList = [...openPanels];
-      const last = activeList[activeList.length - 1];
-      for (const name of activeList) {
-        closePanel(name, restoreFocus && name === last);
-      }
-    };
-
-    for (const trigger of panelTriggers) {
-      trigger.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = trigger.dataset.togglePanel;
-        if (!target || !panelsByName.has(target)) return;
-        if (openPanels.has(target)) closePanel(target, false);
-        else openPanel(target, trigger);
-      });
-    }
-
-    for (const closeBtn of document.querySelectorAll('[data-panel-close]')) {
-      closeBtn.addEventListener('click', () => {
-        const target = closeBtn.dataset.panelClose;
-        if (target) closePanel(target, true);
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && openPanels.size) {
-        e.preventDefault();
-        closeAllPanels(true);
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     2c. Subpage Header Project Switcher (<details class="proj-switcher">)
+     2b. Subpage Header Project Switcher (<details class="proj-switcher">)
      ------------------------------------------------------------------------ */
   const switcher = document.querySelector('.proj-switcher');
   if (switcher) {
@@ -205,66 +102,40 @@
   }
 
   /* ------------------------------------------------------------------------
-     2e. Slide-out Client Reviews Drawer + EN "Show original" toggles
+     2c. Embedded Client Reviews (About page): EN "Show original" + expand all 9
      ------------------------------------------------------------------------ */
-  const reviewsDrawer = document.querySelector('[data-reviews-drawer]');
-  const reviewsBackdrop = document.querySelector('[data-reviews-backdrop]');
-  if (reviewsDrawer && reviewsBackdrop) {
-    const openers = [...document.querySelectorAll('[data-reviews-open]')];
-    const closeBtn = reviewsDrawer.querySelector('[data-reviews-close]');
-    let lastTrigger = null;
-    let hideTimer = 0;
+  for (const card of document.querySelectorAll('[data-review-card]')) {
+    const toggle = card.querySelector('[data-review-toggle]');
+    const badge = card.querySelector('.review-translated-badge');
+    if (!toggle) continue;
+    toggle.addEventListener('click', () => {
+      const showOrig = card.classList.toggle('is-original');
+      toggle.setAttribute('aria-expanded', showOrig ? 'true' : 'false');
+      toggle.textContent = showOrig ? 'Show translation' : 'Show original';
+      if (badge) badge.textContent = showOrig ? 'Original (Russian)' : 'Translated';
+    });
+  }
 
-    const openDrawer = (trigger) => {
-      clearTimeout(hideTimer);
-      lastTrigger = trigger || null;
-      reviewsBackdrop.hidden = false;
-      reviewsDrawer.hidden = false;
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(() => {
-        reviewsBackdrop.classList.add('is-open');
-        reviewsDrawer.classList.add('is-open');
-      });
-      if (closeBtn) closeBtn.focus({ preventScroll: true });
-    };
-
-    const closeDrawer = (restoreFocus) => {
-      if (reviewsDrawer.hidden) return;
-      reviewsBackdrop.classList.remove('is-open');
-      reviewsDrawer.classList.remove('is-open');
-      document.body.style.overflow = '';
-      const finish = () => {
-        reviewsBackdrop.hidden = true;
-        reviewsDrawer.hidden = true;
-      };
-      if (still.matches) finish();
-      else hideTimer = setTimeout(finish, 300);
-      if (restoreFocus && lastTrigger) lastTrigger.focus({ preventScroll: true });
-    };
-
-    for (const btn of openers) {
-      btn.addEventListener('click', () => openDrawer(btn));
-    }
-    if (closeBtn) closeBtn.addEventListener('click', () => closeDrawer(true));
-    reviewsBackdrop.addEventListener('click', () => closeDrawer(true));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !reviewsDrawer.hidden) {
-        e.preventDefault();
-        closeDrawer(true);
+  const reviewsGrid = document.querySelector('[data-reviews-grid]');
+  const reviewsExpandBtn = document.querySelector('[data-reviews-expand]');
+  if (reviewsGrid && reviewsExpandBtn) {
+    const enLabel = reviewsExpandBtn.querySelector('.en');
+    const ruLabel = reviewsExpandBtn.querySelector('.ru');
+    reviewsExpandBtn.addEventListener('click', () => {
+      const expanded = reviewsGrid.classList.toggle('is-expanded');
+      reviewsExpandBtn.classList.toggle('is-expanded', expanded);
+      reviewsExpandBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      if (enLabel) {
+        enLabel.textContent = expanded
+          ? enLabel.getAttribute('data-expand-less-en')
+          : enLabel.getAttribute('data-expand-more-en');
+      }
+      if (ruLabel) {
+        ruLabel.textContent = expanded
+          ? ruLabel.getAttribute('data-expand-less-ru')
+          : ruLabel.getAttribute('data-expand-more-ru');
       }
     });
-
-    for (const card of reviewsDrawer.querySelectorAll('[data-review-card]')) {
-      const toggle = card.querySelector('[data-review-toggle]');
-      const badge = card.querySelector('.review-translated-badge');
-      if (!toggle) continue;
-      toggle.addEventListener('click', () => {
-        const showOrig = card.classList.toggle('is-original');
-        toggle.setAttribute('aria-expanded', showOrig ? 'true' : 'false');
-        toggle.textContent = showOrig ? 'Show translation' : 'Show original';
-        if (badge) badge.textContent = showOrig ? 'Original (Russian)' : 'Translated';
-      });
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -309,7 +180,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Built-in Lightbox (<dialog>) + Simplified Quiet Screenshot Viewer
+     3. Built-in Lightbox (<dialog>) + Quiet Screenshot Viewer
      ------------------------------------------------------------------------ */
   const createLightbox = () => {
     const dlg = document.createElement('dialog');
@@ -408,69 +279,71 @@
   let lightbox = null;
   const getLightbox = () => (lightbox || (lightbox = createLightbox()));
 
-  const extractText = (el, cls) => {
+  const extractText = (el, l) => {
     if (!el) return '';
-    const sub = el.querySelector(`.${cls}`);
-    return sub ? sub.textContent.trim() : el.textContent.trim();
+    const sub = el.querySelector(`.${l}`);
+    return (sub ? sub.textContent : el.textContent).trim();
   };
 
   for (const g of document.querySelectorAll('[data-gallery]')) {
-    const main = g.querySelector('.shot-img');
-    const cap = g.querySelector('.shot-cap');
-    const link = g.querySelector('.shot-frame');
-    const restBox = g.querySelector('.shot-rest');
-    const bar = g.querySelector('.shot-bar');
+    const mainFig = g.querySelector('.shot-main');
+    const link = mainFig?.querySelector('a');
+    const img = mainFig?.querySelector('img');
+    const cap = mainFig?.querySelector('figcaption');
+    const bar = mainFig?.querySelector('.shot-bar');
     const strip = g.querySelector('.shot-strip');
+    const rest = g.querySelector('.shot-rest');
+    if (!link || !img || !cap) continue;
+
+    const projectName = document.querySelector('.proj-id h1')?.textContent.trim() || '';
+    const toSlide = (fig) => {
+      const a = fig.querySelector('a');
+      const im = fig.querySelector('img');
+      const fc = fig.querySelector('figcaption');
+      return {
+        project: projectName,
+        src: a?.getAttribute('href') || im?.getAttribute('src') || '',
+        altEn: im?.getAttribute('data-alt-en') || im?.getAttribute('alt') || '',
+        altRu: im?.getAttribute('data-alt-ru') || '',
+        capHtml: fc ? fc.innerHTML : '',
+        capTextEn: extractText(fc, 'en'),
+        capTextRu: extractText(fc, 'ru'),
+        w: im?.getAttribute('width') || '',
+        h: im?.getAttribute('height') || '',
+      };
+    };
+
+    const slides = [toSlide(mainFig)];
+    if (rest) {
+      for (const fig of rest.querySelectorAll('figure')) slides.push(toSlide(fig));
+      rest.hidden = true;
+    }
     if (strip) strip.hidden = true;
-    if (!main || !cap || !link) continue;
 
-    const projectTitle = document.querySelector('.proj-id h1')?.textContent.trim() || '';
-    const snap = (img, capEl) => ({
-      project: projectTitle,
-      src: img.getAttribute('src'),
-      w: img.getAttribute('width'),
-      h: img.getAttribute('height'),
-      altEn: img.getAttribute('data-alt-en') || img.getAttribute('alt') || '',
-      altRu: img.getAttribute('data-alt-ru') || '',
-      capEn: capEl.querySelector('.en') ? capEl.querySelector('.en').outerHTML : '',
-      capRu: capEl.querySelector('.ru') ? capEl.querySelector('.ru').outerHTML : '',
-      capTextEn: extractText(capEl, 'en'),
-      capTextRu: extractText(capEl, 'ru'),
-    });
-
-    const rest = restBox ? [...restBox.querySelectorAll('.shot-alt')] : [];
-    const slides = [snap(main, cap), ...rest.map((f) => snap(f.querySelector('img'), f.querySelector('figcaption')))];
     let idx = 0;
-    const frag = document.createElement('template');
     let setCount = () => {};
     let syncDots = () => {};
 
-    const paint = (s) => {
-      main.src = s.src;
-      if (s.w) main.width = s.w;
-      if (s.h) main.height = s.h;
-      main.setAttribute('data-alt-en', s.altEn);
-      main.setAttribute('data-alt-ru', s.altRu);
-      main.alt = lang() === 'ru' ? (s.altRu || s.altEn) : s.altEn;
+    const show = (nextIndex) => {
+      idx = (nextIndex + slides.length) % slides.length;
+      const s = slides[idx];
       link.setAttribute('href', s.src);
-      cap.replaceChildren();
-      for (const html of [s.capEn, s.capRu]) {
-        if (!html) continue;
-        frag.innerHTML = html;
-        cap.append(frag.content.cloneNode(true));
-      }
+      img.setAttribute('src', s.src);
+      if (s.w) img.setAttribute('width', s.w);
+      if (s.h) img.setAttribute('height', s.h);
+      img.setAttribute('data-alt-en', s.altEn);
+      if (s.altRu) img.setAttribute('data-alt-ru', s.altRu);
+      img.alt = lang() === 'ru' ? (s.altRu || s.altEn) : s.altEn;
+      cap.innerHTML = s.capHtml;
       setCount();
       syncDots();
     };
 
-    const show = (i) => {
-      idx = (i + slides.length) % slides.length;
-      paint(slides[idx]);
+    const openCurrentInLightbox = (triggerEl) => {
+      return getLightbox().open(slides, idx, triggerEl, (newIdx) => {
+        if (newIdx !== idx) show(newIdx);
+      });
     };
-
-    const openCurrentInLightbox = (triggerEl) => getLightbox().open(slides, idx, triggerEl, (newIdx) => {
-      if (newIdx !== idx) show(newIdx);
-    });
 
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -479,7 +352,7 @@
 
     if (bar) {
       const controls = document.createElement('div');
-      controls.className = 'shot-rail-tools';
+      controls.className = 'shot-rail';
 
       if (slides.length > 1) {
         const dotsWrap = document.createElement('div');
@@ -488,11 +361,7 @@
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'shot-dot';
-          const lblEn = s.capTextEn || `Screenshot ${i + 1}`;
-          const lblRu = s.capTextRu || `Скриншот ${i + 1}`;
-          b.setAttribute('data-label-en', lblEn);
-          b.setAttribute('data-label-ru', lblRu);
-          b.setAttribute('aria-label', lang() === 'ru' ? lblRu : lblEn);
+          b.setAttribute('aria-label', `${i + 1} / ${slides.length}`);
           b.addEventListener('click', () => show(i));
           dotsWrap.append(b);
           return b;
@@ -580,13 +449,15 @@
     }
   }
 
-  /* Small projects page standalone screenshot lightbox */
-  for (const fig of document.querySelectorAll('.cluster-shot')) {
-    const a = fig.querySelector('a');
+  /* Standalone screenshot lightbox (Small projects + About "In practice" showcase) */
+  for (const fig of document.querySelectorAll('.cluster-shot, .showcase-item')) {
+    const a = fig.querySelector('a.showcase-thumb') || fig.querySelector('a');
     const img = fig.querySelector('img');
     const capEl = fig.querySelector('figcaption');
     if (!a || !img) continue;
-    const cardTitle = fig.closest('.cluster-card, .cluster-plate')?.querySelector('h2')?.textContent.trim() || '';
+    const cardTitle =
+      fig.closest('.cluster-card, .cluster-plate')?.querySelector('h2')?.textContent.trim() ||
+      capEl?.querySelector('a')?.textContent.trim() || '';
     const slide = [{
       project: cardTitle,
       src: img.getAttribute('src'),
@@ -647,16 +518,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Shared Scroll Motion: starfield parallax, section scale/expand, volumetric cloud curtain & horizon
+     5. Shared Scroll Motion: starfield parallax and section scale/expand
      ------------------------------------------------------------------------ */
   const horizonStage = document.querySelector('.horizon-stage');
-  const cloudGate = document.querySelector('[data-cloud-gate]');
-  const atlasSection = document.getElementById('atlas');
   const scrollSections = [...document.querySelectorAll('[data-scroll-section]')].map((el) => ({
     el,
     stage: el.querySelector('[data-scroll-stage]'),
   })).filter((item) => item.stage);
-  const sky = document.querySelector('.sky');
 
   const smoothstep = (t) => t * t * (3 - 2 * t);
 
@@ -667,10 +535,6 @@
       root.style.setProperty('--scroll-y', '0px');
       root.style.setProperty('--scroll-p', '0');
       if (horizonStage) horizonStage.style.setProperty('--horizon-p', '1');
-      if (cloudGate) {
-        cloudGate.style.setProperty('--cloud-p', '1');
-        cloudGate.classList.add('is-cleared');
-      }
       for (const { stage } of scrollSections) {
         stage.style.setProperty('--sec-scale', '1');
         stage.style.setProperty('--sec-opacity', '1');
@@ -690,8 +554,7 @@
       horizonStage.style.setProperty('--horizon-p', p.toFixed(3));
     }
 
-    // Radical smooth scale-down of outgoing section and dramatic expand-in of incoming section
-    const activeBandTop = Math.max(104, vh * 0.14);
+    const activeBandTop = Math.max(96, vh * 0.14);
     for (const { el, stage } of scrollSections) {
       const rect = el.getBoundingClientRect();
       let scale = 1;
@@ -700,18 +563,18 @@
       let origin = '50% 50%';
 
       if (rect.top > activeBandTop) {
-        const enter = Math.max(0, Math.min(1, (rect.top - activeBandTop) / (vh * 0.88)));
+        const enter = Math.max(0, Math.min(1, (rect.top - activeBandTop) / (vh * 0.85)));
         const e = smoothstep(enter);
-        scale = 1 - e * 0.14;
-        opacity = 1 - e * 0.45;
-        y = e * 40;
+        scale = 1 - e * 0.12;
+        opacity = 1 - e * 0.48;
+        y = e * 42;
         origin = '50% 10%';
       } else if (rect.bottom < vh * 0.90 && rect.top < -20) {
-        const leave = Math.max(0, Math.min(1, (vh * 0.90 - rect.bottom) / (vh * 0.86)));
+        const leave = Math.max(0, Math.min(1, (vh * 0.90 - rect.bottom) / (vh * 0.85)));
         const e = smoothstep(leave);
-        scale = 1 - e * 0.14;
-        opacity = 1 - e * 0.45;
-        y = -e * 32;
+        scale = 1 - e * 0.12;
+        opacity = 1 - e * 0.48;
+        y = -e * 30;
         origin = '50% 90%';
       }
 
@@ -719,20 +582,6 @@
       stage.style.setProperty('--sec-opacity', opacity.toFixed(3));
       stage.style.setProperty('--sec-y', `${y.toFixed(1)}px`);
       stage.style.setProperty('--sec-origin', origin);
-    }
-
-    // Volumetric cloud curtain: four masked planes part apart; density holds through most of the
-    // parting and dissolves only near the end, so there is no seam and no sudden jump
-    if (cloudGate && atlasSection) {
-      const rect = atlasSection.getBoundingClientRect();
-      const start = vh * 0.88;
-      const end = vh * 0.04;
-      const raw = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, start - end)));
-      const p = smoothstep(raw);
-      const fade = 1 - smoothstep(Math.max(0, Math.min(1, (p - 0.42) / 0.5)));
-      cloudGate.style.setProperty('--cloud-p', p.toFixed(3));
-      cloudGate.style.setProperty('--cloud-fade', fade.toFixed(3));
-      cloudGate.classList.toggle('is-cleared', fade <= 0.004);
     }
   };
   window.addEventListener('scroll', () => {
@@ -744,7 +593,7 @@
   updateScrollEffects();
 
   /* ------------------------------------------------------------------------
-     5b. Subpage Subtle Pinpoint Starfield Canvas (.bg-parallax)
+     5b. Subtle Pinpoint Starfield Canvas (.bg-parallax)
      ------------------------------------------------------------------------ */
   const bgParallax = document.querySelector('.bg-parallax');
   if (bgParallax) {
@@ -849,282 +698,485 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Sunless Renaissance Celestial Atlas + List Mode (Homepage)
-        - 5 sculpted low-poly celestial bodies & Renaissance artifacts
-        - Empty dark orbital center with a delicate thin ring (no sun)
-        - Hardened collision-free label solver (zero overlap over time)
+     6. Redesigned Fullscreen Cosmic Star-System Simulation (projects.html)
      ------------------------------------------------------------------------ */
-  if (!sky) {
+  const cosmosEl = document.querySelector('[data-cosmos]');
+  if (!cosmosEl) {
     still.addEventListener('change', updateScrollEffects);
     return;
   }
 
-  const skyDeep = sky.querySelector('.sky-deep');
-  const stars = [...sky.querySelectorAll('.star')];
-  const resetBtn = sky.querySelector('[data-globe-reset]');
-  const readoutEl = sky.querySelector('[data-atlas-readout]');
-  const readoutDot = sky.querySelector('[data-readout-dot]');
-  const readoutText = sky.querySelector('[data-readout-text]');
-  const listEl = sky.querySelector('[data-atlas-list]');
+  const canvas = cosmosEl.querySelector('[data-cosmos-canvas]');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const nodeEls = [...cosmosEl.querySelectorAll('.cosmos-node')];
   const viewBtns = [...document.querySelectorAll('[data-atlas-view]')];
-  const panelEl = document.querySelector('[data-atlas-panel]');
-  const panelLogo = document.querySelector('[data-panel-logo]');
-  const panelName = document.querySelector('[data-panel-name]');
-  const panelMeta = document.querySelector('[data-panel-meta]');
-  const panelDesc = document.querySelector('[data-panel-desc]');
-  const panelLink = document.querySelector('[data-panel-link]');
-  const panelClose = document.querySelector('[data-panel-close]');
+  const listEl = cosmosEl.querySelector('[data-atlas-list]');
+  const listItems = listEl ? [...listEl.querySelectorAll('li[data-layer]')] : [];
+  const resetBtn = cosmosEl.querySelector('[data-globe-reset]');
+  const panelEl = cosmosEl.querySelector('[data-atlas-panel]');
+  const panelLogo = cosmosEl.querySelector('[data-panel-logo]');
+  const panelName = cosmosEl.querySelector('[data-panel-name]');
+  const panelBadge = cosmosEl.querySelector('[data-panel-badge]');
+  const panelMeta = cosmosEl.querySelector('[data-panel-meta]');
+  const panelDesc = cosmosEl.querySelector('[data-panel-desc]');
+  const panelLink = cosmosEl.querySelector('[data-panel-link]');
+  const panelClose = cosmosEl.querySelector('[data-panel-close]');
 
-  let atlasView = 'orbit';
+  // Side Layers panel (collapsed & off by default)
+  const layersPanel = cosmosEl.querySelector('[data-layers-panel]');
+  const layersOpenBtn = cosmosEl.querySelector('[data-layers-open]');
+  const layersDrawer = cosmosEl.querySelector('[data-layers-drawer]');
+  const layersCloseBtn = cosmosEl.querySelector('[data-layers-close]');
+  const layersCountEl = cosmosEl.querySelector('[data-layers-count]');
+  const layerToggles = [...cosmosEl.querySelectorAll('[data-layer-toggle]')];
 
-  // Build normalized 3D low-poly celestial & Renaissance artifact meshes
-  const norm3 = (v) => {
-    const l = Math.hypot(v[0], v[1], v[2]) || 1;
-    return [v[0] / l, v[1] / l, v[2] / l];
+  const activeLayers = new Set(['core']);
+
+  const setLayersDrawerOpen = (open) => {
+    if (!layersDrawer || !layersOpenBtn) return;
+    layersDrawer.hidden = !open;
+    layersOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (layersPanel) layersPanel.classList.toggle('is-open', open);
   };
-  const scale3 = (v, s) => [v[0] * s, v[1] * s, v[2] * s];
-  const orientFaces = (verts, faces) =>
-    faces.map((f) => {
-      const a = verts[f[0]], b = verts[f[1]], c = verts[f[2]];
-      const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-      const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-      const n = [
-        ab[1] * ac[2] - ab[2] * ac[1],
-        ab[2] * ac[0] - ab[0] * ac[2],
-        ab[0] * ac[1] - ab[1] * ac[0],
-      ];
-      let cx0 = 0, cy0 = 0, cz0 = 0;
-      for (const idx of f) {
-        cx0 += verts[idx][0];
-        cy0 += verts[idx][1];
-        cz0 += verts[idx][2];
-      }
-      return (n[0] * cx0 + n[1] * cy0 + n[2] * cz0) < 0 ? [...f].reverse() : f;
+
+  if (layersOpenBtn && layersDrawer) {
+    layersOpenBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setLayersDrawerOpen(layersDrawer.hidden);
     });
-
-  const buildGeodesic = (radius = 1) => {
-    const t = (1 + Math.sqrt(5)) / 2;
-    const verts = [
-      [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
-      [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
-      [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
-    ].map((v) => scale3(norm3(v), radius));
-    const baseFaces = [
-      [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
-      [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
-      [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
-      [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
-    ];
-    const midCache = new Map();
-    const mid = (i, j) => {
-      const key = i < j ? `${i}_${j}` : `${j}_${i}`;
-      if (midCache.has(key)) return midCache.get(key);
-      const a = verts[i], b = verts[j];
-      const idx = verts.length;
-      verts.push(scale3(norm3([(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (a[2] + b[2]) * 0.5]), radius));
-      midCache.set(key, idx);
-      return idx;
-    };
-    const faces = [];
-    for (const [a, b, c] of baseFaces) {
-      const ab = mid(a, b);
-      const bc = mid(b, c);
-      const ca = mid(c, a);
-      faces.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+    if (layersCloseBtn) {
+      layersCloseBtn.addEventListener('click', () => {
+        setLayersDrawerOpen(false);
+        layersOpenBtn.focus({ preventScroll: true });
+      });
     }
-    return { verts, faces: orientFaces(verts, faces) };
-  };
-
-  const addRibbonRing = (verts, faces, rIn, rOut, segs, tiltX, tiltZ, doubleSided = true) => {
-    const base = verts.length;
-    const cx0 = Math.cos(tiltX), sx0 = Math.sin(tiltX);
-    const cz0 = Math.cos(tiltZ), sz0 = Math.sin(tiltZ);
-    const rot = (x, y, z) => {
-      const y1 = y * cx0 - z * sx0;
-      const z1 = y * sx0 + z * cx0;
-      return [x * cz0 - y1 * sz0, x * sz0 + y1 * cz0, z1];
-    };
-    for (let i = 0; i < segs; i++) {
-      const a = (i / segs) * Math.PI * 2;
-      const ca = Math.cos(a), sa = Math.sin(a);
-      verts.push(rot(ca * rIn, 0, sa * rIn));
-      verts.push(rot(ca * rOut, 0, sa * rOut));
-    }
-    for (let i = 0; i < segs; i++) {
-      const j = (i + 1) % segs;
-      const i0 = base + i * 2;
-      const i1 = base + i * 2 + 1;
-      const j0 = base + j * 2;
-      const j1 = base + j * 2 + 1;
-      faces.push([i0, i1, j1, j0]);
-      if (doubleSided) faces.push([j0, j1, i1, i0]);
-    }
-  };
-
-  const buildMesh = (shape) => {
-    if (shape === 'stellated') {
-      // Keplerian Stella Octangula (normalized so all 8 star peaks fit inside radius 1.0)
-      const w = 0.45;
-      const p = 0.58;
-      const verts = [
-        [w, 0, 0], [-w, 0, 0], [0, w, 0], [0, -w, 0], [0, 0, w], [0, 0, -w],
-        [p, p, p], [-p, p, p], [p, -p, p], [-p, -p, p],
-        [p, p, -p], [-p, p, -p], [p, -p, -p], [-p, -p, -p],
-      ];
-      const octFaces = [
-        [0, 2, 4, 6], [1, 4, 2, 7], [0, 4, 3, 8], [1, 3, 4, 9],
-        [0, 5, 2, 10], [1, 2, 5, 11], [0, 3, 5, 12], [1, 5, 3, 13],
-      ];
-      const faces = [];
-      for (const [a, b, c, tip] of octFaces) {
-        faces.push([a, b, tip], [b, c, tip], [c, a, tip]);
+    document.addEventListener('click', (e) => {
+      if (!layersDrawer.hidden && layersPanel && !layersPanel.contains(e.target)) {
+        setLayersDrawerOpen(false);
       }
-      return { verts, faces: orientFaces(verts, faces) };
-    }
-
-    if (shape === 'armillary') {
-      // Renaissance Armillary Sphere: faceted octahedral core + 3 intersecting 3D meridian hoops
-      const verts = [
-        [0, 0.54, 0], [0, -0.54, 0],
-        [0.50, 0, 0], [-0.50, 0, 0],
-        [0, 0, 0.50], [0, 0, -0.50],
-      ];
-      const coreFaces = orientFaces(verts, [
-        [0, 2, 4], [0, 4, 3], [0, 3, 5], [0, 5, 2],
-        [1, 4, 2], [1, 3, 4], [1, 5, 3], [1, 2, 5],
-      ]);
-      const ringFaces = [];
-      addRibbonRing(verts, ringFaces, 0.84, 1.00, 18, 0.16, 0.08, true);
-      addRibbonRing(verts, ringFaces, 0.78, 0.92, 18, Math.PI * 0.46, 0.35, true);
-      addRibbonRing(verts, ringFaces, 0.72, 0.85, 18, Math.PI * 0.48, -0.82, true);
-      return { verts, faces: [...coreFaces, ...ringFaces], doubleSidedRings: true };
-    }
-
-    if (shape === 'saturn') {
-      // Sculpted low-poly Saturn: icosahedral planet + 3D tilted faceted ring band
-      const t = (1 + Math.sqrt(5)) / 2;
-      const verts = [
-        [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
-        [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
-        [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
-      ].map((v) => scale3(norm3(v), 0.72));
-      const planetFaces = orientFaces(verts, [
-        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
-        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
-        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
-        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
-      ]);
-      const ringFaces = [];
-      addRibbonRing(verts, ringFaces, 0.96, 1.38, 18, 0.28, -0.18, true);
-      return { verts, faces: [...planetFaces, ...ringFaces], doubleSidedRings: true };
-    }
-
-    if (shape === 'geodesic') {
-      // 80-facet geodesic celestial sphere
-      return buildGeodesic(0.98);
-    }
-
-    // Sculpted cuboctahedron relic (Small projects cluster)
-    const verts = [
-      [1, 1, 0], [1, -1, 0], [-1, 1, 0], [-1, -1, 0],
-      [1, 0, 1], [1, 0, -1], [-1, 0, 1], [-1, 0, -1],
-      [0, 1, 1], [0, 1, -1], [0, -1, 1], [0, -1, -1],
-    ].map((v) => scale3(norm3(v), 0.92));
-    const faces = [
-      [0, 8, 2, 9], [1, 11, 3, 10], [0, 4, 1, 5],
-      [2, 7, 3, 6], [4, 8, 6, 10], [5, 11, 7, 9],
-      [0, 4, 8], [0, 9, 5], [1, 10, 4], [1, 5, 11],
-      [2, 8, 6], [2, 7, 9], [3, 6, 10], [3, 11, 7],
-    ];
-    return { verts, faces: orientFaces(verts, faces) };
-  };
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !layersDrawer.hidden) {
+        setLayersDrawerOpen(false);
+        layersOpenBtn.focus({ preventScroll: true });
+      }
+    });
+  }
 
   const PLANET_SPECS = {
     'execspec': {
-      orbitR: 0.44,
-      angle: -2.28,
-      speed: 0.00014,
-      spin: 0.00046,
-      tumble: 0.00026,
-      tiltX: 0.12,
-      tiltZ: -0.08,
-      axisTilt: -0.22,
-      radius: 45,
-      shape: 'stellated',
-      rgb: [127, 181, 240],
+      orbitR: 0.34,
+      angle: -2.1,
+      speed: 0.00018,
+      tiltX: 0.09,
+      tiltZ: -0.06,
+      radius: 26,
+      core: '#7fb5f0',
+      light: '#cfe6ff',
+      dark: '#142a4c',
       atmo: '127, 181, 240',
+      kind: 'compass',
     },
     'insales-scraper': {
-      orbitR: 0.62,
-      angle: -0.54,
-      speed: 0.00011,
-      spin: 0.00042,
-      tumble: 0.00024,
+      orbitR: 0.54,
+      angle: -0.35,
+      speed: 0.00013,
       tiltX: -0.10,
-      tiltZ: 0.10,
-      axisTilt: 0.24,
-      radius: 45,
-      shape: 'armillary',
-      rgb: [229, 193, 88],
+      tiltZ: 0.08,
+      radius: 28,
+      core: '#e5c158',
+      light: '#fff0be',
+      dark: '#45320d',
       atmo: '229, 193, 88',
-    },
-    'numbra': {
-      orbitR: 0.80,
-      angle: 0.68,
-      speed: 0.00009,
-      spin: 0.00034,
-      tumble: 0.00018,
-      tiltX: 0.13,
-      tiltZ: 0.09,
-      axisTilt: -0.18,
-      radius: 41,
-      shape: 'saturn',
-      rgb: [228, 178, 108],
-      atmo: '228, 178, 108',
+      kind: 'ringed',
+      ringTilt: 0.34,
+      ringColor: '238, 206, 128',
     },
     'vibe-reader': {
-      orbitR: 0.97,
-      angle: 2.04,
-      speed: 0.00007,
-      spin: 0.00034,
-      tumble: 0.00020,
-      tiltX: -0.12,
-      tiltZ: -0.08,
-      axisTilt: 0.24,
-      radius: 45,
-      shape: 'geodesic',
-      haloArcs: true,
-      rgb: [228, 131, 91],
+      orbitR: 0.75,
+      angle: 1.55,
+      speed: 0.00010,
+      tiltX: 0.11,
+      tiltZ: -0.09,
+      radius: 30,
+      core: '#e4835b',
+      light: '#ffd5be',
+      dark: '#4a1c12',
       atmo: '228, 131, 91',
+      kind: 'terra',
+      moons: [
+        { dist: 1.85, phase: 0.9, speed: 0.0014, r: 4.5, color: '#f2d6c4' },
+      ],
+    },
+    'vibe-music': {
+      orbitR: 0.95,
+      angle: 3.35,
+      speed: 0.00008,
+      tiltX: -0.08,
+      tiltZ: 0.11,
+      radius: 27,
+      core: '#68d2e8',
+      light: '#d8fbff',
+      dark: '#10354a',
+      atmo: '104, 210, 232',
+      kind: 'harmonic',
     },
     'small-projects': {
-      orbitR: 1.12,
-      angle: 3.22,
-      speed: 0.000055,
-      spin: 0.00040,
-      tumble: 0.00024,
-      tiltX: 0.08,
-      tiltZ: -0.11,
-      axisTilt: -0.32,
-      radius: 38,
-      shape: 'cluster',
-      rgb: [224, 222, 214],
-      atmo: '224, 222, 214',
-      ring: true,
+      orbitR: 1.16,
+      angle: -1.15,
+      speed: 0.00006,
+      tiltX: 0.12,
+      tiltZ: -0.07,
+      radius: 21,
+      core: '#dedbd0',
+      light: '#ffffff',
+      dark: '#313641',
+      atmo: '222, 219, 208',
+      kind: 'cluster',
+      dashed: true,
       moons: [
-        { dist: 1.76, phase: 0.4, speed: 0.0017, r: 4.4, color: '#9cc2ea' },
-        { dist: 2.06, phase: 2.1, speed: 0.0012, r: 3.9, color: '#8ab4e2' },
-        { dist: 2.34, phase: 3.9, speed: 0.0009, r: 4.0, color: '#a8c6e8' },
-        { dist: 2.60, phase: 5.2, speed: 0.0007, r: 4.2, color: '#c4b4ec' },
+        { dist: 1.75, phase: 0.3, speed: 0.0018, r: 3.8, color: '#9cc2ea' },
+        { dist: 2.08, phase: 1.9, speed: 0.0013, r: 3.4, color: '#e5c158' },
+        { dist: 2.38, phase: 3.6, speed: 0.0010, r: 3.5, color: '#8ab4e2' },
+        { dist: 2.66, phase: 5.1, speed: 0.0008, r: 3.6, color: '#b8a4ec' },
       ],
+    },
+    'numbra': {
+      orbitR: 1.34,
+      angle: 0.65,
+      speed: 0.00005,
+      tiltX: -0.11,
+      tiltZ: 0.09,
+      radius: 22,
+      core: '#9aa7bc',
+      light: '#d7e0ee',
+      dark: '#1d2432',
+      atmo: '154, 167, 188',
+      kind: 'archive',
+      dashed: true,
+      ringTilt: -0.28,
+      ringColor: '160, 174, 198',
+    },
+    'dispam': {
+      orbitR: 1.50,
+      angle: 2.35,
+      speed: 0.000045,
+      tiltX: 0.08,
+      tiltZ: 0.10,
+      radius: 23,
+      core: '#38bdf8',
+      light: '#d6f3ff',
+      dark: '#0e2d52',
+      atmo: '56, 189, 248',
+      kind: 'proto',
+      dashed: true,
     },
   };
 
-  const projectMeshes = new Map();
-  for (const [id, spec] of Object.entries(PLANET_SPECS)) {
-    projectMeshes.set(id, buildMesh(spec.shape));
+  const nodes = nodeEls.map((el) => {
+    const id = el.dataset.project;
+    const layer = el.dataset.layer || 'core';
+    const spec = PLANET_SPECS[id] || PLANET_SPECS['execspec'];
+    return {
+      id,
+      layer,
+      el,
+      hitEl: el.querySelector('.cosmos-hit'),
+      tagEl: el.querySelector('.cosmos-tag'),
+      spec,
+      angle: spec.angle,
+      visible: layer === 'core' ? 1 : 0,
+      targetVisible: layer === 'core' ? 1 : 0,
+      sx: 0,
+      sy: 0,
+      z: 0,
+      pr: spec.radius,
+      px: 0,
+      py: 0,
+      pz: 0,
+      smoothX: null,
+      smoothY: null,
+    };
+  });
+  const nodeById = new Map(nodes.map((n) => [n.id, n]));
+
+  let selectedId = null;
+  let hoveredId = null;
+  let atlasView = 'orbit';
+
+  // Camera state
+  const cam = {
+    yaw: 0.25,
+    pitch: 0.44,
+    targetYaw: 0.25,
+    targetPitch: 0.44,
+    velYaw: 0,
+    velPitch: 0,
+    zoom: 1.0,
+    targetZoom: 1.0,
+    panX: 0,
+    panY: 0,
+    targetPanX: 0,
+    targetPanY: 0,
+  };
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  const syncPanel = () => {
+    if (!panelEl) return;
+    const node = selectedId ? nodeById.get(selectedId) : null;
+    if (!node || atlasView === 'list') {
+      panelEl.hidden = true;
+      cosmosEl.classList.remove('has-selection');
+      if (resetBtn) {
+        const moved = Math.abs(cam.targetZoom - 1) > 0.08 || Math.abs(cam.targetPitch - 0.44) > 0.14;
+        resetBtn.hidden = !moved;
+      }
+      return;
+    }
+    const l = lang();
+    const badgeEl = node.el.querySelector('.planet-badge');
+    if (panelLogo) panelLogo.innerHTML = badgeEl ? badgeEl.innerHTML : '';
+    if (panelName) panelName.textContent = node.el.querySelector('.name')?.textContent.trim() || node.id;
+    const statusBadge = attr(node.el, 'badge', l);
+    if (panelBadge) {
+      if (statusBadge) {
+        panelBadge.textContent = statusBadge;
+        panelBadge.className = `atlas-panel-badge atlas-panel-badge--${node.layer}`;
+        panelBadge.hidden = false;
+      } else {
+        panelBadge.hidden = true;
+      }
+    }
+    if (panelMeta) panelMeta.textContent = attr(node.el, 'meta', l) || '';
+    if (panelDesc) panelDesc.textContent = attr(node.el, 'desc', l) || '';
+    if (panelLink) {
+      panelLink.setAttribute('href', node.el.getAttribute('href'));
+      localizeLinks(l);
+    }
+    panelEl.style.setProperty('--c', node.spec.core);
+    panelEl.hidden = false;
+    cosmosEl.classList.add('has-selection');
+    if (resetBtn) resetBtn.hidden = false;
+  };
+
+  const selectProject = (id) => {
+    if (id && !nodeById.has(id)) id = null;
+    selectedId = id;
+    for (const n of nodes) {
+      const isSel = n.id === selectedId;
+      n.el.classList.toggle('is-selected', isSel);
+      if (isSel) n.el.setAttribute('aria-current', 'true');
+      else n.el.removeAttribute('aria-current');
+    }
+    if (selectedId) {
+      cam.targetZoom = 1.42;
+    } else {
+      cam.targetZoom = 1.0;
+      cam.targetPanX = 0;
+      cam.targetPanY = 0;
+    }
+    syncPanel();
+  };
+
+  const resetCamera = () => {
+    selectedId = null;
+    cam.targetYaw = 0.25;
+    cam.targetPitch = 0.44;
+    cam.velYaw = 0;
+    cam.velPitch = 0;
+    cam.targetZoom = 1.0;
+    cam.targetPanX = 0;
+    cam.targetPanY = 0;
+    for (const n of nodes) {
+      n.el.classList.remove('is-selected');
+      n.el.removeAttribute('aria-current');
+    }
+    syncPanel();
+  };
+
+  if (panelClose) {
+    panelClose.addEventListener('click', () => {
+      const prev = selectedId ? nodeById.get(selectedId) : null;
+      selectProject(null);
+      if (prev) prev.el.focus({ preventScroll: true });
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => resetCamera());
   }
 
+  // Sync layers visibility (both canvas nodes & list view)
+  const syncLayers = () => {
+    let extraCount = 0;
+    for (const cb of layerToggles) {
+      const key = cb.dataset.layerToggle;
+      if (cb.checked) {
+        activeLayers.add(key);
+        extraCount++;
+      } else {
+        activeLayers.delete(key);
+      }
+    }
+    if (layersCountEl) {
+      layersCountEl.textContent = String(extraCount);
+      layersCountEl.hidden = extraCount === 0;
+    }
+    for (const n of nodes) {
+      const on = activeLayers.has(n.layer);
+      n.targetVisible = on ? 1 : 0;
+      n.el.hidden = !on;
+      if (!on && selectedId === n.id) {
+        selectProject(null);
+      }
+    }
+    for (const li of listItems) {
+      const on = activeLayers.has(li.dataset.layer || 'core');
+      li.hidden = !on;
+    }
+    // Gently pull zoom out a tiny bit when outer rings are turned on so everything fits beautifully
+    if (!selectedId) {
+      cam.targetZoom = extraCount > 0 ? 0.84 : 1.0;
+    }
+  };
+
+  for (const cb of layerToggles) {
+    cb.checked = false; // always off by default
+    cb.addEventListener('change', syncLayers);
+  }
+  syncLayers();
+
+  // View switch (Cosmos / List)
+  const setAtlasView = (view, persist = true) => {
+    atlasView = view === 'list' ? 'list' : 'orbit';
+    cosmosEl.classList.toggle('is-list', atlasView === 'list');
+    document.body.classList.toggle('is-list-mode', atlasView === 'list');
+    if (listEl) listEl.hidden = atlasView !== 'list';
+    for (const b of viewBtns) {
+      b.setAttribute('aria-pressed', b.dataset.atlasView === atlasView ? 'true' : 'false');
+    }
+    if (atlasView === 'list') {
+      if (panelEl) panelEl.hidden = true;
+    } else {
+      syncPanel();
+    }
+    if (persist) {
+      try { sessionStorage.setItem('atlasView', atlasView); } catch (_) {}
+    }
+  };
+
+  for (const b of viewBtns) {
+    b.addEventListener('click', () => setAtlasView(b.dataset.atlasView));
+  }
+  const urlView = new URLSearchParams(location.search).get('view');
+  let savedView = null;
+  try { savedView = sessionStorage.getItem('atlasView'); } catch (_) {}
+  setAtlasView(urlView === 'list' ? 'list' : (savedView === 'list' ? 'list' : 'orbit'), false);
+
+  onLangChange.push(() => {
+    syncPanel();
+  });
+
+  // Node interactions
+  for (const n of nodes) {
+    n.el.addEventListener('mouseenter', () => { hoveredId = n.id; });
+    n.el.addEventListener('mouseleave', () => { if (hoveredId === n.id) hoveredId = null; });
+    n.el.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (selectedId === n.id) {
+        location.href = n.el.getAttribute('href');
+      } else {
+        selectProject(n.id);
+      }
+    });
+    n.el.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        if (selectedId !== n.id) {
+          e.preventDefault();
+          selectProject(n.id);
+        }
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && selectedId) {
+      e.preventDefault();
+      selectProject(null);
+    }
+  });
+
+  // Pointer drag + wheel zoom on cosmos stage
+  let dragging = false;
+  let dragMoved = false;
+  let dragX = 0;
+  let dragY = 0;
+
+  cosmosEl.addEventListener('pointerdown', (e) => {
+    if (atlasView === 'list') return;
+    if (e.target.closest('.cosmos-layers, .cosmos-panel, .cosmos-hud, .cosmos-tag')) return;
+    dragging = true;
+    dragMoved = false;
+    dragX = e.clientX;
+    dragY = e.clientY;
+    cosmosEl.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragX;
+    const dy = e.clientY - dragY;
+    dragX = e.clientX;
+    dragY = e.clientY;
+    if (Math.hypot(dx, dy) > 2) dragMoved = true;
+    cam.targetYaw += dx * 0.0055;
+    cam.targetPitch = clamp(cam.targetPitch + dy * 0.0045, -1.15, 1.25);
+    cam.velYaw = dx * 0.0018;
+    cam.velPitch = dy * 0.0012;
+    if (resetBtn) resetBtn.hidden = false;
+  }, { passive: true });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    cosmosEl.classList.remove('is-dragging');
+    if (!dragMoved && selectedId && !e.target.closest('.cosmos-node, .cosmos-panel, .cosmos-layers, .cosmos-hud')) {
+      selectProject(null);
+    }
+  });
+
+  cosmosEl.addEventListener('wheel', (e) => {
+    if (atlasView === 'list') return;
+    if (e.target.closest('.layers-drawer')) return;
+    e.preventDefault();
+    const factor = e.deltaY > 0 ? -0.10 : 0.10;
+    cam.targetZoom = clamp(cam.targetZoom + factor, 0.62, 2.15);
+    if (resetBtn) resetBtn.hidden = false;
+  }, { passive: false });
+
+  // Deep starfield & nebula seed
+  let cSeed = 133791;
+  const cRand = () => {
+    cSeed = (cSeed * 1664525 + 1013904223) >>> 0;
+    return cSeed / 4294967296;
+  };
+  const STAR_PALETTE = ['242,240,232', '200,222,252', '250,232,198', '178,204,248', '255,214,190'];
+  const bgStars = [];
+  for (let i = 0; i < 280; i++) {
+    bgStars.push({
+      x: cRand(),
+      y: cRand(),
+      depth: 0.15 + cRand() * 0.85,
+      r: 0.45 + cRand() * 1.25,
+      a: 0.18 + cRand() * 0.62,
+      tw: 0.0005 + cRand() * 0.0015,
+      ph: cRand() * Math.PI * 2,
+      rgb: STAR_PALETTE[Math.floor(cRand() * STAR_PALETTE.length)],
+    });
+  }
+
+  // 3D math helpers
   const orbitPoint = (spec, a) => {
     const x0 = Math.cos(a) * spec.orbitR;
     const z0 = Math.sin(a) * spec.orbitR;
@@ -1135,1162 +1187,651 @@
     return { x: x2, y: y2, z: z1 };
   };
 
-  const nodes = stars.map((el) => {
-    const id = el.dataset.project;
-    const spec = PLANET_SPECS[id] || PLANET_SPECS['execspec'];
-    const hitEl = el.querySelector('.planet-hit');
-    const tagEl = el.querySelector('.planet-tag');
-    return {
-      id,
-      el,
-      hitEl,
-      tagEl,
-      spec,
-      angle: spec.angle,
-      accent: '',
-      sx: 0,
-      sy: 0,
-      z: 0,
-      pr: spec.radius,
-      halfW: 62,
-      tagH: 26,
-      lastHitSize: 0,
-      lastZ: -1,
-      smoothX: null,
-      smoothY: null,
-    };
-  });
-  const nodeById = new Map(nodes.map((n) => [n.id, n]));
-
-  const readAccents = () => {
-    for (const n of nodes) {
-      n.accent = getComputedStyle(n.el).getPropertyValue('--c').trim() || '#f0eee6';
-    }
-  };
-  readAccents();
-
-  const ORBIT_SEG = 90;
-  const orbitLoops = nodes.map((n) => {
-    const pts = [];
-    for (let i = 0; i <= ORBIT_SEG; i++) {
-      const a = (i / ORBIT_SEG) * Math.PI * 2;
-      pts.push(orbitPoint(n.spec, a));
-    }
-    return { id: n.id, node: n, pts };
-  });
-
-  // Graduated outer ecliptic reference ring
-  const ECLIPTIC_R = 1.18;
-  const eclipticPts = [];
-  for (let i = 0; i <= 96; i++) {
-    const a = (i / 96) * Math.PI * 2;
-    eclipticPts.push({ x: Math.cos(a) * ECLIPTIC_R, y: 0, z: Math.sin(a) * ECLIPTIC_R });
-  }
-  const eclipticTicks = [];
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2;
-    const major = i % 12 === 0;
-    const mid = i % 4 === 0;
-    const inner = ECLIPTIC_R - (major ? 0.052 : mid ? 0.030 : 0.015);
-    eclipticTicks.push({
-      major,
-      a: { x: Math.cos(a) * inner, y: 0, z: Math.sin(a) * inner },
-      b: { x: Math.cos(a) * ECLIPTIC_R, y: 0, z: Math.sin(a) * ECLIPTIC_R },
-    });
-  }
-
-  // Subtle multi-scale astronomical starfield
-  let seed = 42197;
-  const prng = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  const BG_TINTS = ['240,238,230', '224,230,242', '205,218,238', '246,232,208'];
-  const bgStars = [];
-  for (let i = 0; i < 125; i++) {
-    bgStars.push({
-      nx: prng(),
-      ny: prng(),
-      depth: 0.14 + prng() * 0.42,
-      r: 0.45 + prng() * 0.65,
-      alpha: 0.16 + prng() * 0.30,
-      tint: BG_TINTS[Math.floor(prng() * BG_TINTS.length)],
-      bright: false,
-    });
-  }
-  for (let i = 0; i < 28; i++) {
-    bgStars.push({
-      nx: prng(),
-      ny: prng(),
-      depth: 0.45 + prng() * 0.42,
-      r: 1.0 + prng() * 0.55,
-      alpha: 0.42 + prng() * 0.30,
-      tint: BG_TINTS[Math.floor(prng() * BG_TINTS.length)],
-      bright: true,
-    });
-  }
-
-  const getDefaultAngles = () => (
-    window.innerWidth < 640
-      ? { yaw: 0.18, pitch: 1.04 }
-      : { yaw: 0.12, pitch: 0.80 }
-  );
-  const MAX_PITCH = 1.32;
-  const MIN_PITCH = -1.05;
-
-  let { yaw, pitch } = getDefaultAngles();
-  let velYaw = 0;
-  let velPitch = 0;
-  let targetYaw = null;
-  let targetPitch = null;
-  let zoom = 1;
-  let targetZoom = null;
-  let dimFactor = 0;
-  let orbitTime = 0;
-  let hoverId = null;
-  let selectedId = null;
-  let hasMovedCamera = false;
-
-  const HINT_HTML =
-    '<span class="en" lang="en">Drag to turn · select a project</span>' +
-    '<span class="ru" lang="ru">Поверните карту · выберите проект</span>';
-
-  const updateReadout = () => {
-    if (!readoutEl || !readoutText) return;
-    const focusId = selectedId || hoverId;
-    const l = lang();
-    if (focusId && nodeById.has(focusId)) {
-      const n = nodeById.get(focusId);
-      const desc = n.el.getAttribute(`data-desc-${l}`) || n.el.getAttribute('data-desc-en') || '';
-      readoutEl.classList.add('is-active');
-      if (readoutDot) readoutDot.style.background = n.accent;
-      readoutText.textContent = desc;
-    } else {
-      readoutEl.classList.remove('is-active');
-      if (readoutDot) readoutDot.style.background = '';
-      readoutText.innerHTML = HINT_HTML;
-    }
-  };
-
-  const syncResetVisibility = () => {
-    if (!resetBtn) return;
-    if (selectedId) {
-      resetBtn.hidden = false;
-      return;
-    }
-    const def = getDefaultAngles();
-    const dy = Math.abs((((yaw - def.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) - Math.PI);
-    const dp = Math.abs(pitch - def.pitch);
-    resetBtn.hidden = !(hasMovedCamera && (dy > 0.08 || dp > 0.08));
-  };
-
-  const fillPanel = (n) => {
-    if (!panelEl) return;
-    const l = lang();
-    panelEl.style.setProperty('--c', n.accent);
-    const logoSrc = panelLogo ? n.el.querySelector('.planet-logo') : null;
-    const glyphSvg = logoSrc ? null : n.el.querySelector('.planet-glyph');
-    if (panelLogo) {
-      panelLogo.innerHTML = '';
-      if (logoSrc) {
-        const img = document.createElement('img');
-        img.src = logoSrc.getAttribute('src');
-        img.alt = '';
-        img.width = 20;
-        img.height = 20;
-        panelLogo.append(img);
-      } else if (glyphSvg) {
-        panelLogo.append(glyphSvg.cloneNode(true));
-      } else {
-        panelLogo.style.background = n.accent;
-      }
-    }
-    if (panelName) panelName.textContent = n.id === 'small-projects' ? (l === 'ru' ? 'Маленькие проекты' : 'Small projects') : n.id;
-    if (panelMeta) panelMeta.textContent = n.el.getAttribute(`data-meta-${l}`) || n.el.getAttribute('data-meta-en') || '';
-    if (panelDesc) {
-      const desc = n.el.getAttribute(`data-desc-${l}`) || n.el.getAttribute('data-desc-en') || '';
-      panelDesc.textContent = desc;
-    }
-    if (panelLink) panelLink.setAttribute('href', n.el.getAttribute('href') || '#');
-    panelEl.hidden = false;
-  };
-
-  const revealPanel = () => panelEl.scrollIntoView({
-    block: 'nearest', behavior: still.matches ? 'instant' : 'smooth',
-  });
-
-  const deselectProject = () => {
-    selectedId = null;
-    sky.classList.remove('has-selection');
-    for (const n of nodes) n.el.classList.toggle('kin', false);
-    if (panelEl) panelEl.hidden = true;
-    targetZoom = 1;
-    if (still.matches) {
-      zoom = 1;
-      targetZoom = null;
-    }
-    updateReadout();
-    syncResetVisibility();
-    requestDraw();
-  };
-
-  const selectProject = (id) => {
-    if (!nodeById.has(id)) return;
-    const n = nodeById.get(id);
-    selectedId = id;
-    hoverId = null;
-    sky.classList.add('has-selection');
-    for (const other of nodes) other.el.classList.toggle('kin', other.id === id);
-    fillPanel(n);
-    const u = orbitPoint(n.spec, n.angle);
-    // Aim the camera along the body's own elevation so it truly centers
-    const approachPitch = Math.max(-0.9, Math.min(1.05, Math.atan2(u.y, Math.hypot(u.x, u.z) || 0.001)));
-    easeToAngles(-Math.atan2(u.x, u.z), approachPitch);
-    targetZoom = 0.58;
-    if (still.matches) {
-      zoom = 0.58;
-      targetZoom = null;
-    }
-    updateReadout();
-    syncResetVisibility();
-    requestDraw();
-    revealPanel();
-    if (panelLink) panelLink.focus({ preventScroll: true });
-  };
-
-  const activeId = () => selectedId || hoverId;
-
-  const easeToAngles = (nextYaw, nextPitch) => {
-    const clampedPitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, nextPitch));
-    const diff = ((nextYaw - yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
-    if (still.matches) {
-      yaw += diff;
-      pitch = clampedPitch;
-      targetYaw = null;
-      targetPitch = null;
-      velYaw = 0;
-      velPitch = 0;
-      syncResetVisibility();
-      renderFrame(0);
-    } else {
-      targetYaw = yaw + diff;
-      targetPitch = clampedPitch;
-      velYaw = 0;
-      velPitch = 0;
-      requestDraw();
-    }
-  };
-
-  for (const n of nodes) {
-    n.el.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'touch' && !dragging) {
-        hoverId = n.id;
-        updateReadout();
-        requestDraw();
-      }
-    });
-    n.el.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'touch' && hoverId === n.id) {
-        hoverId = null;
-        updateReadout();
-        requestDraw();
-      }
-    });
-    n.el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-        e.preventDefault();
-        selectProject(n.id);
-      }
-    });
-    n.el.addEventListener('click', (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      e.stopPropagation();
-      selectProject(n.id);
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      const def = getDefaultAngles();
-      hasMovedCamera = false;
-      if (selectedId) deselectProject();
-      easeToAngles(def.yaw, def.pitch);
-      syncResetVisibility();
-    });
-  }
-
-  const handleEscape = () => {
-    if (atlasView !== 'orbit') return;
-    if (selectedId) {
-      const prev = selectedId;
-      deselectProject();
-      // Hand focus back to the label the selection came from
-      const node = nodeById.get(prev);
-      if (node) node.el.focus({ preventScroll: true });
-      return;
-    }
-    if (resetBtn && !resetBtn.hidden) resetBtn.click();
-  };
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (skyVisible) handleEscape();
-  });
-
-  if (panelClose) {
-    panelClose.addEventListener('click', handleEscape);
-  }
-
-  // Click (or tap) on empty sky releases the selection
-  sky.addEventListener('click', (e) => {
-    if (atlasView !== 'orbit' || suppressClick) return;
-    if (e.target.closest('.star, .atlas-dock-bar, .corner-panel, .atlas-list')) return;
-    if (selectedId) deselectProject();
-  });
-
-  // Pointer drag-to-orbit with 6px click-vs-drag threshold
-  let pointerDown = false;
-  let dragging = false;
-  let activePointerId = null;
-  let startX = 0, startY = 0, lastX = 0, lastY = 0;
-  let suppressClick = false;
-
-  sky.addEventListener('pointerdown', (e) => {
-    if (atlasView === 'list') return;
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    if (e.target.closest('.atlas-dock-bar, .corner-panel, .atlas-list')) return;
-    if (window.innerWidth <= 720 && openPanels.size && !e.target.closest('.star')) {
-      closeAllPanels(false);
-    }
-    pointerDown = true;
-    dragging = false;
-    activePointerId = e.pointerId;
-    startX = lastX = e.clientX;
-    startY = lastY = e.clientY;
-    velYaw = 0;
-    velPitch = 0;
-    targetYaw = null;
-    targetPitch = null;
-  });
-
-  sky.addEventListener('pointermove', (e) => {
-    if (!pointerDown || e.pointerId !== activePointerId) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    if (!dragging) {
-      if (Math.hypot(e.clientX - startX, e.clientY - startY) < 6) return;
-      dragging = true;
-      hasMovedCamera = true;
-      sky.classList.add('is-dragging');
-      hoverId = null;
-      updateReadout();
-      try { sky.setPointerCapture(e.pointerId); } catch (_) {}
-    }
-    lastX = e.clientX;
-    lastY = e.clientY;
-    const sens = 1 / Math.max(240, systemR * 1.1);
-    const dYaw = dx * sens;
-    const dPitch = dy * sens;
-    yaw += dYaw;
-    pitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, pitch + dPitch));
-    velYaw = dYaw * 0.85;
-    velPitch = dPitch * 0.85;
-    syncResetVisibility();
-    requestDraw();
-  });
-
-  const endDrag = (e) => {
-    if (!pointerDown || (e && e.pointerId !== activePointerId)) return;
-    const wasDragging = dragging;
-    pointerDown = false;
-    dragging = false;
-    activePointerId = null;
-    sky.classList.remove('is-dragging');
-    if (wasDragging) {
-      suppressClick = true;
-      setTimeout(() => { suppressClick = false; }, 60);
-      if (still.matches) { velYaw = 0; velPitch = 0; }
-      requestDraw();
-    }
-  };
-
-  sky.addEventListener('pointerup', endDrag);
-  sky.addEventListener('pointercancel', endDrag);
-  sky.addEventListener('dblclick', (e) => {
-    if (atlasView === 'list') return;
-    if (e.target.closest('.star, .atlas-dock-bar, .corner-panel, .atlas-list')) return;
-    const def = getDefaultAngles();
-    hasMovedCamera = false;
-    easeToAngles(def.yaw, def.pitch);
-    syncResetVisibility();
-  });
-
-  // HiDPI Canvas setup
-  let canvas = null;
-  let ctx = null;
-  let cw = 0, ch = 0, dpr = 1;
-  let cx = 0, cy = 0, systemR = 360;
-  let raf = 0, lastTs = 0, skyVisible = true;
-
-  const ensureCanvas = () => {
-    if (canvas || !skyDeep) return;
-    canvas = document.createElement('canvas');
-    canvas.className = 'sky-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    skyDeep.append(canvas);
-    ctx = canvas.getContext('2d');
-    skyDeep.classList.add('has-canvas');
-  };
-
-  const measureTags = () => {
-    for (const n of nodes) {
-      const tag = n.tagEl;
-      n.halfW = (tag ? tag.offsetWidth : 100) * 0.5;
-      n.tagH = tag ? tag.offsetHeight : 26;
-    }
-  };
-
-  const resizeCanvas = () => {
-    if (!canvas || !skyDeep) return;
-    // Use clientWidth/clientHeight so parent scroll-scale transforms never skew canvas coordinates
-    cw = skyDeep.clientWidth;
-    ch = skyDeep.clientHeight;
+  let cw = 0, ch = 0;
+  const resizeCosmos = () => {
+    if (!canvas || !ctx) return;
+    const rect = cosmosEl.getBoundingClientRect();
+    cw = rect.width;
+    ch = rect.height;
     if (!cw || !ch) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx = cw * 0.5;
-    cy = cw < 640 ? ch * 0.44 : ch * 0.46;
-    const maxR = cw < 640
-      ? Math.min(cw * 0.39, ch * 0.34)
-      : Math.min(cw * 0.42, ch * 0.43, 480);
-    let fitR = maxR;
-    if (cw < 640 && nodes.length) {
-      // Narrow screens: solve R from geometry so the outermost orbit and its
-      // widest ringed body stay inside the viewport, including the
-      // perspective gain of the nearest edge point (the decorative ecliptic
-      // ring may bleed past the edge, as before)
-      const reach = Math.max(...nodes.map((n) => n.spec.orbitR));
-      const widest = Math.max(...nodes.map((n) => n.spec.radius)) * 1.12 * 0.62 * 1.5;
-      const gain = 3.8 / (3.8 - reach * 0.16);
-      const avail = Math.min(cx, cw - cx, cy, ch - cy) - 8;
-      fitR = Math.max(92, (avail - widest) / (reach * gain));
-    }
-    systemR = Math.min(maxR, fitR);
-    measureTags();
-    for (const n of nodes) {
-      if (n.tagEl) n.tagW = n.tagEl.getBoundingClientRect().width;
-    }
   };
+  resizeCosmos();
+  window.addEventListener('resize', resizeCosmos, { passive: true });
 
-  const project = (u, cosY, sinY, cosP, sinP, camDist) => {
-    const x1 = u.x * cosY + u.z * sinY;
-    const z1 = -u.x * sinY + u.z * cosY;
-    const y2 = u.y * cosP - z1 * sinP;
-    const z2 = u.y * sinP + z1 * cosP;
-    const p = camDist / (camDist - z2 * systemR);
+  const project3D = (pt, baseScale, cx, cy) => {
+    const cyaw = Math.cos(cam.yaw), syaw = Math.sin(cam.yaw);
+    const cpitch = Math.cos(cam.pitch), spitch = Math.sin(cam.pitch);
+    const rx = pt.x * cyaw - pt.z * syaw;
+    const rz1 = pt.x * syaw + pt.z * cyaw;
+    const ry = pt.y * cpitch - rz1 * spitch;
+    const rz = pt.y * spitch + rz1 * cpitch;
+    const fov = 3.6;
+    const persp = fov / (fov + rz);
     return {
-      x: cx + x1 * systemR * p,
-      y: cy - y2 * systemR * p,
-      z: z2,
-      p,
+      sx: cx + rx * baseScale * persp,
+      sy: cy + ry * baseScale * persp,
+      z: rz,
+      persp,
     };
   };
 
-  // Empty dark orbital center with a delicate thin engraved ring (no sun)
-  const drawCenterRing = (ringR) => {
+  // True 3D Renaissance polyhedra (Luca Pacioli / Leonardo da Vinci — De divina proportione)
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const INV_PHI = 1 / PHI;
+
+  const hexToRgb = (hex) => {
+    const h = hex.replace('#', '');
+    return [
+      parseInt(h.slice(0, 2), 16),
+      parseInt(h.slice(2, 4), 16),
+      parseInt(h.slice(4, 6), 16),
+    ];
+  };
+
+  const mixRgb = (a, b, t) => [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t),
+  ];
+
+  const makeSolid = (rawVerts, rawFaces) => {
+    const verts = rawVerts.map(([x, y, z]) => {
+      const len = Math.hypot(x, y, z) || 1;
+      return [x / len, y / len, z / len];
+    });
+    const faces = rawFaces.map((f) => {
+      const idx = f.slice();
+      let cx = 0, cy = 0, cz = 0;
+      for (const i of idx) {
+        cx += verts[i][0]; cy += verts[i][1]; cz += verts[i][2];
+      }
+      const a = verts[idx[0]], b = verts[idx[1]], c = verts[idx[2]];
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+      const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+      if (nx * cx + ny * cy + nz * cz < 0) idx.reverse();
+      return idx;
+    });
+    return { verts, faces };
+  };
+
+  const makeCappedPrism = (sides, hTop, hBot, apexH) => {
+    const verts = [];
+    const faces = [];
+    for (let i = 0; i < sides; i++) {
+      const a = (i / sides) * Math.PI * 2;
+      verts.push([Math.cos(a), hTop, Math.sin(a)]);
+    }
+    for (let i = 0; i < sides; i++) {
+      const a = (i / sides) * Math.PI * 2;
+      verts.push([Math.cos(a), hBot, Math.sin(a)]);
+    }
+    const apexIdx = verts.length;
+    verts.push([0, apexH, 0]);
+    for (let i = 0; i < sides; i++) {
+      const next = (i + 1) % sides;
+      // Side rectangular face
+      faces.push([i, next, sides + next, sides + i]);
+      // Top pyramid cap face
+      faces.push([i, apexIdx, next]);
+    }
+    // Bottom cap
+    const bottom = [];
+    for (let i = sides - 1; i >= 0; i--) bottom.push(sides + i);
+    faces.push(bottom);
+    return makeSolid(verts, faces);
+  };
+
+  const makeBipyramid = (sides, apexH) => {
+    const verts = [];
+    const faces = [];
+    for (let i = 0; i < sides; i++) {
+      const a = (i / sides) * Math.PI * 2;
+      verts.push([Math.cos(a), 0, Math.sin(a)]);
+    }
+    const topIdx = verts.length;
+    verts.push([0, -apexH, 0]);
+    const botIdx = verts.length;
+    verts.push([0, apexH, 0]);
+    for (let i = 0; i < sides; i++) {
+      const next = (i + 1) % sides;
+      faces.push([i, topIdx, next]);
+      faces.push([next, botIdx, i]);
+    }
+    return makeSolid(verts, faces);
+  };
+
+  const SOLIDS = {
+    tetrahedron: makeSolid(
+      [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]],
+      [[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]]
+    ),
+    hexahedron: makeSolid(
+      [
+        [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+        [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1],
+      ],
+      [
+        [0, 3, 2, 1], [4, 5, 6, 7],
+        [0, 1, 5, 4], [2, 3, 7, 6],
+        [0, 4, 7, 3], [1, 2, 6, 5],
+      ]
+    ),
+    octahedron: makeBipyramid(4, 1.32),
+    prismPyramid: makeCappedPrism(5, -0.52, 0.88, -1.25),
+    crystalHex: makeBipyramid(6, 1.38),
+    icosahedron: makeSolid(
+      [
+        [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
+        [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
+        [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
+      ],
+      [
+        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+      ]
+    ),
+    dodecahedron: makeSolid(
+      [
+        [1, 1, 1], [1, 1, -1], [1, -1, 1], [1, -1, -1],
+        [-1, 1, 1], [-1, 1, -1], [-1, -1, 1], [-1, -1, -1],
+        [0, INV_PHI, PHI], [0, -INV_PHI, PHI], [0, INV_PHI, -PHI], [0, -INV_PHI, -PHI],
+        [INV_PHI, PHI, 0], [-INV_PHI, PHI, 0], [INV_PHI, -PHI, 0], [-INV_PHI, -PHI, 0],
+        [PHI, 0, INV_PHI], [PHI, 0, -INV_PHI], [-PHI, 0, INV_PHI], [-PHI, 0, -INV_PHI],
+      ],
+      [
+        [0, 16, 2, 9, 8], [0, 8, 4, 13, 12], [0, 12, 1, 17, 16],
+        [1, 12, 13, 5, 10], [1, 10, 11, 3, 17], [2, 16, 17, 3, 14],
+        [2, 14, 15, 6, 9], [3, 11, 7, 15, 14], [4, 8, 9, 6, 18],
+        [4, 18, 19, 5, 13], [5, 19, 7, 11, 10], [6, 15, 7, 19, 18],
+      ]
+    ),
+  };
+
+  const SOLID_BY_KIND = {
+    compass: 'icosahedron',
+    ringed: 'prismPyramid',
+    terra: 'dodecahedron',
+    harmonic: 'crystalHex',
+    cluster: 'tetrahedron',
+    archive: 'hexahedron',
+    proto: 'octahedron',
+  };
+
+  const LIGHT_DIR = (() => {
+    const x = -0.45, y = -0.68, z = -0.58;
+    const len = Math.hypot(x, y, z);
+    return [x / len, y / len, z / len];
+  })();
+
+  const drawPolyhedron3D = (solid, x, y, r, rotX, rotY, rotZ, colors, alpha, opts = {}) => {
+    const cx = Math.cos(rotX), sx = Math.sin(rotX);
+    const cy = Math.cos(rotY), sy = Math.sin(rotY);
+    const cz = Math.cos(rotZ), sz = Math.sin(rotZ);
+    const fov = 3.5;
+
+    const proj = solid.verts.map(([vx, vy, vz]) => {
+      const x1 = vx * cy - vz * sy;
+      const z1 = vx * sy + vz * cy;
+      const y2 = vy * cx - z1 * sx;
+      const z2 = vy * sx + z1 * cx;
+      const x3 = x1 * cz - y2 * sz;
+      const y3 = x1 * sz + y2 * cz;
+      const p = fov / (fov + z2);
+      return { x: x3, y: y3, z: z2, sx: x + x3 * r * p, sy: y + y3 * r * p };
+    });
+
+    const frontFaces = [];
+    const backFaces = [];
+
+    for (const f of solid.faces) {
+      const a = proj[f[0]], b = proj[f[1]], c = proj[f[2]];
+      const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
+      const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+      let nx = uy * vz - uz * vy;
+      let ny = uz * vx - ux * vz;
+      let nz = ux * vy - uy * vx;
+      const nLen = Math.hypot(nx, ny, nz) || 1;
+      nx /= nLen; ny /= nLen; nz /= nLen;
+
+      const avgZ = f.reduce((acc, idx) => acc + proj[idx].z, 0) / f.length;
+      const pts = f.map((idx) => proj[idx]);
+      const dot = nx * LIGHT_DIR[0] + ny * LIGHT_DIR[1] + nz * LIGHT_DIR[2];
+      const lit = clamp(dot * 0.5 + 0.5, 0, 1);
+      if (nz < 0.05) {
+        frontFaces.push({ pts, avgZ, lit });
+      } else {
+        backFaces.push({ pts, avgZ, lit });
+      }
+    }
+
+    const coreRgb = hexToRgb(colors.core);
+    const lightRgb = hexToRgb(colors.light);
+    const edgeRgb = mixRgb(coreRgb, lightRgb, 0.45);
+    const edgeW = Math.max(1.0, r * 0.042);
+
     ctx.save();
-    ctx.translate(cx, cy);
-    ctx.strokeStyle = 'rgba(240, 238, 230, 0.14)';
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    ctx.arc(0, 0, ringR, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
 
-    ctx.strokeStyle = 'rgba(240, 238, 230, 0.065)';
-    ctx.lineWidth = 0.7;
-    ctx.beginPath();
-    ctx.arc(0, 0, ringR * 0.56, 0, Math.PI * 2);
-    ctx.stroke();
-
-    const tIn = ringR * 0.84;
-    const tOut = ringR * 1.16;
-    ctx.strokeStyle = 'rgba(240, 238, 230, 0.18)';
-    ctx.lineWidth = 0.8;
-    for (let k = 0; k < 4; k++) {
-      const a = k * (Math.PI / 2);
+    // 1. Subtle back facets + translucent internal wireframe (glass crystal depth)
+    backFaces.sort((a, b) => b.avgZ - a.avgZ);
+    for (const bf of backFaces) {
       ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * tIn, Math.sin(a) * tIn);
-      ctx.lineTo(Math.cos(a) * tOut, Math.sin(a) * tOut);
+      bf.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+      ctx.closePath();
+      ctx.fillStyle = `rgba(${coreRgb[0]}, ${coreRgb[1]}, ${coreRgb[2]}, ${(0.07 * alpha).toFixed(3)})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${edgeRgb[0]}, ${edgeRgb[1]}, ${edgeRgb[2]}, ${(0.24 * alpha).toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.75, edgeW * 0.65);
+      ctx.stroke();
+    }
+
+    // 2. Front translucent crystal facets + luminous colored wireframe edges (no black ink outline)
+    frontFaces.sort((a, b) => b.avgZ - a.avgZ);
+    for (const ff of frontFaces) {
+      const fillRgb = mixRgb(coreRgb, lightRgb, ff.lit * 0.52);
+      const fillA = (0.14 + ff.lit * 0.34) * alpha;
+
+      ctx.beginPath();
+      ff.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+      ctx.closePath();
+      ctx.fillStyle = `rgba(${fillRgb[0]}, ${fillRgb[1]}, ${fillRgb[2]}, ${fillA.toFixed(3)})`;
+      ctx.fill();
+
+      // Soft luminous outer edge glow
+      ctx.strokeStyle = `rgba(${edgeRgb[0]}, ${edgeRgb[1]}, ${edgeRgb[2]}, ${((0.20 + ff.lit * 0.22) * alpha).toFixed(3)})`;
+      ctx.lineWidth = edgeW * 2.1;
+      ctx.stroke();
+
+      // Crisp luminous wireframe edge
+      ctx.strokeStyle = `rgba(${lightRgb[0]}, ${lightRgb[1]}, ${lightRgb[2]}, ${((0.52 + ff.lit * 0.36) * alpha).toFixed(3)})`;
+      ctx.lineWidth = edgeW;
       ctx.stroke();
     }
     ctx.restore();
   };
 
-  const drawPlanet = (n, x, y, r, isLit) => {
-    const { spec } = n;
-    const mesh = projectMeshes.get(n.id);
-    const [cr, cg, cb] = spec.rgb;
-    // Elevated Renaissance chiaroscuro studio key light (independent of center)
-    const lx = -0.44;
-    const ly = 0.62;
-    const lz = 0.65;
+  const drawPlanetBody = (n, x, y, r, alpha, now) => {
+    const s = n.spec;
+    const solid = SOLIDS[SOLID_BY_KIND[s.kind] || 'icosahedron'];
+    const t = still.matches ? 0 : now;
+    const baseSpin = n.angle * 0.8;
+    const rotY = baseSpin + cam.yaw * 0.65 + t * 0.00032;
+    const rotX = 0.28 + cam.pitch * 0.5 + Math.sin(t * 0.00022 + n.angle) * 0.16;
+    const rotZ = -0.18 + s.tiltZ * 1.4;
 
-    // Back half of tilted double astrolabe ring (Small projects)
-    if (spec.ring) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(spec.axisTilt || -0.32);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.88, r * 0.48, 0, Math.PI, Math.PI * 2);
-      ctx.strokeStyle = isLit ? 'rgba(240, 238, 230, 0.56)' : 'rgba(216, 218, 224, 0.26)';
-      ctx.lineWidth = Math.max(1.5, r * 0.08);
-      ctx.stroke();
+    ctx.save();
+    ctx.globalAlpha = alpha;
 
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.48, r * 0.37, 0, Math.PI, Math.PI * 2);
-      ctx.strokeStyle = isLit ? 'rgba(226, 228, 234, 0.34)' : 'rgba(192, 198, 210, 0.16)';
-      ctx.lineWidth = 0.9;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Soft ambient aura behind the 3D geometric abstraction
-    const auraR = r * (isLit ? 2.05 : 1.65);
-    const aura = ctx.createRadialGradient(x, y, r * 0.12, x, y, auraR);
-    aura.addColorStop(0, `rgba(${spec.atmo}, ${isLit ? 0.34 : 0.18})`);
-    aura.addColorStop(0.55, `rgba(${spec.atmo}, ${isLit ? 0.10 : 0.045})`);
-    aura.addColorStop(1, `rgba(${spec.atmo}, 0)`);
-    ctx.fillStyle = aura;
+    // Soft translucent inner atmospheric glow
+    const glowR = r * (n.id === selectedId ? 2.15 : 1.75);
+    const halo = ctx.createRadialGradient(x, y, r * 0.15, x, y, glowR);
+    halo.addColorStop(0, `rgba(${s.atmo}, 0.26)`);
+    halo.addColorStop(0.55, `rgba(${s.atmo}, 0.07)`);
+    halo.addColorStop(1, `rgba(${s.atmo}, 0)`);
+    ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(x, y, auraR, 0, Math.PI * 2);
+    ctx.arc(x, y, glowR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Equatorial hairline reticle ring for octahedron / hexprism
-    if (spec.equatorRing) {
+    // Delicate single-hairline tilted orbit ring (matches translucent crystal style)
+    const hasRing = s.kind === 'ringed' || s.kind === 'archive' || s.kind === 'compass';
+    const drawDelicateRing = (front) => {
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate((spec.axisTilt || 0) + orbitTime * 0.00018);
-      ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.62 : 0.26})`;
-      ctx.lineWidth = isLit ? 1.15 : 0.85;
+      ctx.rotate((s.ringTilt || 0.32) + (s.kind === 'compass' ? t * 0.00014 : 0));
+      const startA = front ? 0 : Math.PI;
+      const endA = front ? Math.PI : Math.PI * 2;
+      const rx = r * (s.kind === 'compass' ? 1.68 : 1.82);
+      const ry = r * (s.kind === 'compass' ? 0.50 : 0.54);
+
       ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.38, r * 0.42, 0, Math.PI, Math.PI * 2);
+      ctx.ellipse(0, 0, rx, ry, 0, startA, endA);
+      ctx.strokeStyle = `rgba(${s.ringColor || s.atmo}, ${(front ? 0.58 : 0.24) * alpha})`;
+      ctx.lineWidth = Math.max(1.0, r * 0.042);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    if (hasRing) drawDelicateRing(false);
+
+    // Main translucent 3D Renaissance crystal polyhedron
+    const polyR = r * 1.18;
+    drawPolyhedron3D(solid, x, y, polyR, rotX, rotY, rotZ, s, alpha);
+
+    // Subtle delicate rings for harmonic / proto
+    if (s.kind === 'harmonic') {
+      const pulse = still.matches ? 0.5 : (0.5 + 0.5 * Math.sin(t * 0.0022));
+      ctx.save();
+      ctx.strokeStyle = `rgba(${s.atmo}, ${(0.34 * alpha).toFixed(3)})`;
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.arc(x, y, r * (1.42 + pulse * 0.12), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    } else if (s.kind === 'proto') {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(-t * 0.00038);
+      ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = `rgba(${s.atmo}, ${(0.58 * alpha).toFixed(3)})`;
+      ctx.lineWidth = 1.05;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.48, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Dual atmospheric halo arcs (vibe-reader)
-    if (spec.haloArcs) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(-orbitTime * 0.00032);
-      ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.56 : 0.24})`;
-      ctx.lineWidth = 0.95;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.30, -0.7, 0.7);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.30, Math.PI - 0.7, Math.PI + 0.7);
-      ctx.stroke();
-      ctx.restore();
-    }
+    if (hasRing) drawDelicateRing(true);
 
-    // Bold rotating geometric 4-arc target bracket on hover/focus
-    if (isLit) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(orbitTime * 0.00075);
-      const bR = r + 9;
-      ctx.strokeStyle = `rgba(${spec.atmo}, 0.84)`;
-      ctx.lineWidth = 1.25;
-      for (let k = 0; k < 4; k++) {
-        const a0 = k * (Math.PI / 2) + 0.30;
-        const a1 = a0 + Math.PI / 2 - 0.60;
-        ctx.beginPath();
-        ctx.arc(0, 0, bR, a0, a1);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // Rotate and shade 3D geometric polyhedron
-    if (mesh) {
-      const aY = orbitTime * spec.spin + spec.angle;
-      const aX = 0.46 + Math.sin(orbitTime * spec.tumble + spec.angle) * 0.26;
-      const aZ = spec.axisTilt || 0;
-      const cy0 = Math.cos(aY), sy0 = Math.sin(aY);
-      const cx0 = Math.cos(aX), sx0 = Math.sin(aX);
-      const cz0 = Math.cos(aZ), sz0 = Math.sin(aZ);
-
-      const tVerts = mesh.verts.map((v) => {
-        // Y rotation
-        const x1 = v[0] * cy0 + v[2] * sy0;
-        const y1 = v[1];
-        const z1 = -v[0] * sy0 + v[2] * cy0;
-        // X rotation
-        const y2 = y1 * cx0 - z1 * sx0;
-        const z2 = y1 * sx0 + z1 * cx0;
-        // Z axial tilt
-        const x3 = x1 * cz0 - y2 * sz0;
-        const y3 = x1 * sz0 + y2 * cz0;
-        return [x3, y3, z2];
-      });
-
-      const drawFaces = [];
-      for (let f = 0; f < mesh.faces.length; f++) {
-        const idxs = mesh.faces[f];
-        const p0 = tVerts[idxs[0]];
-        const p1 = tVerts[idxs[1]];
-        const p2 = tVerts[idxs[2]];
-        const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
-        const vx = p2[0] - p0[0], vy = p2[1] - p0[1], vz = p2[2] - p0[2];
-        const nx = uy * vz - uz * vy;
-        const ny = uz * vx - ux * vz;
-        const nz = ux * vy - uy * vx;
-        const nl = Math.hypot(nx, ny, nz) || 1;
-        const nnx = nx / nl, nny = ny / nl, nnz = nz / nl;
-        let avgZ = 0;
-        for (let k = 0; k < idxs.length; k++) avgZ += tVerts[idxs[k]][2];
-        avgZ /= idxs.length;
-        const shade = Math.max(0, nnx * lx + nny * ly + nnz * lz);
-        drawFaces.push({ idxs, avgZ, front: nnz > -0.05, shade });
-      }
-      drawFaces.sort((a, b) => a.avgZ - b.avgZ);
-
-      // Subtle glowing inner core visible through translucent facets
-      const coreG = ctx.createRadialGradient(x, y, 0, x, y, r * 0.62);
-      coreG.addColorStop(0, `rgba(${spec.atmo}, ${isLit ? 0.55 : 0.34})`);
-      coreG.addColorStop(1, `rgba(${spec.atmo}, 0)`);
-      ctx.fillStyle = coreG;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 0.62, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.lineJoin = 'round';
-      for (let i = 0; i < drawFaces.length; i++) {
-        const face = drawFaces[i];
-        const idxs = face.idxs;
-        ctx.beginPath();
-        for (let k = 0; k < idxs.length; k++) {
-          const v = tVerts[idxs[k]];
-          const px = x + v[0] * r;
-          const py = y - v[1] * r;
-          if (k === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-
-        if (!face.front) {
-          ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.22 : 0.11})`;
-          ctx.lineWidth = 0.7;
-          ctx.stroke();
-          continue;
-        }
-
-        const kLight = 0.16 + face.shade * 0.72 + (isLit ? 0.12 : 0);
-        const fr = Math.min(255, Math.round(10 + cr * kLight));
-        const fg = Math.min(255, Math.round(14 + cg * kLight));
-        const fb = Math.min(255, Math.round(22 + cb * kLight));
-        const alpha = (0.48 + face.shade * 0.36).toFixed(3);
-        ctx.fillStyle = `rgba(${fr}, ${fg}, ${fb}, ${alpha})`;
-        ctx.fill();
-
-        const edgeAlpha = (isLit ? (0.48 + face.shade * 0.48) : (0.28 + face.shade * 0.42)).toFixed(3);
-        ctx.strokeStyle = `rgba(${Math.min(255, cr + 34)}, ${Math.min(255, cg + 34)}, ${Math.min(255, cb + 34)}, ${edgeAlpha})`;
-        ctx.lineWidth = isLit ? 1.15 : 0.9;
-        ctx.stroke();
-      }
-    }
-
-    // Front half of equatorial hairline reticle ring
-    if (spec.equatorRing) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate((spec.axisTilt || 0) + orbitTime * 0.00018);
-      ctx.strokeStyle = `rgba(${spec.atmo}, ${isLit ? 0.85 : 0.45})`;
-      ctx.lineWidth = isLit ? 1.25 : 0.95;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.38, r * 0.42, 0, 0, Math.PI);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Front half of tilted double astrolabe ring (Small projects)
-    if (spec.ring) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(spec.axisTilt || -0.32);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.88, r * 0.48, 0, 0, Math.PI);
-      ctx.strokeStyle = isLit ? 'rgba(244, 242, 234, 0.82)' : 'rgba(222, 224, 230, 0.48)';
-      ctx.lineWidth = Math.max(1.6, r * 0.085);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.48, r * 0.37, 0, 0, Math.PI);
-      ctx.strokeStyle = isLit ? 'rgba(232, 234, 240, 0.50)' : 'rgba(198, 202, 212, 0.28)';
-      ctx.lineWidth = 0.95;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Companion geometric diamond satellites (Small projects)
-    if (spec.moons) {
-      for (const m of spec.moons) {
-        const ma = m.phase + orbitTime * m.speed;
+    // Orbiting miniature translucent 3D crystal satellites
+    if (s.moons) {
+      for (const m of s.moons) {
+        const ma = m.phase + (still.matches ? 0 : now * m.speed);
         const mx = x + Math.cos(ma) * r * m.dist;
-        const my = y + Math.sin(ma) * r * m.dist * 0.38;
-        const mr = Math.max(2.4, m.r * (r / spec.radius));
-        ctx.save();
-        ctx.translate(mx, my);
-        ctx.rotate(ma * 1.4);
-        ctx.fillStyle = m.color;
-        ctx.beginPath();
-        ctx.moveTo(0, -mr);
-        ctx.lineTo(mr * 0.78, 0);
-        ctx.lineTo(0, mr);
-        ctx.lineTo(-mr * 0.78, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(248, 246, 240, 0.65)';
-        ctx.lineWidth = 0.65;
-        ctx.stroke();
-        ctx.restore();
+        const my = y + Math.sin(ma) * r * m.dist * 0.48;
+        const mr = Math.max(5.5, m.r * (r / 17));
+        drawPolyhedron3D(
+          SOLIDS.tetrahedron,
+          mx,
+          my,
+          mr,
+          rotX + m.phase,
+          -rotY * 1.4 + m.phase,
+          rotZ,
+          { core: m.color, light: '#fff6e4', dark: s.dark, atmo: s.atmo },
+          alpha
+        );
       }
     }
+
+    // Selection astrolabe reticle
+    if (n.id === selectedId) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(t * 0.00035);
+      ctx.strokeStyle = `rgba(244, 224, 174, 0.65)`;
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([7, 6]);
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.72, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
   };
 
-  const renderFrame = (dt) => {
-    if (!ctx || !cw || !ch) return;
-    const step = dt ? Math.min(dt, 64) / 16.7 : 0;
+  let lastTime = performance.now();
+  const renderCosmos = (now) => {
+    const dt = Math.min(48, Math.max(0, now - lastTime));
+    lastTime = now;
 
-    if (!still.matches && step > 0) {
-      orbitTime += step * 16.7;
-      if (!selectedId && !dragging) {
-        for (const n of nodes) {
-          n.angle += n.spec.speed * step;
+    if (ctx && cw && ch && atlasView !== 'list') {
+      // Smooth inertial camera updates
+      if (!dragging) {
+        cam.targetYaw += cam.velYaw;
+        cam.targetPitch = clamp(cam.targetPitch + cam.velPitch, -1.15, 1.25);
+        cam.velYaw *= 0.92;
+        cam.velPitch *= 0.92;
+        if (!still.matches && !selectedId) {
+          cam.targetYaw += dt * 0.000045;
         }
       }
-    }
+      const ease = still.matches ? 1 : 0.095;
+      cam.yaw += (cam.targetYaw - cam.yaw) * ease;
+      cam.pitch += (cam.targetPitch - cam.pitch) * ease;
+      cam.zoom += (cam.targetZoom - cam.zoom) * ease;
 
-    if (!dragging && step > 0) {
-      if (targetYaw !== null && targetPitch !== null) {
-        const dy = targetYaw - yaw;
-        const dp = targetPitch - pitch;
-        if (Math.abs(dy) < 0.0015 && Math.abs(dp) < 0.0015) {
-          yaw = targetYaw;
-          pitch = targetPitch;
-          targetYaw = null;
-          targetPitch = null;
-          syncResetVisibility();
-        } else {
-          const k = 1 - Math.pow(0.84, step);
-          yaw += dy * k;
-          pitch += dp * k;
+      // Update planet orbital angles and layer visibility fades
+      for (const n of nodes) {
+        if (!still.matches && selectedId !== n.id) {
+          n.angle += dt * n.spec.speed;
         }
-      } else if (Math.abs(velYaw) > 0.00005 || Math.abs(velPitch) > 0.00005) {
-        yaw += velYaw * step;
-        pitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, pitch + velPitch * step));
-        const damp = Math.pow(0.92, step);
-        velYaw *= damp;
-        velPitch *= damp;
-      } else {
-        velYaw = 0;
-        velPitch = 0;
+        n.visible += (n.targetVisible - n.visible) * (still.matches ? 1 : 0.12);
+        if (n.visible < 0.005 && n.targetVisible === 0) n.visible = 0;
       }
-      if (targetZoom !== null) {
-        const dz = targetZoom - zoom;
-        if (Math.abs(dz) < 0.002) {
-          zoom = targetZoom;
-          targetZoom = null;
-        } else {
-          zoom += dz * (1 - Math.pow(0.85, step));
+
+      const isCompact = cw < 560;
+      const baseRadius = (isCompact ? Math.min(cw * 0.44, ch * 0.34) : Math.min(cw, ch) * 0.36) * cam.zoom;
+      const mobileScale = isCompact ? 0.74 : 1;
+      const centerX = cw * 0.5;
+      const centerY = ch * 0.50;
+
+      // If a planet is selected, compute desired pan to center it smoothly above the bottom panel
+      if (selectedId) {
+        const sel = nodeById.get(selectedId);
+        if (sel) {
+          const pt = orbitPoint(sel.spec, sel.angle);
+          const raw = project3D(pt, baseRadius, centerX, centerY);
+          cam.targetPanX = (centerX - raw.sx) * 0.72;
+          cam.targetPanY = (centerY - ch * 0.06 - raw.sy) * 0.72;
         }
       }
-    }
+      cam.panX += (cam.targetPanX - cam.panX) * ease;
+      cam.panY += (cam.targetPanY - cam.panY) * ease;
 
-    if (still.matches) {
-      dimFactor = selectedId ? 1 : 0;
-    } else if (step > 0) {
-      const targetDim = selectedId ? 1 : 0;
-      const dd = targetDim - dimFactor;
-      if (Math.abs(dd) < 0.004) dimFactor = targetDim;
-      else dimFactor += dd * (1 - Math.pow(0.84, step));
-    }
+      const cx = centerX + cam.panX;
+      const cy = centerY + cam.panY;
 
-    const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-    const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-    const camDist = systemR * 3.8 * zoom;
+      // 1. Deep space gradient + soft nebula washes
+      ctx.clearRect(0, 0, cw, ch);
+      const bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(cw, ch) * 0.78);
+      bg.addColorStop(0, '#0d1526');
+      bg.addColorStop(0.45, '#080c15');
+      bg.addColorStop(1, '#05070c');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, cw, ch);
 
-    ctx.clearRect(0, 0, cw, ch);
+      // Nebula drifts
+      const neb1X = cx - Math.sin(cam.yaw) * 140 - cw * 0.16;
+      const neb1Y = cy - ch * 0.14;
+      const neb1 = ctx.createRadialGradient(neb1X, neb1Y, 0, neb1X, neb1Y, cw * 0.44);
+      neb1.addColorStop(0, 'rgba(72, 114, 194, 0.13)');
+      neb1.addColorStop(0.55, 'rgba(38, 62, 128, 0.05)');
+      neb1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = neb1;
+      ctx.fillRect(0, 0, cw, ch);
 
-    // 1. Crisp astronomical pinpoint starfield
-    const bgOffX = -yaw * 18;
-    const bgOffY = -pitch * 18;
-    for (let i = 0; i < bgStars.length; i++) {
-      const s = bgStars[i];
-      let bx = (s.nx * cw + bgOffX * s.depth) % cw;
-      let by = (s.ny * ch + bgOffY * s.depth) % ch;
-      if (bx < 0) bx += cw;
-      if (by < 0) by += ch;
+      const neb2X = cx + Math.cos(cam.yaw) * 150 + cw * 0.18;
+      const neb2Y = cy + ch * 0.16;
+      const neb2 = ctx.createRadialGradient(neb2X, neb2Y, 0, neb2X, neb2Y, cw * 0.38);
+      neb2.addColorStop(0, 'rgba(218, 166, 98, 0.09)');
+      neb2.addColorStop(0.5, 'rgba(148, 86, 62, 0.035)');
+      neb2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = neb2;
+      ctx.fillRect(0, 0, cw, ch);
 
-      if (s.bright) {
-        const glowR = s.r * 2.2;
-        const g = ctx.createRadialGradient(bx, by, 0, bx, by, glowR);
-        g.addColorStop(0, `rgba(${s.tint}, ${(s.alpha * 0.36).toFixed(3)})`);
-        g.addColorStop(1, `rgba(${s.tint}, 0)`);
-        ctx.fillStyle = g;
+      // 2. Parallax background starfield
+      for (let i = 0; i < bgStars.length; i++) {
+        const s = bgStars[i];
+        let sx = ((s.x * cw - cam.yaw * 120 * s.depth) % cw + cw) % cw;
+        let sy = ((s.y * ch - cam.pitch * 90 * s.depth) % ch + ch) % ch;
+        const tw = still.matches ? 1 : (0.74 + 0.26 * Math.sin(now * s.tw + s.ph));
+        ctx.fillStyle = `rgba(${s.rgb}, ${(s.a * tw).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(bx, by, glowR, 0, Math.PI * 2);
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      ctx.fillStyle = `rgba(${s.tint}, ${s.alpha.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(bx, by, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // In List mode, keep only the calm pinpoint starfield behind the cards
-    if (atlasView === 'list') return;
-
-    // 2. Graduated 3D outer ecliptic reference ring
-    ctx.save();
-    ctx.strokeStyle = 'rgba(240, 238, 230, 0.075)';
-    ctx.lineWidth = 0.85;
-    ctx.beginPath();
-    for (let i = 0; i < eclipticPts.length; i++) {
-      const pt = project(eclipticPts[i], cosY, sinY, cosP, sinP, camDist);
-      if (i === 0) ctx.moveTo(pt.x, pt.y);
-      else ctx.lineTo(pt.x, pt.y);
-    }
-    ctx.stroke();
-
-    for (let i = 0; i < eclipticTicks.length; i++) {
-      const t = eclipticTicks[i];
-      const pa = project(t.a, cosY, sinY, cosP, sinP, camDist);
-      const pb = project(t.b, cosY, sinY, cosP, sinP, camDist);
-      const depthK = Math.max(0.25, Math.min(1, (pb.z + 1.2) / 2.4));
-      ctx.strokeStyle = t.major
-        ? `rgba(240, 238, 230, ${(0.18 + depthK * 0.16).toFixed(3)})`
-        : `rgba(240, 238, 230, ${(0.055 + depthK * 0.08).toFixed(3)})`;
-      ctx.lineWidth = t.major ? 1.1 : 0.75;
-      ctx.beginPath();
-      ctx.moveTo(pa.x, pa.y);
-      ctx.lineTo(pb.x, pb.y);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // 3. 3D planetary orbits
-    ctx.lineCap = 'round';
-    const orbitRestFade = 1 - dimFactor * 0.74;
-    for (let o = 0; o < orbitLoops.length; o++) {
-      const loop = orbitLoops[o];
-      const lit = !selectedId && hoverId === loop.id;
-      let prev = null;
-      for (let i = 0; i < loop.pts.length; i++) {
-        const pt = project(loop.pts[i], cosY, sinY, cosP, sinP, camDist);
-        if (prev) {
-          const mz = (prev.z + pt.z) * 0.5;
-          const depthK = Math.max(0.18, Math.min(1, (mz + 1.1) / 2.2));
-          if (lit) {
-            ctx.strokeStyle = `rgba(${loop.node.spec.atmo}, ${(0.28 + depthK * 0.54).toFixed(3)})`;
-            ctx.lineWidth = 1.25;
-          } else {
-            ctx.strokeStyle = `rgba(240, 238, 230, ${((0.055 + depthK * 0.115) * orbitRestFade).toFixed(3)})`;
-            ctx.lineWidth = 0.8;
-          }
-          ctx.beginPath();
-          ctx.moveTo(prev.x, prev.y);
-          ctx.lineTo(pt.x, pt.y);
-          ctx.stroke();
-        }
-        prev = pt;
-      }
-    }
-
-    // 4. Project nodes and depth-sort WITH the quiet center ring (z = 0)
-    const mobileScale = cw < 640 ? 0.62 : 1;
-    const centerRingR = Math.max(22, systemR * 0.11);
-    // Zooming keeps the selected body large while non-selected planets dim clearly (~22%)
-    const approachSel = 1 + (1 - zoom) * 1.6;
-    const approachRest = 1 - (1 - zoom) * 0.70;
-    const tagDim = 1 - dimFactor * 0.76;
-    const bodyDim = 1 - dimFactor * 0.78;
-    const projected = nodes.map((n) => {
-      const u = orbitPoint(n.spec, n.angle);
-      const pt = project(u, cosY, sinY, cosP, sinP, camDist);
-      const tDepth = Math.max(0, Math.min(1, (pt.z + 1.15) / 2.3));
-      const isSelected = selectedId === n.id;
-      const isHovered = hoverId === n.id;
-      const isLit = selectedId ? isSelected : isHovered;
-      const rScale = (0.78 + tDepth * 0.34) * mobileScale * (isSelected ? approachSel : approachRest) * (isLit ? 1.10 : 1);
-      const pr = n.spec.radius * rScale;
-      n.sx = pt.x;
-      n.sy = pt.y;
-      n.z = pt.z;
-      n.pr = pr;
-      return { n, pt, tDepth, isSelected, isHovered, isLit, pr };
-    });
-
-    projected.sort((a, b) => a.pt.z - b.pt.z);
-
-    const padX = cw < 640 ? 12 : 18;
-    const minYBound = 24;
-    const maxYBound = ch - 74;
-    const boxes = projected.map(({ n, pt, pr }) => {
-      const hw = (n.halfW || 56) + 8;
-      const hh = ((n.tagH || 26) * 0.5) + 6;
-      const selfR = pr * (n.spec.ring || n.spec.shape === 'saturn' ? 1.46 : 1.28);
-      let baseY = pt.y + selfR + hh + 6;
-      if (baseY > maxYBound - hh || (cw < 640 && pt.y < cy - 8 && n.id !== selectedId)) {
-        baseY = pt.y - selfR - hh - 6;
-      }
-      const clampedX = Math.max(padX + hw, Math.min(cw - padX - hw, pt.x));
-      return { n, pt, pr, hw, hh, x: clampedX, y: baseY, baseY };
-    });
-
-    for (let iter = 0; iter < 16; iter++) {
-      // Tag vs Tag separation
-      for (let i = 0; i < boxes.length; i++) {
-        for (let j = i + 1; j < boxes.length; j++) {
-          const a = boxes[i];
-          const c = boxes[j];
-          const dx = c.x - a.x;
-          const dy = c.y - a.y;
-          const ox = (a.hw + c.hw) - Math.abs(dx);
-          const oy = (a.hh + c.hh) - Math.abs(dy);
-          if (ox > 0 && oy > 0) {
-            const dirY = dy === 0 ? (a.pt.y <= c.pt.y ? 1 : -1) : (dy > 0 ? 1 : -1);
-            const pushY = oy * 0.72 + 1;
-            a.y -= dirY * pushY;
-            c.y += dirY * pushY;
-            if (ox > 4) {
-              const dirX = dx === 0 ? (a.pt.x <= c.pt.x ? 1 : -1) : (dx > 0 ? 1 : -1);
-              const pushX = ox * 0.3;
-              a.x -= dirX * pushX;
-              c.x += dirX * pushX;
-            }
-          }
-        }
-      }
-      // Tag vs ALL 3D planet bodies + viewport clamping
-      for (let i = 0; i < boxes.length; i++) {
-        const b = boxes[i];
-        for (let k = 0; k < boxes.length; k++) {
-          const p = boxes[k];
-          const bodyR = p.pr * (p.n.spec.ring || p.n.spec.shape === 'saturn' ? 1.46 : 1.28);
-          const dx = b.x - p.pt.x;
-          const dy = b.y - p.pt.y;
-          const ox = (b.hw + bodyR) - Math.abs(dx);
-          const oy = (b.hh + bodyR) - Math.abs(dy);
-          if (ox > 0 && oy > 0) {
-            const belowY = p.pt.y + bodyR + b.hh + 6;
-            const aboveY = p.pt.y - bodyR - b.hh - 6;
-            if (b.y < p.pt.y || belowY > maxYBound - b.hh) {
-              b.y = aboveY;
-            } else {
-              b.y = belowY;
-            }
-          }
-        }
-        b.x = Math.max(padX + b.hw, Math.min(cw - padX - b.hw, b.x));
-        b.y = Math.max(minYBound + b.hh, Math.min(maxYBound - b.hh, b.y));
-      }
-    }
-
-    let centerDrawn = false;
-    const leaderRestAlpha = (0.16 * (1 - dimFactor * 0.75)).toFixed(3);
-    for (let i = 0; i < projected.length; i++) {
-      const { n, pt, tDepth, isSelected, isHovered, isLit, pr } = projected[i];
-      if (!centerDrawn && pt.z >= 0) {
-        ctx.save();
-        ctx.globalAlpha = 1 - dimFactor * 0.65;
-        drawCenterRing(centerRingR);
-        ctx.restore();
-        centerDrawn = true;
-      }
-      const box = boxes[i];
-
-      const targetX = box.x - pt.x;
-      const targetY = box.y - pt.y - (n.tagH || 26) * 0.5;
-      if (n.smoothX === null || still.matches) {
-        n.smoothX = targetX;
-        n.smoothY = targetY;
-      } else {
-        n.smoothX += (targetX - n.smoothX) * 0.34;
-        n.smoothY += (targetY - n.smoothY) * 0.34;
-      }
-
-      // Fine hairline leader tick connecting node edge to compact tag (above or below)
-      const tagTopY = pt.y + n.smoothY;
-      const tagBottomY = tagTopY + (n.tagH || 26);
-      const tagCenterX = pt.x + n.smoothX;
-      if (tagTopY > pt.y + pr + 4) {
-        ctx.save();
-        ctx.strokeStyle = isLit
-          ? `rgba(${n.spec.atmo}, 0.65)`
-          : `rgba(240, 238, 230, ${leaderRestAlpha})`;
-        ctx.lineWidth = isLit ? 1 : 0.75;
-        ctx.beginPath();
-        ctx.moveTo(pt.x, pt.y + pr + 2);
-        ctx.lineTo(tagCenterX, tagTopY - 1);
-        ctx.stroke();
-        ctx.restore();
-      } else if (tagBottomY < pt.y - pr - 4) {
-        ctx.save();
-        ctx.strokeStyle = isLit
-          ? `rgba(${n.spec.atmo}, 0.65)`
-          : `rgba(240, 238, 230, ${leaderRestAlpha})`;
-        ctx.lineWidth = isLit ? 1 : 0.75;
-        ctx.beginPath();
-        ctx.moveTo(pt.x, pt.y - pr - 2);
-        ctx.lineTo(tagCenterX, tagBottomY + 1);
-        ctx.stroke();
-        ctx.restore();
-      }
-
+      // 3. Astronomical ecliptic reference ring
       ctx.save();
-      ctx.globalAlpha = isLit ? 1 : (selectedId && isHovered ? 0.62 : bodyDim);
-      drawPlanet(n, pt.x, pt.y, pr, isLit);
+      ctx.strokeStyle = 'rgba(240, 238, 230, 0.06)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      const ecR = 1.06;
+      for (let i = 0; i <= 96; i++) {
+        const a = (i / 96) * Math.PI * 2;
+        const p = project3D({ x: Math.cos(a) * ecR, y: 0, z: Math.sin(a) * ecR }, baseRadius, cx, cy);
+        if (i === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
       ctx.restore();
 
-      const opacity = isLit ? 1 : (selectedId && isHovered ? 0.8 : (0.68 + tDepth * 0.32) * tagDim);
-      const hitSize = Math.max(46, Math.round((pr * 2.4) / 2) * 2);
-      if (n.hitEl && hitSize !== n.lastHitSize) {
-        n.lastHitSize = hitSize;
-        n.hitEl.style.width = `${hitSize}px`;
-        n.hitEl.style.height = `${hitSize}px`;
+      // 4. Orbit ellipses + luminous motion trails
+      for (const n of nodes) {
+        if (n.visible <= 0.01) continue;
+        const dim = selectedId && selectedId !== n.id ? 0.24 : 1;
+        const alpha = n.visible * dim;
+
+        ctx.save();
+        if (n.spec.dashed) ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = `rgba(${n.spec.atmo}, ${(0.18 * alpha).toFixed(3)})`;
+        ctx.lineWidth = n.id === selectedId || n.id === hoveredId ? 1.5 : 1;
+        ctx.beginPath();
+        const segs = 84;
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const p = project3D(orbitPoint(n.spec, a), baseRadius, cx, cy);
+          if (i === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Motion trail behind planet
+        const trailSteps = 18;
+        const trailArc = 0.65;
+        for (let t = 0; t < trailSteps; t++) {
+          const f0 = t / trailSteps;
+          const f1 = (t + 1) / trailSteps;
+          const p0 = project3D(orbitPoint(n.spec, n.angle - f0 * trailArc), baseRadius, cx, cy);
+          const p1 = project3D(orbitPoint(n.spec, n.angle - f1 * trailArc), baseRadius, cx, cy);
+          ctx.strokeStyle = `rgba(${n.spec.atmo}, ${((1 - f0) * 0.46 * alpha).toFixed(3)})`;
+          ctx.lineWidth = (1 - f0) * 2.4 + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+          ctx.stroke();
+        }
       }
 
-      // Integer CSS-pixel transforms keep tag text and 1px borders crisp
-      n.el.style.transform = `translate3d(${Math.round(pt.x)}px, ${Math.round(pt.y)}px, 0)`;
-      if (n.tagEl) {
-        const tagW = n.tagW || (n.halfW || 56) * 2;
-        const tagX = Math.round(n.smoothX - tagW * 0.5);
-        const tagY = Math.round(n.smoothY);
-        n.tagEl.style.transform = `translate3d(${tagX}px, ${tagY}px, 0)`;
+      // 5. Project all bodies + central star, then depth-sort
+      const drawList = [];
+      const starPos = project3D({ x: 0, y: 0, z: 0 }, baseRadius, cx, cy);
+      drawList.push({ type: 'star', z: starPos.z, sx: starPos.sx, sy: starPos.sy, persp: starPos.persp });
+
+      for (const n of nodes) {
+        if (n.visible <= 0.01) continue;
+        const pt = orbitPoint(n.spec, n.angle);
+        const proj = project3D(pt, baseRadius, cx, cy);
+        n.sx = proj.sx;
+        n.sy = proj.sy;
+        n.z = proj.z;
+        n.pr = n.spec.radius * mobileScale * proj.persp * Math.max(0.76, Math.min(1.38, cam.zoom * 0.92)) * (0.4 + 0.6 * n.visible);
+        drawList.push({ type: 'planet', z: proj.z, node: n });
       }
-      n.el.style.opacity = opacity.toFixed(2);
-      const nextZ = isLit ? 120 : Math.round(30 + tDepth * 50);
-      if (nextZ !== n.lastZ) {
-        n.lastZ = nextZ;
-        n.el.style.zIndex = String(nextZ);
+
+      drawList.sort((a, b) => b.z - a.z);
+
+      for (const item of drawList) {
+        if (item.type === 'star') {
+          const sr = 23 * item.persp * Math.max(0.75, Math.min(1.25, cam.zoom));
+          const starDim = selectedId ? 0.55 : 1;
+          const st = still.matches ? 0 : now;
+          ctx.save();
+          ctx.globalAlpha = starDim;
+
+          // Warm Renaissance golden corona
+          const corona = ctx.createRadialGradient(item.sx, item.sy, sr * 0.35, item.sx, item.sy, sr * 3.6);
+          corona.addColorStop(0, 'rgba(255, 236, 178, 0.52)');
+          corona.addColorStop(0.45, 'rgba(222, 182, 108, 0.16)');
+          corona.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = corona;
+          ctx.beginPath();
+          ctx.arc(item.sx, item.sy, sr * 3.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Interlocking Renaissance gilded armillary meridian rings (back)
+          const drawStarRing = (rot, tiltY, front) => {
+            ctx.save();
+            ctx.translate(item.sx, item.sy);
+            ctx.rotate(rot);
+            const a0 = front ? 0 : Math.PI;
+            const a1 = front ? Math.PI : Math.PI * 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, sr * 1.65, sr * tiltY, 0, a0, a1);
+            ctx.strokeStyle = `rgba(242, 214, 152, ${front ? 0.72 : 0.28})`;
+            ctx.lineWidth = Math.max(1.3, sr * 0.065);
+            ctx.stroke();
+            ctx.restore();
+          };
+          drawStarRing(0.42 + st * 0.00018, 0.44, false);
+          drawStarRing(-0.78 - st * 0.00014, 0.58, false);
+
+          // Central rotating 3D golden octahedron (Renaissance sun-jewel)
+          drawPolyhedron3D(
+            SOLIDS.octahedron,
+            item.sx,
+            item.sy,
+            sr * 1.05,
+            0.55 + cam.pitch * 0.4 + st * 0.00028,
+            cam.yaw * 0.5 + st * 0.00042,
+            0.2,
+            { core: '#eac264', light: '#fff6d4', dark: '#6e4914', atmo: '240, 210, 138' },
+            starDim
+          );
+
+          // Front halves of armillary rings
+          drawStarRing(0.42 + st * 0.00018, 0.44, true);
+          drawStarRing(-0.78 - st * 0.00014, 0.58, true);
+          ctx.restore();
+        } else {
+          const n = item.node;
+          const dim = selectedId && selectedId !== n.id ? 0.28 : 1;
+          drawPlanetBody(n, n.sx, n.sy, n.pr, n.visible * dim, now);
+        }
       }
-      n.el.classList.toggle('is-back', pt.z < -0.25 && !isLit);
+
+      // 6. Position accessible DOM tags cleanly with simple overlap avoidance
+      const placed = [];
+      for (const n of nodes) {
+        if (n.visible <= 0.05 || n.el.hidden) continue;
+        const dim = selectedId && selectedId !== n.id ? 0.34 : 1;
+        n.el.style.opacity = (n.visible * dim).toFixed(3);
+        const hitSize = Math.max(46, Math.round(n.pr * 2.4));
+        if (n.hitEl) {
+          n.hitEl.style.width = `${hitSize}px`;
+          n.hitEl.style.height = `${hitSize}px`;
+        }
+        let tx = n.sx;
+        let ty = n.sy;
+        let tagOffsetY = n.pr + 18;
+        for (const p of placed) {
+          if (Math.abs(tx - p.x) < 126 && Math.abs((ty + tagOffsetY) - p.y) < 30) {
+            tagOffsetY = -(n.pr + 24);
+          }
+        }
+        placed.push({ x: tx, y: ty + tagOffsetY });
+        n.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        if (n.tagEl) {
+          const halfTag = Math.min(82, cw * 0.24);
+          const shiftX = clamp(tx, halfTag + 8, cw - halfTag - 8) - tx;
+          n.tagEl.style.transform = `translate3d(calc(-50% + ${shiftX.toFixed(1)}px), ${tagOffsetY.toFixed(1)}px, 0)`;
+        }
+      }
     }
-    if (!centerDrawn) drawCenterRing(centerRingR);
+
+    if (!document.hidden) {
+      requestAnimationFrame(renderCosmos);
+    }
   };
 
-  const needsLoop = () =>
-    atlasView === 'orbit' && skyVisible && !document.hidden && (
-      dragging ||
-      targetYaw !== null ||
-      targetZoom !== null ||
-      Math.abs(velYaw) > 0.00005 ||
-      Math.abs(velPitch) > 0.00005 ||
-      !still.matches
-    );
-
-  const tick = (now) => {
-    raf = 0;
-    const dt = lastTs ? now - lastTs : 16.7;
-    lastTs = now;
-    renderFrame(dt);
-    if (needsLoop()) {
-      raf = requestAnimationFrame(tick);
-    } else {
-      lastTs = 0;
-    }
-  };
-
-  const requestDraw = () => {
-    if (!canvas) return;
-    if (!raf) {
-      lastTs = 0;
-      raf = requestAnimationFrame(tick);
-    }
-  };
-
-  new IntersectionObserver((entries) => {
-    skyVisible = entries[0].isIntersecting;
-    if (skyVisible) requestDraw();
-  }).observe(sky);
-
+  requestAnimationFrame(renderCosmos);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && skyVisible) requestDraw();
-  });
-
-  new ResizeObserver(() => {
-    requestAnimationFrame(() => {
-      resizeCanvas();
-      renderFrame(0);
-    });
-  }).observe(sky);
-
-  still.addEventListener('change', () => {
-    updateScrollEffects();
-    if (still.matches) {
-      velYaw = 0;
-      velPitch = 0;
-      renderFrame(0);
-    } else {
-      requestDraw();
+    if (!document.hidden) {
+      lastTime = performance.now();
+      requestAnimationFrame(renderCosmos);
     }
   });
-
-  onLangChange.push(() => {
-    if (selectedId) fillPanel(nodeById.get(selectedId));
-    updateReadout();
-    requestAnimationFrame(() => {
-      measureTags();
-      renderFrame(0);
-      if (selectedId && skyVisible) revealPanel();
-    });
-  });
-
-  const setAtlasView = (nextView, persist = true) => {
-    atlasView = nextView === 'list' ? 'list' : 'orbit';
-    const isList = atlasView === 'list';
-    sky.classList.toggle('is-list', isList);
-    if (listEl) listEl.hidden = !isList;
-    for (const btn of viewBtns) {
-      btn.setAttribute('aria-pressed', btn.dataset.atlasView === atlasView ? 'true' : 'false');
-    }
-    if (persist) {
-      try { sessionStorage.setItem('atlas-view', atlasView); } catch (_) {}
-    }
-    if (isList) {
-      if (selectedId) deselectProject();
-      renderFrame(0);
-    } else {
-      resizeCanvas();
-      renderFrame(0);
-      if (needsLoop()) requestDraw();
-    }
-  };
-
-  for (const btn of viewBtns) {
-    btn.addEventListener('click', () => {
-      setAtlasView(btn.dataset.atlasView, true);
-    });
-  }
-
-  let savedView = 'orbit';
-  const viewParam = /[?&]view=(list|orbit)\b/.exec(location.search);
-  if (viewParam) {
-    savedView = viewParam[1];
-  } else {
-    try {
-      if (sessionStorage.getItem('atlas-view') === 'list') savedView = 'list';
-    } catch (_) {}
-  }
-
-  ensureCanvas();
-  resizeCanvas();
-  syncResetVisibility();
-  setAtlasView(savedView, false);
 })();

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Projects — eXec" data-ru="Проекты — eXec">Projects — eXec</title>
+<meta name="description" data-en="Interactive cosmic atlas of open-source software by eXec: execspec, insales-scraper, vibe-reader, and vibe.music." data-ru="Интерактивный космический атлас открытых проектов eXec: execspec, insales-scraper, vibe-reader и vibe.music." content="Interactive cosmic atlas of open-source software by eXec: execspec, insales-scraper, vibe-reader, and vibe.music.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a10">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exec-cmd.github.io/projects.html">
+<meta property="og:title" content="Projects — eXec">
+<meta property="og:description" content="Interactive cosmic atlas of open-source software by eXec: execspec, insales-scraper, vibe-reader, and vibe.music.">
+<meta property="og:image" content="https://exec-cmd.github.io/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — eXec">
+<meta name="twitter:description" content="Interactive cosmic atlas of open-source software by eXec: execspec, insales-scraper, vibe-reader, and vibe.music.">
+<meta name="twitter:image" content="https://exec-cmd.github.io/assets/og-preview.png">
+<link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
+<link rel="stylesheet" href="styles.css?v=13">
+<script>
+  (function () {
+    var m = /[?&]lang=(ru|en)\b/.exec(location.search);
+    if (m) document.documentElement.lang = m[1];
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body class="page-projects" id="top">
+<a class="skip en" lang="en" href="#main">Skip to content</a>
+<a class="skip ru" lang="ru" href="#main">К содержанию</a>
+
+<header class="bar bar--page bar--cosmos">
+  <a class="who" href="index.html">
+    <span class="who-avatar" aria-hidden="true"><img src="assets/avatar.jpg" width="26" height="26" alt=""></span>
+    <span class="who-name">eXec</span>
+  </a>
+  <nav class="bar-nav" aria-label="Site sections" data-label-en="Site sections" data-label-ru="Разделы сайта">
+    <a href="index.html"><span class="en" lang="en">Home</span><span class="ru" lang="ru">Главная</span></a>
+    <a href="about.html"><span class="en" lang="en">About</span><span class="ru" lang="ru">Обо мне</span></a>
+    <a href="projects.html" aria-current="page"><span class="en" lang="en">Projects</span><span class="ru" lang="ru">Проекты</span></a>
+  </nav>
+  <div class="bar-tools">
+    <div class="view-switch" role="group" aria-label="Projects view" data-label-en="Projects view" data-label-ru="Как смотреть проекты">
+      <button type="button" data-atlas-view="orbit" aria-pressed="true">
+        <svg class="ic ic--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4.4" transform="rotate(-24 12 12)"/></svg>
+        <span class="en" lang="en">Cosmos</span><span class="ru" lang="ru">Космос</span>
+      </button>
+      <button type="button" data-atlas-view="list" aria-pressed="false">
+        <svg class="ic ic--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        <span class="en" lang="en">List</span><span class="ru" lang="ru">Список</span>
+      </button>
+    </div>
+    <div class="lang" role="group" aria-label="Language" data-label-en="Language" data-label-ru="Язык">
+      <a href="?lang=en" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="?lang=ru" data-lang="ru" hreflang="ru" lang="ru">RU</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="cosmos-main">
+  <h1 class="vh">
+    <span class="en" lang="en">Projects</span>
+    <span class="ru" lang="ru">Проекты</span>
+  </h1>
+
+  <section class="cosmos-viewport" data-cosmos aria-label="Interactive project star system" data-label-en="Interactive project star system" data-label-ru="Интерактивная звёздная система проектов">
+    <canvas class="cosmos-canvas" data-cosmos-canvas aria-hidden="true"></canvas>
+
+    <!-- Accessible interactive orbital nodes (hidden layers start with hidden attribute) -->
+    <nav class="cosmos-nodes" aria-label="Projects" data-label-en="Projects" data-label-ru="Проекты">
+      <a class="cosmos-node" data-lang="go" data-project="execspec" data-layer="core" href="execspec.html"
+         data-desc-en="Helps AI coding assistants remember your project’s rules, plan ideas with you, and keep documentation up to date."
+         data-desc-ru="Помогает ИИ-помощникам помнить правила проекта, обсуждать идеи до начала работы и держать описание в порядке."
+         data-meta-en="Go · v0.7.0 · MIT" data-meta-ru="Go · v0.7.0 · MIT">
+        <span class="cosmos-hit" aria-hidden="true"></span>
+        <span class="cosmos-tag">
+          <span class="planet-badge" aria-hidden="true"><img class="planet-logo" src="assets/execspec-logo.png" width="14" height="14" alt=""></span>
+          <span class="name">execspec</span>
+          <svg class="ic star-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+
+      <a class="cosmos-node" data-lang="python" data-project="insales-scraper" data-layer="core" href="insales-scraper.html"
+         data-desc-en="Downloads product catalogs from InSales online stores — prices, stock, photos, and options — straight into Excel or a table."
+         data-desc-ru="Выгружает каталоги магазинов на InSales — товары, цены, остатки и фото — сразу в Excel или удобный файл."
+         data-meta-en="Python · v1.3.0 · MIT" data-meta-ru="Python · v1.3.0 · MIT">
+        <span class="cosmos-hit" aria-hidden="true"></span>
+        <span class="cosmos-tag">
+          <span class="planet-badge" aria-hidden="true"><img class="planet-logo" src="assets/insales-scraper-logo.svg" width="14" height="14" alt=""></span>
+          <span class="name">insales-scraper</span>
+          <svg class="ic star-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+
+      <a class="cosmos-node" data-lang="rust" data-project="vibe-reader" data-layer="core" href="vibe-reader.html"
+         data-desc-en="A cozy Linux book reader where every book gets its own mood: colors, fonts, weather effects, and background sounds."
+         data-desc-ru="Уютная читалка книг для Linux: для каждой книги можно настроить свои цвета, шрифты, погоду и фоновый звук."
+         data-meta-en="Rust · v0.2.0 · Linux · MIT" data-meta-ru="Rust · v0.2.0 · Linux · MIT">
+        <span class="cosmos-hit" aria-hidden="true"></span>
+        <span class="cosmos-tag">
+          <span class="planet-badge" aria-hidden="true"><img class="planet-logo" src="assets/vibe-reader-logo.png" width="14" height="14" alt=""></span>
+          <span class="name">vibe-reader</span>
+          <svg class="ic star-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+
+      <a class="cosmos-node" data-lang="go" data-project="vibe-music" data-layer="core" href="vibe-music.html"
+         data-desc-en="A Linux music player with album covers, synced lyrics, live audio visualizations, and custom color themes."
+         data-desc-ru="Музыкальный плеер для Linux с обложками альбомов, текстами песен в реальном времени, визуализациями и темами."
+         data-meta-en="Go · v0.1.0 · Linux · MIT" data-meta-ru="Go · v0.1.0 · Linux · MIT">
+        <span class="cosmos-hit" aria-hidden="true"></span>
+        <span class="cosmos-tag">
+          <span class="planet-badge planet-badge--music" aria-hidden="true">
+            <svg class="planet-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
+          </span>
+          <span class="name">vibe.music</span>
+          <svg class="ic star-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+
+      <!-- Hidden layers: OFF by default, revealed only via side Layers panel -->
+      <a class="cosmos-node cosmos-node--secondary" data-project="small-projects" data-layer="small" href="small-projects.html" style="--c: var(--ink)" hidden
+         data-badge-en="Small" data-badge-ru="Мелкие"
+         data-desc-en="Four small everyday helpers: duplicate file cleaner, file checker, picture-to-text converter, and desktop translator."
+         data-desc-ru="Четыре небольшие полезные утилиты: поиск дубликатов, проверка файлов, картинки в текст и переводчик на рабочем столе."
+         data-meta-en="4 tools · No public repo" data-meta-ru="4 утилиты · Без репозитория">
+        <span class="cosmos-hit" aria-hidden="true"></span>
+        <span class="cosmos-tag">
+          <span class="planet-badge planet-badge--cluster" aria-hidden="true">
+            <svg class="planet-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="5.5" cy="8.5" r="1.6" fill="currentColor" fill-opacity=".85"/><circle cx="18.5" cy="7.5" r="1.5" fill="currentColor" fill-opacity=".8"/><circle cx="16.5" cy="18" r="1.6" fill="currentColor" fill-opacity=".82"/><circle cx="6" cy="17.5" r="1.4" fill="currentColor" fill-opacity=".75"/></svg>
+          </span>
+          <span class="name"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Мелкие проекты</span></span>
+          <span class="cosmos-tag-pill"><span class="en" lang="en">Small</span><span class="ru" lang="ru">Мелкие</span></span>
+        </span>
+      </a>
+
+      <a class="cosmos-node cosmos-node--secondary" data-lang="python" data-project="numbra" data-layer="archive" href="numbra.html" hidden
+         data-badge-en="Archived" data-badge-ru="Архив"
+         data-desc-en="Offline mental-math trainer for quick daily timed practice, grades, streaks, and personal records."
+         data-desc-ru="Офлайн-тренажёр устного счёта на время: короткие ежедневные тренировки, оценки, серия дней и рекорды."
+         data-meta-en="Python · v1.5.0 · Archived" data-meta-ru="Python · v1.5.0 · В архиве">
+        <span class="cosmos-hit" aria-hidden="true"></span>
+        <span class="cosmos-tag">
+          <span class="planet-badge planet-badge--star" aria-hidden="true">
+            <svg class="planet-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 14.2 9.8 20.5 12 14.2 14.2 12 20.5 9.8 14.2 3.5 12 9.8 9.8Z" fill="currentColor"/></svg>
+          </span>
+          <span class="name">numbra</span>
+          <span class="cosmos-tag-pill cosmos-tag-pill--archive"><span class="en" lang="en">Archive</span><span class="ru" lang="ru">Архив</span></span>
+        </span>
+      </a>
+
+      <a class="cosmos-node cosmos-node--secondary" data-lang="python" data-project="dispam" data-layer="pre-mvp" href="dispam.html" hidden
+         data-badge-en="Pre-MVP" data-badge-ru="Pre-MVP"
+         data-desc-en="Early-stage anti-spam bot for Telegram chats that catches disguised spam without bothering regular members."
+         data-desc-ru="Ранний прототип антиспам-бота для Telegram-чатов: ловит хитрый спам и не трогает постоянных участников."
+         data-meta-en="Python · Pre-MVP · MIT" data-meta-ru="Python · Pre-MVP · MIT">
+        <span class="cosmos-hit" aria-hidden="true"></span>
+        <span class="cosmos-tag">
+          <span class="planet-badge" aria-hidden="true"><img class="planet-logo" src="assets/dispam-logo.svg" width="14" height="14" alt=""></span>
+          <span class="name">dispam</span>
+          <span class="cosmos-tag-pill cosmos-tag-pill--prem"><span class="en" lang="en">Pre-MVP</span><span class="ru" lang="ru">Pre-MVP</span></span>
+        </span>
+      </a>
+    </nav>
+
+    <!-- Collapsed side Layers panel (tucked away by default) -->
+    <aside class="cosmos-layers" data-layers-panel aria-label="Optional project layers" data-label-en="Optional project layers" data-label-ru="Скрытые слои проектов">
+      <button class="layers-toggle-btn" type="button" data-layers-open aria-expanded="false" aria-controls="layers-drawer">
+        <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 9 4.5-9 4.5L3 6.5 12 2Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 17.5 9 4.5 9-4.5"/></svg>
+        <span class="en" lang="en">Layers</span>
+        <span class="ru" lang="ru">Слои</span>
+        <span class="layers-count" data-layers-count hidden>0</span>
+      </button>
+
+      <div class="layers-drawer" id="layers-drawer" data-layers-drawer hidden>
+        <div class="layers-drawer-head">
+          <p class="layers-drawer-title">
+            <span class="en" lang="en">Hidden layers</span>
+            <span class="ru" lang="ru">Скрытые слои</span>
+          </p>
+          <button class="layers-close-btn" type="button" data-layers-close aria-label="Close layers" data-label-en="Close layers" data-label-ru="Скрыть панель слоёв">
+            <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p class="layers-drawer-note">
+          <span class="en" lang="en">Off by default. Toggle to bring secondary projects into outer orbits and list view.</span>
+          <span class="ru" lang="ru">Выключены по умолчанию. Включите, чтобы показать на внешних орбитах и в списке.</span>
+        </p>
+        <div class="layers-switches">
+          <label class="layer-switch">
+            <input type="checkbox" data-layer-toggle="small">
+            <span class="layer-switch-track" aria-hidden="true"></span>
+            <span class="layer-switch-copy">
+              <span class="layer-switch-name"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Мелкие проекты</span></span>
+              <span class="layer-switch-meta"><span class="en" lang="en">4 utilities · no GitHub</span><span class="ru" lang="ru">4 утилиты · без GitHub</span></span>
+            </span>
+          </label>
+          <label class="layer-switch">
+            <input type="checkbox" data-layer-toggle="archive">
+            <span class="layer-switch-track" aria-hidden="true"></span>
+            <span class="layer-switch-copy">
+              <span class="layer-switch-name"><span class="en" lang="en">Archive</span><span class="ru" lang="ru">Архив</span></span>
+              <span class="layer-switch-meta">numbra</span>
+            </span>
+          </label>
+          <label class="layer-switch">
+            <input type="checkbox" data-layer-toggle="pre-mvp">
+            <span class="layer-switch-track" aria-hidden="true"></span>
+            <span class="layer-switch-copy">
+              <span class="layer-switch-name">Pre-MVP</span>
+              <span class="layer-switch-meta">dispam</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom HUD: compact camera reset only -->
+    <div class="cosmos-hud">
+      <div class="atlas-center-hud">
+        <button class="hud-reset" type="button" data-globe-reset aria-label="Reset camera" data-label-en="Reset camera" data-label-ru="Сбросить камеру" title="Reset camera" data-title-en="Reset camera" data-title-ru="Сбросить камеру" hidden>
+          <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating selected project card -->
+    <div class="atlas-panel cosmos-panel" data-atlas-panel hidden>
+      <span class="atlas-panel-logo" data-panel-logo aria-hidden="true"></span>
+      <span class="atlas-panel-body">
+        <span class="atlas-panel-top">
+          <span class="atlas-panel-name" data-panel-name></span>
+          <span class="atlas-panel-badge" data-panel-badge hidden></span>
+          <span class="atlas-panel-meta" data-panel-meta></span>
+        </span>
+        <span class="atlas-panel-desc" data-panel-desc></span>
+      </span>
+      <a class="atlas-panel-link" data-panel-link href="#">
+        <span class="en" lang="en">Open page</span><span class="ru" lang="ru">Открыть</span>
+        <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <button class="atlas-panel-close" type="button" data-panel-close aria-label="Close" data-label-en="Close" data-label-ru="Закрыть">
+        <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- List view fallback (and no-JS accessible grid) -->
+    <div class="atlas-list cosmos-list" data-atlas-list hidden>
+      <div class="atlas-list-scroll cosmos-list-inner">
+        <div class="cosmos-list-head">
+          <h2 class="section-title section-title--sm">
+            <span class="en" lang="en">Projects</span>
+            <span class="ru" lang="ru">Проекты</span>
+          </h2>
+          <p class="cosmos-list-note">
+            <span class="en" lang="en">Active open-source projects. Use the Layers button on the side to include small utilities, archive, or pre-MVP.</span>
+            <span class="ru" lang="ru">Активные open-source проекты. Через кнопку «Слои» сбоку можно включить мелкие утилиты, архив или pre-MVP.</span>
+          </p>
+        </div>
+        <ul class="atlas-list-grid" aria-label="Projects" data-label-en="Projects" data-label-ru="Проекты">
+          <li data-lang="go" data-layer="core">
+            <a class="atlas-card" href="execspec.html">
+              <span class="atlas-card-inner">
+                <span class="atlas-card-top">
+                  <span class="atlas-card-badge" aria-hidden="true"><img class="atlas-card-logo" src="assets/execspec-logo.png" width="22" height="22" alt=""></span>
+                  <span class="atlas-card-name">execspec</span>
+                  <span class="atlas-card-meta">Go · v0.7.0</span>
+                  <svg class="ic ic--sm atlas-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+                <span class="atlas-card-desc"><span class="en" lang="en">Helps AI coding assistants remember your project’s rules, plan ideas with you, and keep documentation up to date.</span><span class="ru" lang="ru">Помогает ИИ-помощникам помнить правила проекта, обсуждать идеи до начала работы и держать описание в порядке.</span></span>
+              </span>
+            </a>
+          </li>
+          <li data-lang="python" data-layer="core">
+            <a class="atlas-card" href="insales-scraper.html">
+              <span class="atlas-card-inner">
+                <span class="atlas-card-top">
+                  <span class="atlas-card-badge" aria-hidden="true"><img class="atlas-card-logo" src="assets/insales-scraper-logo.svg" width="22" height="22" alt=""></span>
+                  <span class="atlas-card-name">insales-scraper</span>
+                  <span class="atlas-card-meta">Python · v1.3.0</span>
+                  <svg class="ic ic--sm atlas-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+                <span class="atlas-card-desc"><span class="en" lang="en">Downloads product catalogs from InSales online stores — prices, stock, photos, and options — straight into Excel or a table.</span><span class="ru" lang="ru">Выгружает каталоги магазинов на InSales — товары, цены, остатки и фото — сразу в Excel или удобный файл.</span></span>
+              </span>
+            </a>
+          </li>
+          <li data-lang="rust" data-layer="core">
+            <a class="atlas-card" href="vibe-reader.html">
+              <span class="atlas-card-inner">
+                <span class="atlas-card-top">
+                  <span class="atlas-card-badge" aria-hidden="true"><img class="atlas-card-logo" src="assets/vibe-reader-logo.png" width="22" height="22" alt=""></span>
+                  <span class="atlas-card-name">vibe-reader</span>
+                  <span class="atlas-card-meta">Rust · v0.2.0</span>
+                  <svg class="ic ic--sm atlas-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+                <span class="atlas-card-desc"><span class="en" lang="en">A cozy Linux book reader where every book gets its own mood: colors, fonts, weather effects, and background sounds.</span><span class="ru" lang="ru">Уютная читалка книг для Linux: для каждой книги можно настроить свои цвета, шрифты, погоду и фоновый звук.</span></span>
+              </span>
+            </a>
+          </li>
+          <li data-lang="go" data-layer="core">
+            <a class="atlas-card" href="vibe-music.html">
+              <span class="atlas-card-inner">
+                <span class="atlas-card-top">
+                  <span class="atlas-card-badge atlas-card-badge--glyph" aria-hidden="true">
+                    <svg class="atlas-card-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
+                  </span>
+                  <span class="atlas-card-name">vibe.music</span>
+                  <span class="atlas-card-meta">Go · v0.1.0</span>
+                  <svg class="ic ic--sm atlas-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+                <span class="atlas-card-desc"><span class="en" lang="en">A Linux music player with album covers, synced lyrics, live audio visualizations, and custom color themes.</span><span class="ru" lang="ru">Музыкальный плеер для Linux с обложками альбомов, текстами песен в реальном времени, визуализациями и темами.</span></span>
+              </span>
+            </a>
+          </li>
+
+          <!-- Secondary layers in list view: hidden by default -->
+          <li data-layer="small" style="--c: var(--ink)" hidden>
+            <a class="atlas-card atlas-card--secondary" href="small-projects.html">
+              <span class="atlas-card-inner">
+                <span class="atlas-card-top">
+                  <span class="atlas-card-badge atlas-card-badge--glyph" aria-hidden="true">
+                    <svg class="atlas-card-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="5.5" cy="8.5" r="1.6" fill="currentColor" fill-opacity=".85"/><circle cx="18.5" cy="7.5" r="1.5" fill="currentColor" fill-opacity=".8"/><circle cx="16.5" cy="18" r="1.6" fill="currentColor" fill-opacity=".82"/><circle cx="6" cy="17.5" r="1.4" fill="currentColor" fill-opacity=".75"/></svg>
+                  </span>
+                  <span class="atlas-card-name"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Мелкие проекты</span></span>
+                  <span class="status-pill"><span class="en" lang="en">Small</span><span class="ru" lang="ru">Мелкие</span></span>
+                  <svg class="ic ic--sm atlas-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+                <span class="atlas-card-desc"><span class="en" lang="en">Four small everyday helpers: duplicate file cleaner, file checker, picture-to-text converter, and desktop translator.</span><span class="ru" lang="ru">Четыре небольшие полезные утилиты: поиск дубликатов, проверка файлов, картинки в текст и переводчик на рабочем столе.</span></span>
+              </span>
+            </a>
+          </li>
+          <li data-lang="python" data-layer="archive" hidden>
+            <a class="atlas-card atlas-card--secondary" href="numbra.html">
+              <span class="atlas-card-inner">
+                <span class="atlas-card-top">
+                  <span class="atlas-card-badge atlas-card-badge--glyph" aria-hidden="true">
+                    <svg class="atlas-card-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 14.2 9.8 20.5 12 14.2 14.2 12 20.5 9.8 14.2 3.5 12 9.8 9.8Z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="atlas-card-name">numbra</span>
+                  <span class="status-pill status-pill--archive"><span class="en" lang="en">Archived</span><span class="ru" lang="ru">Архив</span></span>
+                  <svg class="ic ic--sm atlas-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+                <span class="atlas-card-desc"><span class="en" lang="en">Offline mental-math trainer for quick daily timed practice, grades, streaks, and personal records.</span><span class="ru" lang="ru">Офлайн-тренажёр устного счёта на время: короткие ежедневные тренировки, оценки, серия дней и рекорды.</span></span>
+              </span>
+            </a>
+          </li>
+          <li data-lang="python" data-layer="pre-mvp" hidden>
+            <a class="atlas-card atlas-card--secondary" href="dispam.html">
+              <span class="atlas-card-inner">
+                <span class="atlas-card-top">
+                  <span class="atlas-card-badge" aria-hidden="true"><img class="atlas-card-logo" src="assets/dispam-logo.svg" width="22" height="22" alt=""></span>
+                  <span class="atlas-card-name">dispam</span>
+                  <span class="status-pill status-pill--prem">Pre-MVP</span>
+                  <svg class="ic ic--sm atlas-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+                <span class="atlas-card-desc"><span class="en" lang="en">Early-stage anti-spam bot for Telegram chats that catches disguised spam without bothering regular members.</span><span class="ru" lang="ru">Ранний прототип антиспам-бота для Telegram-чатов: ловит хитрый спам и не трогает постоянных участников.</span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="main.js?v=13" defer></script>
+</body>
+</html>

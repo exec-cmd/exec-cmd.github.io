@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Dux Translate — software by root@exec" data-ru="Dux Translate — проекты root@exec">Dux Translate — software by root@exec</title>
+<title data-en="Dux Translate — software by eXec" data-ru="Dux Translate — проекты eXec">Dux Translate — software by eXec</title>
 <meta name="description" data-en="A pure-QML translator for the Dux Shell top bar and launcher: Google Cloud Translation, DeepL, or any OpenRouter model, screenshots included." data-ru="Переводчик на чистом QML для верхней панели и лаунчера Dux Shell: Google Cloud Translation, DeepL или любая модель OpenRouter, с переводом скриншотов." content="A pure-QML translator for the Dux Shell top bar and launcher: Google Cloud Translation, DeepL, or any OpenRouter model, screenshots included.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a10">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://exec-cmd.github.io/dux-translator.html">
-<meta property="og:title" content="Dux Translate — software by root@exec">
+<meta property="og:title" content="Dux Translate — software by eXec">
 <meta property="og:description" content="A pure-QML translator for the Dux Shell top bar and launcher: Google Cloud Translation, DeepL, or any OpenRouter model, screenshots included.">
 <meta property="og:image" content="https://exec-cmd.github.io/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dux Translate — software by root@exec">
+<meta name="twitter:title" content="Dux Translate — software by eXec">
 <meta name="twitter:description" content="A pure-QML translator for the Dux Shell top bar and launcher: Google Cloud Translation, DeepL, or any OpenRouter model, screenshots included.">
 <meta name="twitter:image" content="https://exec-cmd.github.io/assets/og-preview.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23f0eee6' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f0eee6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
+<link rel="stylesheet" href="styles.css?v=13">
 <script>
   (function () {
     var m = /[?&]lang=(ru|en)\b/.exec(location.search);
@@ -39,9 +39,9 @@
 
 <header class="bar bar--sub">
   <div class="bar-trail">
-    <a class="back-link" href="index.html#atlas"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Projects</span><span class="ru" lang="ru">Проекты</span></a>
+    <a class="back-link" href="projects.html"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Projects</span><span class="ru" lang="ru">Проекты</span></a>
     <span class="trail-sep" aria-hidden="true">/</span>
-    <a class="back-link" href="small-projects.html"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Маленькие проекты</span></a>
+    <a class="back-link" href="small-projects.html"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Мелкие проекты</span></a>
   </div>
   <details class="proj-switcher">
     <summary class="switcher-btn" aria-label="Switch project" data-label-en="Switch project" data-label-ru="Переключить проект">
@@ -52,9 +52,8 @@
     <ul class="switcher-menu">
       <li><a href="execspec.html" data-lang="go"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">execspec</span><span class="switcher-role">Go</span></a></li>
       <li><a href="insales-scraper.html" data-lang="python"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">insales-scraper</span><span class="switcher-role">Python</span></a></li>
-      <li><a href="numbra.html" data-lang="python"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">numbra</span><span class="switcher-role">Python</span></a></li>
       <li><a href="vibe-reader.html" data-lang="rust"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">vibe-reader</span><span class="switcher-role">Rust</span></a></li>
-      <li><a href="small-projects.html" style="--c: var(--ink)" aria-current="page"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Маленькие проекты</span></span><span class="switcher-role">4</span></a></li>
+      <li><a href="vibe-music.html" data-lang="go"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">vibe.music</span><span class="switcher-role">Go</span></a></li>
     </ul>
   </details>
   <div class="bar-tools">
@@ -73,13 +72,10 @@
         <span class="proj-logo-wrap"><img class="proj-logo" src="assets/dux-translator-logo.svg" width="52" height="52" alt=""></span>
         <div class="proj-id">
           <h1 id="h-proj">Dux Translate</h1>
-          <p class="proj-version proj-version--none"><span class="en" lang="en">No release</span><span class="ru" lang="ru">Без релиза</span></p>
+          <p class="proj-version"><span class="proj-status-badge proj-status-badge--closed"><span class="en" lang="en">No public repository</span><span class="ru" lang="ru">Без публичного репозитория</span></span></p>
         </div>
       </header>
-      <p class="lead"><span class="en" lang="en">A pure-QML translator plugin for the Dux Shell top bar and launcher: translates typed text, clipboard contents, and screenshots.</span><span class="ru" lang="ru">Плагин-переводчик на чистом QML для верхней панели и лаунчера Dux Shell: переводит текст, буфер обмена и скриншоты.</span></p>
-      <div class="proj-actions">
-        <a class="action-btn action-btn--primary" href="https://github.com/exec-cmd/dux-translator"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
-      </div>
+      <p class="lead"><span class="en" lang="en">A quick translator built right into the Linux desktop bar: translates typed text, copied phrases, and screenshots in one click.</span><span class="ru" lang="ru">Быстрый переводчик прямо в верхней панели рабочего стола Linux: переводит введённый текст, буфер обмена и скриншоты в один клик.</span></p>
     </div>
 
     <aside class="proj-panel" aria-label="Technical details" data-label-en="Technical details" data-label-ru="Технические детали">
@@ -128,16 +124,16 @@
   <div class="proj-body">
     <section class="project-story" aria-labelledby="h-story-dux-translator" data-reveal>
       <h2 class="sub-head" id="h-story-dux-translator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About the project</span><span class="ru" lang="ru">О проекте</span></h2>
-      <p><span class="en" lang="en">Dux Translate is a native translator written in pure QML for the Dux Shell top bar and launcher on Linux (tested on Dux Shell 2.1.2 with niri). It translates pasted text, clipboard contents, launcher queries, and screenshots.</span><span class="ru" lang="ru">Dux Translate — встроенный переводчик на чистом QML для верхней панели и лаунчера Dux Shell под Linux (проверено на Dux Shell 2.1.2 с niri). Переводит текст, буфер обмена, запросы из лаунчера и скриншоты.</span></p>
+      <p><span class="en" lang="en">Dux Translate lives right inside the Dux Shell top bar and launcher on Linux. You can translate text you type, whatever you just copied, or even a screenshot — without switching to a browser.</span><span class="ru" lang="ru">Dux Translate работает прямо в верхней панели и лаунчере Dux Shell на Linux. Можно перевести введённый текст, только что скопированную фразу или даже скриншот — не открывая браузер.</span></p>
       <h3 class="story-subhead"><span class="en" lang="en">Why it exists</span><span class="ru" lang="ru">Зачем появился</span></h3>
-      <p><span class="en" lang="en">Written in pure QML so quick desktop translation lives directly in the shell bar and launcher without installing Python, extra packages, or opening a browser tab every time.</span><span class="ru" lang="ru">Написан на чистом QML, чтобы быстрый перевод жил прямо в панели и лаунчере рабочего стола — без установки Python, лишних пакетов и постоянного переключения в браузер.</span></p>
+      <p><span class="en" lang="en">Opening a browser tab every time you need to translate a phrase or a screenshot breaks focus. Having a built-in desktop widget makes translation instant and lightweight.</span><span class="ru" lang="ru">Открывать вкладку браузера каждый раз ради одной фразы или скриншота неудобно. Встроенный виджет в панели делает перевод мгновенным и не требует лишних программ.</span></p>
     </section>
     <section class="project-caps" aria-labelledby="h-body-dux-translator" data-reveal style="--delay: 80ms">
       <h2 class="sub-head" id="h-body-dux-translator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Key features</span><span class="ru" lang="ru">Основной функционал</span></h2>
       <ul class="caps">
-        <li><span class="en" lang="en">Popout translation on click, instant clipboard translation on right-click, and <code>tr phrase</code> in the launcher to translate and copy the result.</span><span class="ru" lang="ru">Окно перевода по клику, мгновенный перевод буфера обмена по правому клику и команда <code>tr фраза</code> в лаунчере с автокопированием результата.</span></li>
-        <li><span class="en" lang="en">Screenshot translation via <code>Ctrl+V</code> with any OpenRouter vision model (uses <code>wl-clipboard</code> for image paste).</span><span class="ru" lang="ru">Перевод скриншотов по <code>Ctrl+V</code> через любую vision-модель OpenRouter (вставка картинок работает через <code>wl-clipboard</code>).</span></li>
-        <li><span class="en" lang="en">Supports Google Cloud Translation, DeepL, and OpenRouter; API keys travel only in request headers, never in URLs or logs.</span><span class="ru" lang="ru">Поддерживает Google Cloud Translation, DeepL и OpenRouter; API-ключи передаются только в заголовках запросов, не попадая в URL и логи.</span></li>
+        <li><span class="en" lang="en">Left-click opens the translator window, right-click translates your clipboard instantly, and typing <code>tr phrase</code> in the launcher copies the translation automatically.</span><span class="ru" lang="ru">Левый клик открывает окно перевода, правый — сразу переводит буфер обмена, а команда <code>tr фраза</code> в лаунчере сразу копирует готовый перевод.</span></li>
+        <li><span class="en" lang="en">Paste any screenshot with <code>Ctrl+V</code> to translate text straight from an image.</span><span class="ru" lang="ru">Вставка скриншота по <code>Ctrl+V</code> позволяет переводить текст прямо с картинки.</span></li>
+        <li><span class="en" lang="en">Works with Google Translate, DeepL, and OpenRouter while keeping your API keys private.</span><span class="ru" lang="ru">Поддерживает Google Translate, DeepL и OpenRouter и бережно хранит ваши ключи доступа.</span></li>
       </ul>
     </section>
   </div>
@@ -157,6 +153,6 @@
     <div class="horizon-dust"></div>
   </div>
 </footer>
-<script src="main.js?v=11" defer></script>
+<script src="main.js?v=13" defer></script>
 </body>
 </html>

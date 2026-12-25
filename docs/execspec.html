@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="execspec — software by root@exec" data-ru="execspec — проекты root@exec">execspec — software by root@exec</title>
-<meta name="description" data-en="A local Go CLI and an agent skill that keep project specs in a private spec/ folder; you steer decisions in chat. No LLM calls, no network." data-ru="Локальный CLI на Go и навык для ИИ-агента: спеки проекта живут в приватной папке spec/, решения обсуждаются в чате. Без LLM и сети." content="A local Go CLI and an agent skill that keep project specs in a private spec/ folder; you steer decisions in chat. No LLM calls, no network.">
+<title data-en="execspec — software by eXec" data-ru="execspec — проекты eXec">execspec — software by eXec</title>
+<meta name="description" data-en="A local Go CLI and three focused agent skills that keep project specs, interviews, and ideas in a private spec/ folder. No LLM calls, no network." data-ru="Локальный CLI на Go и три навыка для ИИ-агента: живая спека, интервью и идеи проекта живут в приватной папке spec/. Без LLM и сети." content="A local Go CLI and three focused agent skills that keep project specs, interviews, and ideas in a private spec/ folder. No LLM calls, no network.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a10">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://exec-cmd.github.io/execspec.html">
-<meta property="og:title" content="execspec — software by root@exec">
-<meta property="og:description" content="A local Go CLI and an agent skill that keep project specs in a private spec/ folder; you steer decisions in chat. No LLM calls, no network.">
+<meta property="og:title" content="execspec — software by eXec">
+<meta property="og:description" content="A local Go CLI and three focused agent skills that keep project specs, interviews, and ideas in a private spec/ folder. No LLM calls, no network.">
 <meta property="og:image" content="https://exec-cmd.github.io/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="execspec — software by root@exec">
-<meta name="twitter:description" content="A local Go CLI and an agent skill that keep project specs in a private spec/ folder; you steer decisions in chat. No LLM calls, no network.">
+<meta name="twitter:title" content="execspec — software by eXec">
+<meta name="twitter:description" content="A local Go CLI and three focused agent skills that keep project specs, interviews, and ideas in a private spec/ folder. No LLM calls, no network.">
 <meta name="twitter:image" content="https://exec-cmd.github.io/assets/og-preview.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23f0eee6' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f0eee6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
+<link rel="stylesheet" href="styles.css?v=13">
 <script>
   (function () {
     var m = /[?&]lang=(ru|en)\b/.exec(location.search);
@@ -39,7 +39,7 @@
 
 <header class="bar bar--sub">
   <div class="bar-trail">
-    <a class="back-link" href="index.html#atlas"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Projects</span><span class="ru" lang="ru">Проекты</span></a>
+    <a class="back-link" href="projects.html"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Projects</span><span class="ru" lang="ru">Проекты</span></a>
   </div>
   <details class="proj-switcher">
     <summary class="switcher-btn" aria-label="Switch project" data-label-en="Switch project" data-label-ru="Переключить проект">
@@ -50,9 +50,8 @@
     <ul class="switcher-menu">
       <li><a href="execspec.html" data-lang="go" aria-current="page"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">execspec</span><span class="switcher-role">Go</span></a></li>
       <li><a href="insales-scraper.html" data-lang="python"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">insales-scraper</span><span class="switcher-role">Python</span></a></li>
-      <li><a href="numbra.html" data-lang="python"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">numbra</span><span class="switcher-role">Python</span></a></li>
       <li><a href="vibe-reader.html" data-lang="rust"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">vibe-reader</span><span class="switcher-role">Rust</span></a></li>
-      <li><a href="small-projects.html" style="--c: var(--ink)"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name"><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Маленькие проекты</span></span><span class="switcher-role">4</span></a></li>
+      <li><a href="vibe-music.html" data-lang="go"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">vibe.music</span><span class="switcher-role">Go</span></a></li>
     </ul>
   </details>
   <div class="bar-tools">
@@ -71,13 +70,13 @@
         <span class="proj-logo-wrap"><img class="proj-logo" src="assets/execspec-logo.png" width="52" height="52" alt=""></span>
         <div class="proj-id">
           <h1 id="h-proj">execspec</h1>
-          <p class="proj-version" aria-label="Latest release v0.5.0" data-label-en="Latest release v0.5.0" data-label-ru="Последний релиз v0.5.0"><a class="proj-release" href="https://github.com/exec-cmd/execspec/releases/tag/v0.5.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><code>v0.5.0</code></a></p>
+          <p class="proj-version" aria-label="Latest release v0.7.0" data-label-en="Latest release v0.7.0" data-label-ru="Последний релиз v0.7.0"><a class="proj-release" href="https://github.com/exec-cmd/execspec/releases/tag/v0.7.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><code>v0.7.0</code></a></p>
         </div>
       </header>
-      <p class="lead"><span class="en" lang="en">A local Go CLI and agent skill that keep project specs, plans, and architecture decisions in a private <code>spec/</code> folder next to the code.</span><span class="ru" lang="ru">Локальный Go CLI и навык для ИИ-агента: хранит спеки, планы и архитектурные решения в приватной папке <code>spec/</code> рядом с кодом.</span></p>
+      <p class="lead"><span class="en" lang="en">A lightweight tool that helps AI coding assistants remember how your project works, discuss new ideas with you first, and keep plans organized in one private folder.</span><span class="ru" lang="ru">Небольшой инструмент для работы с ИИ-помощниками: помогает им помнить правила проекта, сначала обсуждать идеи, а потом менять код, и хранить всё в одной приватной папке.</span></p>
       <div class="proj-actions">
         <a class="action-btn action-btn--primary" href="https://github.com/exec-cmd/execspec"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
-        <button class="action-btn" type="button" data-open-history aria-haspopup="dialog" aria-controls="history-dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="en" lang="en">Release history</span><span class="ru" lang="ru">История релизов</span><span class="badge-count">2</span></button>
+        <button class="action-btn" type="button" data-open-history aria-haspopup="dialog" aria-controls="history-dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="en" lang="en">Release history</span><span class="ru" lang="ru">История релизов</span><span class="badge-count">3</span></button>
       </div>
     </div>
 
@@ -101,10 +100,10 @@
         <details class="lang-details">
           <summary><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span class="en" lang="en">Code shares</span><span class="ru" lang="ru">Доли кода</span></summary>
           <div class="lang-breakdown" role="group" aria-label="Share of source bytes" data-label-en="Share of source bytes" data-label-ru="Доли языков по объёму кода">
-            <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 93; --language-color: #00add8"></span><span class="lang-segment" style="--share: 3; --language-color: #89e051"></span><span class="lang-segment" style="--share: 3; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 1; --language-color: #427819"></span></div>
+            <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 92; --language-color: #00add8"></span><span class="lang-segment" style="--share: 4; --language-color: #89e051"></span><span class="lang-segment" style="--share: 3; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 1; --language-color: #427819"></span></div>
             <ul class="lang-key">
-              <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">93%</span></li>
-              <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">3%</span></li>
+              <li><i class="lang-dot" style="background: #00add8" aria-hidden="true"></i>Go <span class="lang-pct">92%</span></li>
+              <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">4%</span></li>
               <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">3%</span></li>
               <li><i class="lang-dot" style="background: #427819" aria-hidden="true"></i>Makefile <span class="lang-pct">1%</span></li>
             </ul>
@@ -118,7 +117,7 @@
   <section class="shots" data-gallery aria-labelledby="h-shots-execspec" data-reveal>
     <h2 class="vh" id="h-shots-execspec"><span class="en" lang="en">Screenshots</span><span class="ru" lang="ru">Скриншоты</span></h2>
     <figure class="shot-main">
-      <a class="shot-frame" href="assets/execspec-workflow.png"><img class="shot-img" src="assets/execspec-workflow.png" width="865" height="720" alt="The execspec workflow" data-alt-en="The execspec workflow" data-alt-ru="Рабочий процесс execspec" fetchpriority="high"></a>
+      <a class="shot-frame" href="assets/execspec-workflow.png"><img class="shot-img" src="assets/execspec-workflow.png" width="852" height="668" alt="The execspec workflow" data-alt-en="The execspec workflow" data-alt-ru="Рабочий процесс execspec" fetchpriority="high"></a>
       <div class="shot-bar">
         <figcaption class="shot-cap" aria-live="polite"><span class="en" lang="en">How the work flows</span><span class="ru" lang="ru">Как идёт работа</span></figcaption>
       </div>
@@ -130,7 +129,7 @@
     </div>
     <div class="shot-rest">
       <figure class="shot-alt">
-        <a href="assets/execspec-help.png"><img src="assets/execspec-help.png" width="994" height="920" loading="lazy" decoding="async" alt="xspec command-line help" data-alt-en="xspec command-line help" data-alt-ru="Справка xspec по командам"></a>
+        <a href="assets/execspec-help.png"><img src="assets/execspec-help.png" width="1150" height="980" loading="lazy" decoding="async" alt="xspec command-line help" data-alt-en="xspec command-line help" data-alt-ru="Справка xspec по командам"></a>
         <figcaption><span class="en" lang="en">CLI help</span><span class="ru" lang="ru">Справка по командам</span></figcaption>
       </figure>
     </div>
@@ -139,16 +138,16 @@
   <div class="proj-body">
     <section class="project-story" aria-labelledby="h-story-execspec" data-reveal>
       <h2 class="sub-head" id="h-story-execspec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About the project</span><span class="ru" lang="ru">О проекте</span></h2>
-      <p><span class="en" lang="en">execspec combines a local Go CLI (<code>xspec</code>) with an agent skill so you can steer development in chat while specifications, plans, and history live on disk in a git-ignored <code>spec/</code> folder. The binary itself makes no LLM calls and no network requests.</span><span class="ru" lang="ru">execspec объединяет локальный CLI на Go (<code>xspec</code>) и навык для агента: вы управляете разработкой в чате, а спеки, планы и история хранятся на диске в скрытой от git папке <code>spec/</code>. Сам бинарник не обращается ни к LLM, ни к сети.</span></p>
+      <p><span class="en" lang="en">execspec gives your AI assistant a simple notebook next to your project. Everything stays on your computer, hidden from public code repositories: the assistant updates project notes and task plans while you make the decisions in chat.</span><span class="ru" lang="ru">execspec добавляет рядом с проектом аккуратную рабочую папку-блокнот для ИИ-помощника. Всё хранится локально и не попадает в публичный код: помощник сам ведёт описание проекта и список идей, а вы просто направляете его в чате.</span></p>
       <h3 class="story-subhead"><span class="en" lang="en">Why it exists</span><span class="ru" lang="ru">Зачем появился</span></h3>
-      <p><span class="en" lang="en">When working with AI coding assistants, context resets wipe out earlier constraints and project decisions end up scattered across old chats. Moving that memory into a structured local folder keeps every session grounded in the same rules and surfaces drift when code contradicts the spec. Note from the README: early software, file formats may still change between minor versions.</span><span class="ru" lang="ru">При работе с ИИ-агентами сброс контекста стирает прежние ограничения, а решения по проекту теряются в старых переписках. Перенос этой памяти в структурированную локальную папку удерживает каждую сессию в общих правилах и сразу показывает расхождение, если код противоречит спеке. Предупреждение из README: проект молодой, форматы файлов могут меняться между минорными версиями.</span></p>
+      <p><span class="en" lang="en">In longer projects, AI assistants often forget earlier agreements after a new chat starts, or jump straight into editing without clarifying what you actually want. Keeping a short, up-to-date project description and clear task notes on disk keeps every session on the same page.</span><span class="ru" lang="ru">Когда проект растёт, ИИ-помощники часто забывают прошлые договорённости в новом чате или начинают сразу всё переделывать, не уточнив детали. Короткое живое описание проекта и список задач рядом с кодом помогают каждый раз работать по одним и тем же правилам.</span></p>
     </section>
     <section class="project-caps" aria-labelledby="h-body-execspec" data-reveal style="--delay: 80ms">
       <h2 class="sub-head" id="h-body-execspec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Key features</span><span class="ru" lang="ru">Основной функционал</span></h2>
       <ul class="caps">
-        <li><span class="en" lang="en">Structured private <code>spec/</code> folder: <code>SPEC.md</code> (project constitution), <code>SYSTEM.md</code> (how the system works), open ideas, numbered updates, archive, and a reverse-chronological <code>HISTORY.md</code> log.</span><span class="ru" lang="ru">Приватная папка <code>spec/</code>: <code>SPEC.md</code> (конституция проекта), <code>SYSTEM.md</code> (устройство системы), открытые идеи, нумерованные обновления, архив и журнал <code>HISTORY.md</code>.</span></li>
-        <li><span class="en" lang="en">Chat-first workflow: drop ideas in chat, approve a short plan (up to ten lines) before code edits, and detect spec drift automatically.</span><span class="ru" lang="ru">Управление из чата: сбор идей, утверждение короткого плана (до десяти строк) перед правками кода и выявление расхождений со спекой.</span></li>
-        <li><span class="en" lang="en">Single offline Go binary with a bundled skill that installs globally or per-project for Claude, Antigravity, <code>.agents/</code>, or all of them.</span><span class="ru" lang="ru">Один офлайн-бинарник на Go со встроенным навыком, который ставится глобально или на проект — для Claude, Antigravity, <code>.agents/</code> или всех сразу.</span></li>
+        <li><span class="en" lang="en">Private project folder with an always-current overview, open ideas, and an archive of completed work.</span><span class="ru" lang="ru">Приватная папка проекта: актуальное описание, список открытых идей и архив завершённых задач.</span></li>
+        <li><span class="en" lang="en">Guided Q&amp;A mode that clarifies rough ideas step by step before any code is touched.</span><span class="ru" lang="ru">Режим интервью: помогает шаг за шагом разобрать сырую идею и договориться о деталях до начала работы.</span></li>
+        <li><span class="en" lang="en">Works completely offline, adapts explanations to your experience level and language, and sets up in one command.</span><span class="ru" lang="ru">Работает полностью офлайн, подстраивает стиль общения под ваш уровень и язык и подключается одной командой.</span></li>
       </ul>
     </section>
   </div>
@@ -161,6 +160,14 @@
     <div class="dialog-body">
       <p class="history-note"><span class="en" lang="en">Releases on GitHub, newest first.</span><span class="ru" lang="ru">Релизы на GitHub, от новых к старым.</span></p>
       <ol class="milestones">
+        <li>
+          <div class="milestone-head">
+            <a class="milestone-tag" href="https://github.com/exec-cmd/execspec/releases/tag/v0.7.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg>v0.7.0</a>
+            <time datetime="2026-12-17"><span class="en" lang="en">Dec 17, 2026</span><span class="ru" lang="ru">17 дек 2026</span></time>
+          </div>
+          <h3><a href="https://github.com/exec-cmd/execspec/releases/tag/v0.7.0"><span class="en" lang="en">v0.7.0: three focused skills &amp; config</span><span class="ru" lang="ru">v0.7.0: три навыка и xspec config</span></a></h3>
+          <p><span class="en" lang="en">Split workflows into <code>execspec</code>, <code>execspec-interview</code>, and <code>execspec-sync</code>, streamlined <code>spec/</code> around <code>SYSTEM.md</code>/<code>system/</code> and <code>raw</code>/<code>ready</code> ideas, and added <code>xspec config</code>.</span><span class="ru" lang="ru">Разделил сценарии на <code>execspec</code>, <code>execspec-interview</code> и <code>execspec-sync</code>, упростил <code>spec/</code> вокруг <code>SYSTEM.md</code>/<code>system/</code> и идей <code>raw</code>/<code>ready</code>, добавил <code>xspec config</code>.</span></p>
+        </li>
         <li>
           <div class="milestone-head">
             <a class="milestone-tag" href="https://github.com/exec-cmd/execspec/releases/tag/v0.5.0"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H4v8l9.5 9.5a2.1 2.1 0 0 0 3 0l3-3a2.1 2.1 0 0 0 0-3L12 2Z"/><circle cx="7.5" cy="7.5" r="1"/></svg>v0.5.0</a>
@@ -182,7 +189,7 @@
   </dialog>
 
   <nav class="pn" aria-label="More projects" data-label-en="More projects" data-label-ru="Другие проекты">
-    <a class="pn-prev" rel="prev" href="small-projects.html" aria-label="Small projects" data-label-en="Small projects" data-label-ru="Маленькие проекты"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Small projects</span><span class="ru" lang="ru">Маленькие проекты</span></a>
+    <a class="pn-prev" rel="prev" href="vibe-music.html" aria-label="Previous project: vibe.music" data-label-en="Previous project: vibe.music" data-label-ru="Предыдущий проект: vibe.music"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>vibe.music</a>
     <a class="pn-next" rel="next" href="insales-scraper.html" aria-label="On to insales-scraper" data-label-en="On to insales-scraper" data-label-ru="Дальше — insales-scraper">insales-scraper<svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </nav>
 </section>
@@ -196,6 +203,6 @@
     <div class="horizon-dust"></div>
   </div>
 </footer>
-<script src="main.js?v=11" defer></script>
+<script src="main.js?v=13" defer></script>
 </body>
 </html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="dispam (Pre-MVP) — software by eXec" data-ru="dispam (Pre-MVP) — проекты eXec">dispam (Pre-MVP) — software by eXec</title>
+<meta name="description" data-en="Pre-MVP AI-powered anti-spam bot for Telegram groups combining local scikit-learn classification, optional LLMs, and per-user SQLite trust." data-ru="Pre-MVP антиспам-бот для Telegram-групп: локальный классификатор scikit-learn, опциональные LLM и рейтинг доверия в SQLite." content="Pre-MVP AI-powered anti-spam bot for Telegram groups combining local scikit-learn classification, optional LLMs, and per-user SQLite trust.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a10">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exec-cmd.github.io/dispam.html">
+<meta property="og:title" content="dispam (Pre-MVP) — software by eXec">
+<meta property="og:description" content="Pre-MVP AI-powered anti-spam bot for Telegram groups combining local scikit-learn classification, optional LLMs, and per-user SQLite trust.">
+<meta property="og:image" content="https://exec-cmd.github.io/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dispam (Pre-MVP) — software by eXec">
+<meta name="twitter:description" content="Pre-MVP AI-powered anti-spam bot for Telegram groups combining local scikit-learn classification, optional LLMs, and per-user SQLite trust.">
+<meta name="twitter:image" content="https://exec-cmd.github.io/assets/og-preview.png">
+<link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
+<link rel="stylesheet" href="styles.css?v=13">
+<script>
+  (function () {
+    var m = /[?&]lang=(ru|en)\b/.exec(location.search);
+    if (m) document.documentElement.lang = m[1];
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body data-lang="python" class="page-sub" id="top">
+<a class="skip en" lang="en" href="#main">Skip to content</a>
+<a class="skip ru" lang="ru" href="#main">К содержанию</a>
+
+<div class="bg-parallax" aria-hidden="true">
+  <div class="bg-layer bg-layer--far"></div>
+  <div class="bg-layer bg-layer--near"></div>
+</div>
+
+<header class="bar bar--sub">
+  <div class="bar-trail">
+    <a class="back-link" href="projects.html"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="en" lang="en">Projects</span><span class="ru" lang="ru">Проекты</span></a>
+  </div>
+  <details class="proj-switcher">
+    <summary class="switcher-btn" aria-label="Switch project" data-label-en="Switch project" data-label-ru="Переключить проект">
+      <span class="switcher-dot" aria-hidden="true"></span>
+      <span>dispam</span>
+      <svg class="ic ic--sm switcher-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <ul class="switcher-menu">
+      <li><a href="execspec.html" data-lang="go"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">execspec</span><span class="switcher-role">Go</span></a></li>
+      <li><a href="insales-scraper.html" data-lang="python"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">insales-scraper</span><span class="switcher-role">Python</span></a></li>
+      <li><a href="vibe-reader.html" data-lang="rust"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">vibe-reader</span><span class="switcher-role">Rust</span></a></li>
+      <li><a href="vibe-music.html" data-lang="go"><span class="switcher-dot" aria-hidden="true"></span><span class="switcher-name">vibe.music</span><span class="switcher-role">Go</span></a></li>
+    </ul>
+  </details>
+  <div class="bar-tools">
+    <div class="lang" role="group" aria-label="Language" data-label-en="Language" data-label-ru="Язык">
+      <a href="?lang=en" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="?lang=ru" data-lang="ru" hreflang="ru" lang="ru">RU</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="proj" aria-labelledby="h-proj">
+  <div class="proj-hero">
+    <div class="proj-hero-main">
+      <header class="proj-head">
+        <span class="proj-logo-wrap"><img class="proj-logo" src="assets/dispam-logo.svg" width="52" height="52" alt=""></span>
+        <div class="proj-id">
+          <h1 id="h-proj">dispam</h1>
+          <p class="proj-version">
+            <span class="proj-status-badge proj-status-badge--prem">Pre-MVP</span>
+          </p>
+        </div>
+      </header>
+      <p class="lead"><span class="en" lang="en">An anti-spam bot for Telegram groups that catches cleverly disguised spam while keeping regular chat members safe from accidental bans.</span><span class="ru" lang="ru">Антиспам-бот для Telegram-групп: ловит хитро замаскированный спам и бережёт постоянных участников от случайных банов.</span></p>
+      <div class="proj-actions">
+        <a class="action-btn action-btn--primary" href="https://github.com/exec-cmd/dispam"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="en" lang="en">Code on GitHub</span><span class="ru" lang="ru">Код на GitHub</span></a>
+      </div>
+    </div>
+
+    <aside class="proj-panel" aria-label="Technical details" data-label-en="Technical details" data-label-ru="Технические детали">
+      <div class="proj-panel-inner">
+        <dl class="panel-specs">
+          <div class="spec-row">
+            <dt><span class="en" lang="en">Stage</span><span class="ru" lang="ru">Статус</span></dt>
+            <dd><span class="proj-status-badge proj-status-badge--prem">Pre-MVP</span></dd>
+          </div>
+          <div class="spec-row">
+            <dt><span class="en" lang="en">Platforms</span><span class="ru" lang="ru">Платформы</span></dt>
+            <dd><span class="os-list"><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c-2.5 0-4 2-4 5 0 2-.8 3.5-2 5.5-.8 1.4-.5 3.5 1 4.5 1 .7 2.2.5 3 .5h4c.8 0 2 .2 3-.5 1.5-1 1.8-3.1 1-4.5-1.2-2-2-3.5-2-5.5 0-3-1.5-5-4-5Z"/><circle cx="10.2" cy="7.8" r=".8" fill="currentColor" stroke="none"/><circle cx="13.8" cy="7.8" r=".8" fill="currentColor" stroke="none"/><path d="M10.5 10.2 12 11.4l1.5-1.2M8 19l-1.5 2M16 19l1.5 2"/></svg><span>Linux</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.2 4.2c-.9.1-2 .7-2.6 1.5-.6.7-1 1.8-.9 2.8 1 .1 2.1-.5 2.7-1.3.6-.8 1-1.9.8-3Z"/><path d="M18.6 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.6-1-2.6-3.7Z"/></svg><span>macOS</span></span><span class="os-chip"><svg class="ic ic--sm os-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Windows</span></span></span></dd>
+          </div>
+          <div class="spec-row">
+            <dt><span class="en" lang="en">Stack</span><span class="ru" lang="ru">Стек</span></dt>
+            <dd><ul class="stack-tree"><li class="stack-group"><span class="stack-lang">Python</span><ul class="stack-libs"><li>scikit-learn</li><li>SQLite</li><li>OpenRouter / OpenAI</li></ul></li></ul></dd>
+          </div>
+          <div class="spec-row">
+            <dt><span class="en" lang="en">License</span><span class="ru" lang="ru">Лицензия</span></dt>
+            <dd>MIT</dd>
+          </div>
+        </dl>
+        <p class="ai-badge" title="Built with AI coding assistance" data-title-en="Built with AI coding assistance" data-title-ru="Написано с помощью ИИ" aria-label="Built with AI coding assistance" data-label-en="Built with AI coding assistance" data-label-ru="Написано с помощью ИИ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg><span class="en" lang="en">Built with AI assistance</span><span class="ru" lang="ru">Разработано с помощью ИИ</span></p>
+        <details class="lang-details">
+          <summary><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span class="en" lang="en">Code shares</span><span class="ru" lang="ru">Доли кода</span></summary>
+          <div class="lang-breakdown" role="group" aria-label="Share of source bytes" data-label-en="Share of source bytes" data-label-ru="Доли языков по объёму кода">
+            <div class="lang-track" aria-hidden="true"><span class="lang-segment" style="--share: 78; --language-color: #3572a5"></span><span class="lang-segment" style="--share: 11; --language-color: #89e051"></span><span class="lang-segment" style="--share: 10; --language-color: #5391fe"></span><span class="lang-segment" style="--share: 1; --language-color: #427819"></span></div>
+            <ul class="lang-key">
+              <li><i class="lang-dot" style="background: #3572a5" aria-hidden="true"></i>Python <span class="lang-pct">78%</span></li>
+              <li><i class="lang-dot" style="background: #89e051" aria-hidden="true"></i>Shell <span class="lang-pct">11%</span></li>
+              <li><i class="lang-dot" style="background: #5391fe" aria-hidden="true"></i>PowerShell <span class="lang-pct">10%</span></li>
+              <li><i class="lang-dot" style="background: #427819" aria-hidden="true"></i>Makefile <span class="lang-pct">1%</span></li>
+            </ul>
+          </div>
+          <p class="lang-note"><span class="en" lang="en">Share of source bytes</span><span class="ru" lang="ru">Доли языков по объёму кода</span></p>
+        </details>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Compact config & decision pipeline preview (instead of empty screenshot gallery) -->
+  <section class="proj-examples" aria-labelledby="h-examples-dispam" data-reveal>
+    <div class="examples-rail">
+      <h2 class="sub-head" id="h-examples-dispam"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg><span class="en" lang="en">How it works</span><span class="ru" lang="ru">Схема работы</span></h2>
+      <p class="examples-note">
+        <span class="en" lang="en">Configured via <code>~/.config/dispam/config.toml</code> and <code>.env</code>. Still Pre-MVP — meant for testing and tinkering, not production chats yet.</span>
+        <span class="ru" lang="ru">Настраивается через <code>~/.config/dispam/config.toml</code> и <code>.env</code>. Проект на стадии Pre-MVP — для тестов и экспериментов, не для боевых чатов.</span>
+      </p>
+    </div>
+
+    <div class="term-frame">
+      <div class="term-inner">
+        <div class="term-head">
+          <span class="term-tag"><i aria-hidden="true"></i>dispam · pipeline</span>
+          <span>Pre-MVP · local ML / LLM</span>
+        </div>
+<pre class="term-pre"><code><span class="t-dim"># 1. Newcomer join gate</span>
+join(user) -&gt; mute(10m) -&gt; button("Я человек!") -&gt; unmute | kick
+
+<span class="t-dim"># 2. Message scoring (text &amp; media captions)</span>
+normalize(unicode, zero-width, cyrillic/latin lookalikes)
+  -&gt; backend: <span class="t-cmd">local</span> (TF-IDF + LogReg / ComplementNB / MLP)
+           or <span class="t-cmd">openrouter / openai / ollama</span>
+  -&gt; threshold = <span class="t-num">0.5</span> + trust * <span class="t-num">0.5</span>  <span class="t-dim"># SQLite per-(chat_id, user_id)</span>
+
+<span class="t-dim"># 3. Actions</span>
+<span class="t-ok">ignore</span> (+0.01 trust) · <span class="t-warn">suspicious</span> (-0.01) · <span class="t-cmd">mute</span> · <span class="t-cmd">ban</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="proj-body">
+    <section class="project-story" aria-labelledby="h-story-dispam" data-reveal>
+      <h2 class="sub-head" id="h-story-dispam"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span class="en" lang="en">About the project</span><span class="ru" lang="ru">О проекте</span></h2>
+      <p><span class="en" lang="en">Dispam watches messages from regular users in Telegram groups and decides whether to ignore them, flag them as suspicious, mute, or ban the sender. It is currently an early <strong>Pre-MVP</strong> prototype meant for testing: bot replies are in Russian only, banning does not yet delete the spam message, and the admin menu is still a placeholder.</span><span class="ru" lang="ru">Dispam следит за сообщениями обычных участников в Telegram-группах и решает, пропустить сообщение, отметить как подозрительное, ограничить отправку или забанить нарушителя. Сейчас это ранний прототип <strong>Pre-MVP</strong> для тестов: ответы бота пока только на русском, бан ещё не удаляет само сообщение, а меню администратора в разработке.</span></p>
+      <h3 class="story-subhead"><span class="en" lang="en">Why it exists</span><span class="ru" lang="ru">Зачем появился</span></h3>
+      <p><span class="en" lang="en">Spammers easily slip past simple word filters by swapping similar-looking letters or hiding invisible characters, while overly strict bots can accidentally ban active regulars. Dispam cleans up tricky text first and builds trust over time, so newcomers are checked strictly and familiar members aren’t bothered.</span><span class="ru" lang="ru">Спамеры легко обходят простые фильтры по словам, подменяя похожие буквы и вставляя невидимые символы, а слишком жёсткие боты иногда банят живых участников. Dispam сначала «расшифровывает» такие уловки и со временем запоминает доверие к каждому пользователю: новичков проверяет строго, а постоянных участников не трогает.</span></p>
+    </section>
+    <section class="project-caps" aria-labelledby="h-body-dispam" data-reveal style="--delay: 80ms">
+      <h2 class="sub-head" id="h-body-dispam"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="en" lang="en">Key features</span><span class="ru" lang="ru">Основной функционал</span></h2>
+      <ul class="caps">
+        <li><span class="en" lang="en">Works locally without paid services — learns to recognize spam directly from your own example list.</span><span class="ru" lang="ru">Работает локально без платных сервисов — учится отличать спам прямо на вашей базе примеров.</span></li>
+        <li><span class="en" lang="en">Optional AI models: switch one setting to use OpenRouter, OpenAI, or a local model on your own computer.</span><span class="ru" lang="ru">Опциональное подключение ИИ: одной настройкой можно переключить проверку на OpenRouter, OpenAI или локальную модель.</span></li>
+        <li><span class="en" lang="en">Per-user trust level that grows with normal messages, plus a quick “I’m human” button for new members joining the chat.</span><span class="ru" lang="ru">Личный уровень доверия, который растёт от обычных сообщений, плюс быстрая кнопка «Я человек!» для новичков при входе в чат.</span></li>
+      </ul>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer class="foot horizon" aria-hidden="true">
+  <div class="horizon-stage">
+    <div class="horizon-cloud horizon-cloud--a"></div>
+    <div class="horizon-cloud horizon-cloud--b"></div>
+    <div class="horizon-cloud horizon-cloud--c"></div>
+    <div class="horizon-dust"></div>
+  </div>
+</footer>
+<script src="main.js?v=13" defer></script>
+</body>
+</html>
